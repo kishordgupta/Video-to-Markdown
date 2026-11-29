@@ -1,0 +1,272 @@
+{
+ "harness": "bench/harness.py 0.1.0",
+ "started": "2026-11-29T18:26:06+00:00",
+ "finished": "2026-11-29T18:26:18+00:00",
+ "model": {
+  "name": "gemma3:12b",
+  "digest": "f4031aab637d1ffa37b42570452ae0e4fad0314754d17ded67322e4b95836f8a",
+  "family": "gemma3",
+  "parameter_size": "12.2B",
+  "quantization": "Q4_K_M",
+  "capabilities": [
+   "completion",
+   "vision"
+  ],
+  "ollama_version": "0.40.14"
+ },
+ "options": {
+  "temperature": 0,
+  "seed": 0,
+  "num_predict": 16,
+  "num_ctx": 65536
+ },
+ "questions_file": "bench/questions/synthetic.json",
+ "questions_sha256": "246f8b9a94e87ddcd07f9cc3107990ef0f0725f7f748a6dbbcf934910a50c2b7",
+ "video": "synthetic.mp4",
+ "n_questions": 15,
+ "bundle": null,
+ "summary": {
+  "n": 15,
+  "correct": 7,
+  "accuracy": 0.4666666666666667,
+  "ci95": [
+   0.248,
+   0.699
+  ],
+  "temporal": {
+   "n": 5,
+   "correct": 2,
+   "accuracy": 0.4,
+   "ci95": [
+    0.118,
+    0.769
+   ]
+  },
+  "non_temporal": {
+   "n": 10,
+   "correct": 5,
+   "accuracy": 0.5,
+   "ci95": [
+    0.237,
+    0.763
+   ]
+  },
+  "unparsed": 0,
+  "prompt_tokens_first": 106,
+  "prompt_tokens_later_median": 95,
+  "seconds_total": 12.2,
+  "seconds_per_question_median": 0.8
+ },
+ "results": [
+  {
+   "id": "syn01",
+   "temporal": false,
+   "answer": "B",
+   "pred": "D",
+   "correct": false,
+   "reply": "D",
+   "prompt_tokens": 106,
+   "output_tokens": 2,
+   "prompt_ms": 798,
+   "total_ms": 991,
+   "seconds": 0.99,
+   "done_reason": "stop"
+  },
+  {
+   "id": "syn02",
+   "temporal": false,
+   "answer": "A",
+   "pred": "B",
+   "correct": false,
+   "reply": "B",
+   "prompt_tokens": 89,
+   "output_tokens": 2,
+   "prompt_ms": 677,
+   "total_ms": 765,
+   "seconds": 0.77,
+   "done_reason": "stop"
+  },
+  {
+   "id": "syn03",
+   "temporal": false,
+   "answer": "C",
+   "pred": "C",
+   "correct": true,
+   "reply": "C",
+   "prompt_tokens": 95,
+   "output_tokens": 2,
+   "prompt_ms": 691,
+   "total_ms": 790,
+   "seconds": 0.79,
+   "done_reason": "stop"
+  },
+  {
+   "id": "syn04",
+   "temporal": false,
+   "answer": "C",
+   "pred": "A",
+   "correct": false,
+   "reply": "A",
+   "prompt_tokens": 114,
+   "output_tokens": 2,
+   "prompt_ms": 803,
+   "total_ms": 895,
+   "seconds": 0.9,
+   "done_reason": "stop"
+  },
+  {
+   "id": "syn05",
+   "temporal": false,
+   "answer": "D",
+   "pred": "D",
+   "correct": true,
+   "reply": "D",
+   "prompt_tokens": 88,
+   "output_tokens": 2,
+   "prompt_ms": 666,
+   "total_ms": 826,
+   "seconds": 0.83,
+   "done_reason": "stop"
+  },
+  {
+   "id": "syn06",
+   "temporal": false,
+   "answer": "A",
+   "pred": "A",
+   "correct": true,
+   "reply": "A",
+   "prompt_tokens": 118,
+   "output_tokens": 2,
+   "prompt_ms": 815,
+   "total_ms": 913,
+   "seconds": 0.92,
+   "done_reason": "stop"
+  },
+  {
+   "id": "syn07",
+   "temporal": false,
+   "answer": "D",
+   "pred": "B",
+   "correct": false,
+   "reply": "B",
+   "prompt_tokens": 103,
+   "output_tokens": 2,
+   "prompt_ms": 775,
+   "total_ms": 922,
+   "seconds": 0.92,
+   "done_reason": "stop"
+  },
+  {
+   "id": "syn08",
+   "temporal": false,
+   "answer": "B",
+   "pred": "B",
+   "correct": true,
+   "reply": "B",
+   "prompt_tokens": 87,
+   "output_tokens": 2,
+   "prompt_ms": 708,
+   "total_ms": 795,
+   "seconds": 0.8,
+   "done_reason": "stop"
+  },
+  {
+   "id": "syn09",
+   "temporal": false,
+   "answer": "C",
+   "pred": "C",
+   "correct": true,
+   "reply": "C",
+   "prompt_tokens": 95,
+   "output_tokens": 2,
+   "prompt_ms": 672,
+   "total_ms": 750,
+   "seconds": 0.75,
+   "done_reason": "stop"
+  },
+  {
+   "id": "syn10",
+   "temporal": false,
+   "answer": "A",
+   "pred": "C",
+   "correct": false,
+   "reply": "C",
+   "prompt_tokens": 90,
+   "output_tokens": 2,
+   "prompt_ms": 621,
+   "total_ms": 712,
+   "seconds": 0.71,
+   "done_reason": "stop"
+  },
+  {
+   "id": "syn11",
+   "temporal": true,
+   "answer": "B",
+   "pred": "B",
+   "correct": true,
+   "reply": "B",
+   "prompt_tokens": 100,
+   "output_tokens": 2,
+   "prompt_ms": 695,
+   "total_ms": 785,
+   "seconds": 0.79,
+   "done_reason": "stop"
+  },
+  {
+   "id": "syn12",
+   "temporal": true,
+   "answer": "B",
+   "pred": "C",
+   "correct": false,
+   "reply": "C",
+   "prompt_tokens": 94,
+   "output_tokens": 2,
+   "prompt_ms": 700,
+   "total_ms": 795,
+   "seconds": 0.8,
+   "done_reason": "stop"
+  },
+  {
+   "id": "syn13",
+   "temporal": true,
+   "answer": "C",
+   "pred": "B",
+   "correct": false,
+   "reply": "B",
+   "prompt_tokens": 99,
+   "output_tokens": 2,
+   "prompt_ms": 674,
+   "total_ms": 750,
+   "seconds": 0.75,
+   "done_reason": "stop"
+  },
+  {
+   "id": "syn14",
+   "temporal": true,
+   "answer": "D",
+   "pred": "C",
+   "correct": false,
+   "reply": "C",
+   "prompt_tokens": 99,
+   "output_tokens": 2,
+   "prompt_ms": 705,
+   "total_ms": 803,
+   "seconds": 0.8,
+   "done_reason": "stop"
+  },
+  {
+   "id": "syn15",
+   "temporal": true,
+   "answer": "A",
+   "pred": "A",
+   "correct": true,
+   "reply": "A",
+   "prompt_tokens": 96,
+   "output_tokens": 2,
+   "prompt_ms": 638,
+   "total_ms": 733,
+   "seconds": 0.73,
+   "done_reason": "stop"
+  }
+ ]
+}

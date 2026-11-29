@@ -1,0 +1,24 @@
+{
+  "video": "synthetic.mp4",
+  "source_sha256": null,
+  "duration_s": 43,
+  "written": "29 November 2026, from the clip's own generator script (tools/make_synthetic_clip.sh)",
+  "notes": "Smoke test for the harness, not a comparison: both selection rules keep the same frames on this clip.",
+  "questions": [
+    {"id": "syn01", "temporal": false, "evidence_s": [0, 10], "q": "What is the title on the opening slide?", "options": ["Lecture 2: Linear Regression", "Lecture 3: Gradient Descent", "Lecture 4: Neural Networks", "Lecture 1: Introduction"], "answer": "B"},
+    {"id": "syn02", "temporal": false, "evidence_s": [0, 10], "q": "What is the background colour of the opening slide?", "options": ["Dark blue", "White", "Red", "Green"], "answer": "A"},
+    {"id": "syn03", "temporal": false, "evidence_s": [16, 19], "q": "How many numbered points are on the gradient-descent slide when it is complete?", "options": ["One", "Two", "Three", "Four"], "answer": "C"},
+    {"id": "syn04", "temporal": false, "evidence_s": [16, 19], "q": "What is the third numbered point on the gradient-descent slide?", "options": ["choose a step size alpha", "stop when the gradient norm is below eps", "convex f converges to the global minimum", "repeat until the loss is zero"], "answer": "C"},
+    {"id": "syn05", "temporal": false, "evidence_s": [10, 19], "q": "What is the step size called on the slide?", "options": ["eta", "lambda", "gamma", "alpha"], "answer": "D"},
+    {"id": "syn06", "temporal": false, "evidence_s": [27, 35], "q": "What command is shown in the terminal?", "options": ["python train.py --lr 0.01", "python train.py --lr 0.1", "python test.py --lr 0.01", "bash train.sh"], "answer": "A"},
+    {"id": "syn07", "temporal": false, "evidence_s": [27, 35], "q": "What loss is shown for epoch 3?", "options": ["2.31", "1.87", "0.98", "1.52"], "answer": "D"},
+    {"id": "syn08", "temporal": false, "evidence_s": [27, 35], "q": "What colour is the text in the terminal?", "options": ["White", "Green", "Amber", "Blue"], "answer": "B"},
+    {"id": "syn09", "temporal": false, "evidence_s": [39, 43], "q": "What does the final slide say?", "options": ["\"Questions?\"", "\"The end\"", "\"Thank you\"", "\"Goodbye\""], "answer": "C"},
+    {"id": "syn10", "temporal": false, "evidence_s": [35, 39], "q": "What is the background colour of the \"Questions?\" slide?", "options": ["Red", "Green", "Blue", "Black"], "answer": "A"},
+    {"id": "syn11", "temporal": true, "evidence_s": [19, 35], "q": "Which comes first, the moving colour test pattern or the terminal?", "options": ["The terminal", "The test pattern", "They are shown side by side", "Neither appears"], "answer": "B"},
+    {"id": "syn12", "temporal": true, "evidence_s": [13, 16], "q": "How many numbered points are visible on the slide at about 14 seconds?", "options": ["One", "Two", "Three", "None"], "answer": "B"},
+    {"id": "syn13", "temporal": true, "evidence_s": [0, 10], "q": "For about how long is the opening title slide shown?", "options": ["2 seconds", "5 seconds", "10 seconds", "20 seconds"], "answer": "C"},
+    {"id": "syn14", "temporal": true, "evidence_s": [35], "q": "What is shown immediately after the terminal?", "options": ["The title slide", "The test pattern", "The \"Thank you\" slide", "The \"Questions?\" slide"], "answer": "D"},
+    {"id": "syn15", "temporal": true, "evidence_s": [39, 43], "q": "Which slide is shown last?", "options": ["\"Thank you\"", "\"Questions?\"", "The gradient-descent slide", "The title slide"], "answer": "A"}
+  ]
+}
