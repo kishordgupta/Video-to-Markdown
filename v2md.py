@@ -29,7 +29,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 # Analysis grid: every analysed frame is reduced to GRID_W x GRID_H brightness cells.
 GRID_W, GRID_H = 64, 36
@@ -44,6 +44,9 @@ TAU_MIN = CELLS // 2
 # Labels for how much a stretch of video moves, by mean changed mass per analysed frame.
 STILL_MAX = CELLS * 1 // 4      # under 0.25 per cell on average
 MINOR_MAX = CELLS * 4           # under 4 per cell on average
+# Equal-change rule: one frame's change counts at most this much, so a hard cut is one
+# unit of novelty rather than hundreds of seconds' worth of gradual motion.
+CHANGE_CAP = CUT_MEAN * CELLS
 
 
 def ffmpeg_base(threads: int) -> list[str]:
@@ -154,16 +157,53 @@ def stretch_starts(g: np.ndarray, tau: int, min_gap: int, max_gap: int) -> list[
     return starts
 
 
-def build_rows(g: np.ndarray, mass: np.ndarray, cuts: np.ndarray, tau: int, min_gap: int,
-               max_gap: int) -> list[dict]:
-    starts = stretch_starts(g, tau, min_gap, max_gap)
+def equal_change_starts(mass: np.ndarray, parts: int, min_gap: int) -> list[tuple[int, bool]]:
+    """Start a new stretch where the cumulative change (each frame's change capped at
+    CHANGE_CAP) crosses k/parts of its total, for k = 1 .. parts-1. A boundary closer than
+    min_gap to the previous one is dropped."""
+    cum = np.cumsum(np.minimum(mass, CHANGE_CAP))
+    total = int(cum[-1])
+    starts = [(0, False)]
+    if total == 0:
+        return starts
+    for k in range(1, parts):
+        i = int(np.searchsorted(cum, total * k // parts, side="right"))
+        if i >= len(cum):
+            break
+        if i - starts[-1][0] >= min_gap:
+            starts.append((i, False))
+    return starts
+
+
+def time_splits(starts: list[tuple[int, bool]], n: int, min_gap: int,
+                max_gap: int) -> list[tuple[int, bool]]:
+    """Cut every stretch at max_gap frames. Pieces in which nothing moved merge back into
+    their neighbour in rows_from_starts, so a static scene stays one frame while a slow
+    drift, whose rate is low but whose total change is large, still gets a frame every
+    max_gap. Used by the equal-change rule; the threshold rule does the same inside
+    stretch_starts."""
+    if not max_gap:
+        return starts
+    out: list[tuple[int, bool]] = []
+    for k, (p, by_time) in enumerate(starts):
+        q = starts[k + 1][0] if k + 1 < len(starts) else n
+        out.append((p, by_time))
+        j = p + max_gap
+        while q - j >= min_gap:
+            out.append((j, True))
+            j += max_gap
+    return out
+
+
+def rows_from_starts(g: np.ndarray, mass: np.ndarray, cuts: np.ndarray,
+                     starts: list[tuple[int, bool]], merge_below: int) -> list[dict]:
     rows: list[dict] = []
     for k, (p, by_time) in enumerate(starts):
         q = starts[k + 1][0] if k + 1 < len(starts) else len(g)
         rep = pick_stable(mass, p, q)
         # A stretch whose frame looks like the previous kept frame adds nothing: merge it.
         # One started by the time limit is merged only if nothing moved in it.
-        looks_same = bool(rows) and gated(g[rep], g[rows[-1]["frame_index"]]) < tau // 2
+        looks_same = bool(rows) and gated(g[rep], g[rows[-1]["frame_index"]]) < merge_below
         if looks_same and (not by_time or motion_label(mass, p, q) == "still"):
             rows[-1]["end_index"] = q
             continue
@@ -175,16 +215,57 @@ def build_rows(g: np.ndarray, mass: np.ndarray, cuts: np.ndarray, tau: int, min_
     return rows
 
 
+def build_rows(g: np.ndarray, mass: np.ndarray, cuts: np.ndarray, tau: int, min_gap: int,
+               max_gap: int) -> list[dict]:
+    """Threshold rule: stretches start where the picture differs from the stretch's first
+    frame by tau or more; near-duplicates of the previous kept frame (under tau/2) merge."""
+    return rows_from_starts(g, mass, cuts, stretch_starts(g, tau, min_gap, max_gap), tau // 2)
+
+
+def select_equal_change(g: np.ndarray, mass: np.ndarray, cuts: np.ndarray, max_frames: int,
+                        min_gap: int, max_gap: int) -> tuple[list[dict], int, int]:
+    """Equal-change rule: one frame per equal share of the cumulative change, plus the time
+    limit on moving stretches. Searches for the largest number of shares that fits the
+    budget (merges and the minimum gap can free room). If the time limit alone does not
+    fit, it doubles. Returns rows, shares used, time limit in frames."""
+    n = len(g)
+
+    def build(parts: int) -> list[dict]:
+        starts = time_splits(equal_change_starts(mass, parts, min_gap), n, min_gap, max_gap)
+        return rows_from_starts(g, mass, cuts, starts, TAU_MIN // 2)
+
+    while True:
+        rows = build(1)
+        if len(rows) > max_frames:
+            if not max_gap:
+                return rows, 1, max_gap
+            max_gap *= 2
+            continue
+        lo, hi = 1, 4 * max_frames + 1              # lo fits; hi is taken not to
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            cand = build(mid)
+            if len(cand) <= max_frames:
+                lo, rows = mid, cand
+            else:
+                hi = mid
+        return rows, lo, max_gap
+
+
 def select(grid: np.ndarray, mass: np.ndarray, total: np.ndarray, afps: int,
-           max_frames: int, min_gap_s: Fraction, max_gap_s: Fraction) -> tuple[list[dict], int, int]:
-    """Keep one frame per stretch. If that is over the limit, raise the novelty threshold in
-    fixed steps until it fits, then bisect down to the lowest threshold that still fits. If
-    even the highest threshold does not fit (the time limit alone makes too many stretches),
-    double the time limit and start again. Returns rows, threshold, time limit in frames."""
+           max_frames: int, min_gap_s: Fraction, max_gap_s: Fraction,
+           rule: str = "threshold") -> tuple[list[dict], int, int]:
+    """Keep one frame per stretch. Threshold rule: if that is over the limit, raise the
+    novelty threshold in fixed steps until it fits, then bisect down to the lowest threshold
+    that still fits. If even the highest threshold does not fit (the time limit alone makes
+    too many stretches), double the time limit and start again. Returns rows, threshold (or
+    shares for the equal-change rule), time limit in frames."""
     g = grid.astype(np.int16)
     min_gap = max(1, int(min_gap_s * afps))
     max_gap = int(max_gap_s * afps)
     cuts = np.flatnonzero(total >= CUT_MEAN * CELLS)
+    if rule == "equal-change":
+        return select_equal_change(g, mass, cuts, max_frames, min_gap, max_gap)
     tau_max = 255 * CELLS
     while True:
         lo, hi = TAU_MIN - 1, TAU_MIN               # lo never fits (or is below the floor); hi is tried
@@ -317,7 +398,8 @@ def analyse(video: Path, settings: dict):
     mass, total = change_signal(grid)
     rows, tau, max_gap = select(grid, mass, total, afps, settings["max_frames"],
                                 Fraction(settings["min_gap_seconds"]),
-                                Fraction(settings.get("max_gap_seconds", "0")))
+                                Fraction(settings.get("max_gap_seconds", "0")),
+                                settings.get("rule", "threshold"))
     ow, oh = output_size(info["width"], info["height"], settings["max_edge"], settings["profile"])
     wanted = sorted({r["frame_index"] for r in rows})
     pixels = dict(extract_frames(video, afps, wanted, ow, oh, settings["threads"]))
@@ -376,8 +458,13 @@ def convert(video: Path, out: Path, settings: dict, sidecar: Path | None) -> dic
               f"{info['frame_rate']} fps, {info['codec']})")
     md.append(f"- Frames kept: {len(rows)} of {analysed} analysed "
               f"({afps} per second), saved at {ow}x{oh}")
-    limit_note = ("reached, so smaller changes were skipped" if tau > TAU_MIN else "not reached")
-    md.append(f"- Frame limit: {settings['max_frames']} ({limit_note})")
+    rule = settings.get("rule", "threshold")
+    if rule == "equal-change":
+        md.append(f"- Selection: one frame per equal share of the picture's cumulative change, "
+                  f"{tau} shares; frame limit {settings['max_frames']}")
+    else:
+        limit_note = ("reached, so smaller changes were skipped" if tau > TAU_MIN else "not reached")
+        md.append(f"- Frame limit: {settings['max_frames']} ({limit_note})")
     gap_set = Fraction(settings.get("max_gap_seconds", "0"))
     gap_used = Fraction(max_gap, afps) if max_gap else Fraction(0)
     if max_gap:
@@ -454,7 +541,9 @@ def convert(video: Path, out: Path, settings: dict, sidecar: Path | None) -> dic
         "settings": settings,
         "output_size": [ow, oh],
         "analysed_frames": analysed,
-        "novelty_threshold": tau,
+        "selection": rule,
+        "novelty_threshold": tau if rule == "threshold" else None,
+        "equal_change_shares": tau if rule == "equal-change" else None,
         "max_gap_used_seconds": str(gap_used),
         "subtitles": sub_note,
         "bundle_sha256": b_hash,
@@ -491,6 +580,9 @@ def main(argv=None) -> int:
     c.add_argument("--max-gap-seconds", default="30",
                    help="longest stretch one frame may stand for while the picture moves; "
                         "0 turns the limit off (default 30)")
+    c.add_argument("--rule", choices=["threshold", "equal-change"], default="threshold",
+                   help="how stretches are found: a novelty threshold raised until the frames "
+                        "fit the limit (default), or equal shares of the cumulative change")
     c.add_argument("--profile", choices=["claude", "none"], default="claude",
                    help="size frames to a model's billing grid (default claude: 28-pixel patches)")
     c.add_argument("--image-format", choices=["png", "jpg"], default="png")
@@ -509,6 +601,7 @@ def main(argv=None) -> int:
         "max_edge": args.max_edge,
         "min_gap_seconds": str(args.min_gap_seconds),
         "max_gap_seconds": str(args.max_gap_seconds),
+        "rule": args.rule,
         "profile": args.profile,
         "image_format": args.image_format,
         "threads": args.threads,
