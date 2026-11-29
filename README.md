@@ -5,15 +5,20 @@ agent-readable bundle (labelled images plus a text manifest), so an AI model spe
 far fewer tokens to "watch" it than it would at a human frame rate.
 
 **Status:** early prototype. `v2md.py` implements the deterministic layer only (frame
-selection, timeline, Markdown, hashes). It has been run on one synthetic 43-second test
-clip, not on real video and not on any benchmark. The model-written layer (scene
-descriptions, speech-to-text) does not exist yet.
+selection, timeline, Markdown, hashes). It has been run on a synthetic test clip and on
+one open film (Tears of Steel, 12 minutes), not on any benchmark. `model_layer.py` adds
+the model-written layer (scene descriptions through a local Ollama vision model) and has
+been run on the same material with two small models. There is no speech-to-text yet.
+`docs/handoff.md` has the numbers.
 
 ## Contents
 
 | File | What it is |
 | --- | --- |
 | [`v2md.py`](v2md.py) | Prototype converter: video in, `video.md` + `frames/` + `manifest.json` out |
+| [`model_layer.py`](model_layer.py) | Adds a labelled, model-written section to `video.md` and writes `model.json`, using an Ollama vision model |
+| [`tools/make_synthetic_clip.sh`](tools/make_synthetic_clip.sh) | Builds the 43-second synthetic test clip (five scenes, embedded subtitles) with ffmpeg |
+| [`docs/handoff.md`](docs/handoff.md) | Current state, machines, results so far and next steps |
 | [`docs/report-summary.md`](docs/report-summary.md) | Two-page summary: findings, gap, design, plan, risks |
 | [`docs/prior-work.md`](docs/prior-work.md) | Survey of prior studies and tools, with links and a gap analysis |
 | [`docs/research-plan.md`](docs/research-plan.md) | Hypotheses, converter design, bundle format, evaluation, phases, risks |
@@ -26,23 +31,44 @@ Needs Python 3.10+, `numpy`, `Pillow`, and the `ffmpeg` and `ffprobe` programs.
 python3 v2md.py convert input.mp4 -o out/            # writes out/video.md, out/frames/, out/manifest.json
 python3 v2md.py convert input.mp4 -o out/ --max-frames 20
 python3 v2md.py verify input.mp4 out/                # re-runs the analysis and compares hashes
+tools/make_synthetic_clip.sh out/synthetic.mp4       # 43-second test clip; needs ffmpeg with drawtext and a TTF font
 ```
+
+The optional model layer needs a running [Ollama](https://ollama.com) server with a
+vision-capable model (tested with `qwen3.5:2b` and `gemma4:e4b`):
+
+```
+python3 model_layer.py out/ --model qwen3.5:2b --summary   # writes out/model.json, adds a section to out/video.md
+python3 model_layer.py out/ --model gemma4:e4b --limit 3 --no-markdown   # try three frames, touch nothing but model.json
+```
+
+The section it adds is marked `<!-- model-layer:start -->` ... `<!-- model-layer:end -->`,
+names the model and its digest, and is not covered by the bundle hash; `verify` ignores it.
 
 How it chooses frames: the video is examined at 4 frames per second on a 64x36
 brightness grid. A new stretch starts when the picture differs enough from the first
-frame of the current stretch; each stretch keeps its calmest frame. If that gives more
-frames than `--max-frames`, the threshold is raised in fixed steps until it fits.
-Subtitles already in the file (or a `--subs` sidecar) are placed under the stretch they
-start in. No speech recognition is run.
+frame of the current stretch; each stretch keeps its calmest frame. A stretch in which
+the picture keeps moving is also cut every `--max-gap-seconds` (default 30), so no moving
+minute of video is left without a frame; a static stretch is not cut, so a long still
+slide stays one frame. If that gives more frames than `--max-frames`, the threshold is
+raised in fixed steps until it fits and then bisected down to the lowest value that
+still fits; if the time limit alone makes too many frames, it is doubled. The manifest
+records why each frame was kept (`change`, `time` or `start`). Subtitles already in the
+file (or a `--subs` sidecar) are placed under the stretch they start in. No speech
+recognition is run.
 
 Known limits of this version:
 
-- Tested on one synthetic clip. Thresholds are first guesses, not tuned on real video.
+- Tested on one synthetic clip and one film. Thresholds are first guesses; only the time
+  limit and the threshold search have been adjusted from real video.
 - Continuous motion is capped at one frame per second, so it saves nothing there.
-- When the frame limit binds, a slide that builds up may be shown mid-build.
+- When the frame limit binds, a slide that builds up may be shown mid-build, and a frame
+  forced by the time limit is the calmest frame of its window, not the most informative.
 - "Shot" numbers are approximate; a large on-screen change can count as a new shot.
-- Identical output was confirmed across runs and decoder thread counts on one machine
-  only. Other machines and ffmpeg builds are untested.
+- The motion label is a whole-frame mean, so a small moving element on a static
+  background reads as "minor change" or "still".
+- Identical output across runs and decoder thread counts was confirmed on one machine
+  (ffmpeg 8.1.3 static build). Other machines and ffmpeg builds are untested.
 - Frame labels are in file names and the Markdown, not drawn on the images.
 
 ## The idea in three sentences

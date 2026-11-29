@@ -28,6 +28,12 @@ tokens than clock-based frame sampling.
 ```
 python3 v2md.py convert input.mp4 -o out/
 python3 v2md.py verify input.mp4 out/
+python3 model_layer.py out/ --model qwen3.5:2b --summary   # optional model layer
+tools/make_synthetic_clip.sh out/synthetic.mp4             # reproducible 43 s test clip
 ```
 
-Needs Python 3.10+, `numpy`, `Pillow`, and the `ffmpeg` and `ffprobe` programs.
+`v2md.py` needs Python 3.10+, `numpy`, `Pillow`, and the `ffmpeg` and `ffprobe` programs.
+`model_layer.py` needs only the standard library and a running Ollama server with a
+vision model. Model inference and ffmpeg work run on the GPU server (see `docs/handoff.md`, "Machines"), never
+on the Mac. On the GPU server ffmpeg is in `~/.local/bin`, which non-interactive SSH commands do
+not have on PATH: prefix them with `export PATH=$HOME/.local/bin:$PATH`.
