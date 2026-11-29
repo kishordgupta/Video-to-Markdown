@@ -17,8 +17,10 @@ This file carries the context of the chat where the project started (27-28 Novem
 7. In Claude Code: approved creating the private repository, then working on the GPU server, then
    downloading a pinned ffmpeg build to the GPU server, then downloading Tears of Steel as the
    first real test video.
-8. Commit, merge into `main` and push (done for `feat/model-layer`, 29 November).
+8. Commit, merge into `main` and push (done for `feat/model-layer` and
+   `feat/equal-change`, 29 November; each step approved separately).
 9. "Try equal-change sampling next."
+10. "Question harness" (chosen over adding test videos as the next step).
 
 
 ## What exists
@@ -28,16 +30,17 @@ This file carries the context of the chat where the project started (27-28 Novem
 | `docs/prior-work.md` | Survey of 33 papers plus tools and provider docs, with a gap table |
 | `docs/research-plan.md` | Hypotheses, design, bundle format, evaluation, six phases |
 | `docs/report-summary.md` | Two-page summary (also a Claude doc: https://claude.ai/artifact/RxC8yDpBZK7NMfMk3ktkf4) |
-| `v2md.py` | Deterministic layer, now **0.3.0**: two selection rules (`--rule threshold`, the default, or `--rule equal-change`), a time limit on moving stretches, selection reason per frame. Identical output across thread counts on the GPU server for both rules, `verify` matches |
+| `v2md.py` | Deterministic layer, now **0.4.0**: three selection rules (`--rule threshold`, the default; `--rule equal-change`; `--rule uniform`, the clock-based baseline), a time limit on moving stretches, selection reason per frame. Identical output across thread counts on the GPU server, `verify` matches |
 | `tools/coverage.py` | Per-frame representation error of one or more bundles of the same video; a pixel-level proxy for how well the kept frames stand for the rest |
+| `bench/` | Question harness (`harness.py run` and `report`), question sets for Tears of Steel (44) and the synthetic clip (15), and 30 result files: gemma4:e4b and gemma3:12b on three rules at 20, 60 and 150 frames, no-frames controls, the synthetic clip, and a 1 fps reference run with gemma4 |
 | `model_layer.py` | Model-written layer over a bundle, through Ollama, now **0.1.1** (prompt no longer leaks the index into descriptions). Run on the synthetic clip and on Tears of Steel with two models |
 | `tools/make_synthetic_clip.sh` | Reproduces the 43-second synthetic test clip (five scenes, embedded subtitles) |
-| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds six commits: the three from the chat and the three from `feat/model-layer` (model layer, v2md 0.2.0, docs), pushed 29 November |
-| Branch `feat/equal-change` | Local only, **uncommitted**: v2md 0.3.0, `tools/coverage.py`, this file, README and CLAUDE.md changes |
+| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds nine commits: three from the chat, three from `feat/model-layer` and three from `feat/equal-change` (v2md 0.3.0, coverage tool, docs), pushed 29 November |
+| Branch `feat/question-harness` | Local only, **uncommitted**: v2md 0.4.0, `bench/`, this file, README and CLAUDE.md changes |
 | Copy on the GPU server | `~/agent-video-converter` on the GPU server, mirrored by rsync from the Mac; venv at `.venv`; runs under `~/v2md-runs/` |
 | Test video | Tears of Steel 720p (CC BY 3.0, Blender Foundation) at `~/v2md-runs/samples/tos/tears_of_steel_720p.mov` on the GPU server: 12:14, 1280x534, 24 fps, H.264 + MP3, no subtitle track, 372,178,639 bytes, SHA-256 `efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f` |
 | Local bundles | On the Mac, git-ignored: `bundle/syn-a/` (synthetic clip, v2md 0.1.0, qwen3.5:2b layer), `bundle/tos-a/` (Tears of Steel, 0.1.0, 42 frames), `bundle/tos2-a/` (Tears of Steel, 0.2.0 threshold rule, 59 frames, qwen3.5:2b layer with the fixed prompt) and `bundle/tos3-60/` (Tears of Steel, 0.3.0 equal-change rule, 60 frames, no model layer) |
-| Runs on real video | **One film** (Tears of Steel). Still wanted: a lecture and a screen recording |
+| Runs on real video | **One film** (Tears of Steel), converted under all three rules at 20, 60 and 150 frames and questioned with one model. Still wanted: a lecture and a screen recording |
 
 ## Machines
 
@@ -85,6 +88,13 @@ that Ollama splits even the 2B model between CPU and GPU, so answers take 1-3.5 
   (SmolVLM2-500M under Apache 2.0, FastVLM-0.5B, LFM2-VL-450M under Liquid's own licence,
   Whisper base at about 200 MB). Model output can differ across GPUs, so model-written
   text cannot carry the determinism guarantee.
+- First question-harness pilot (one film, two small models, 44 questions): at 20 and 60
+  frames the threshold, equal-change and uniform rules are within noise of each other.
+  At 150 frames (20% of the 1 fps tokens) the ranking depends on the model: with gemma4
+  the change-driven rules answer 35 and 36 questions against uniform's 31 and match the
+  1 fps reference (34) at a fifth of its tokens; with gemma3 uniform answers 40 against
+  threshold's 32 (p = 0.02) with equal-change at 37. Every framed run beats the no-frames
+  control from 60 frames up; the control itself scores 39 to 43% on this well-known film.
 
 ## Design position (proposed, not all confirmed by the user)
 
@@ -236,26 +246,174 @@ Which rule helps a model answer questions is exactly hypothesis H1 and cannot be
 by pixels. It needs the Phase 2 evaluation harness (questions at equal tokens). Until
 then the threshold rule remains the default and both stay available.
 
+## Question harness: the selection rules against a uniform baseline (29 November)
+
+The third next step was to choose between the selection rules with questions rather than
+pixels. This is the first run of the Phase 2 harness (research plan, section 8), scaled
+to what one evening on the GPU server allows: one film, one small model, a hand-written question
+set. It is a pilot, not a finding.
+
+**What was built.**
+
+- `bench/questions/tos.json`: 44 four-option questions about Tears of Steel, 31 about
+  what is visible and 13 that depend on timing or order (`temporal: true`). Written by
+  hand from contact sheets at one frame every 3 s (`ffmpeg fps=1/3`), so they do not
+  favour any rule's frames; each records the seconds at which its answer is visible.
+  Correct letters are spread 11/10/12/11 over A to D. `bench/questions/synthetic.json`:
+  15 questions about the synthetic clip (10 visible, 5 temporal), from the generator
+  script.
+- `bench/harness.py run`: sends every kept frame of a bundle in time order, a line of
+  frame times (the same information as the bundle's timeline), then one question per
+  request at temperature 0, seed 0, and parses the letter. `--no-frames` asks the same
+  questions with no picture, a control for what the model knows or guesses. Each result
+  file records the model name and digest, the bundle hash and every reply. `report`
+  prints accuracy with 95% Wilson intervals, temporal and non-temporal separately, and
+  McNemar's exact test on pairs of runs at the same frame budget.
+- `v2md.py` 0.4.0 adds `--rule uniform`: the middle frame of each of N equal time
+  shares, no change analysis, no merging. It is the clock-based baseline at the same
+  frame count, so the same image tokens. Threshold and equal-change output is unchanged
+  (the 60-frame threshold bundle's frames are identical to the 0.2.0 one; its hash
+  differs only through the `rule` setting that 0.3.0 added to the manifest).
+
+**Model and cost.** `gemma4:e4b` (8B, Q4_K_M, digest `c6eb396dbd59`) through Ollama
+0.40.14 on the GPU server, loaded 69% on CPU because the GPUs are full. It reuses the prompt cache
+across questions, so a run costs one evaluation of all frames (about 94 tokens per
+644x280 frame for this model, 14,100 tokens at 150 frames, 5 to 8 minutes on CPU) and
+then 1 to 5 s per question. `qwen3.5:9b` does not reuse the cache on this server (every
+question re-reads all frames, 33 s each at 15 frames), so it ran only on the synthetic
+clip, scoring 14/15 against gemma4's 10/15. `qwen3-vl:8b` spends about 1,100 tokens per
+frame at this size and was not used. All nine film runs took 55 minutes.
+
+Cache reuse by model on this server, measured with three questions on the 15-frame
+synthetic bundle (seconds for questions 1, 2, 3; prompt tokens): `gemma4:e4b` 41, 0.7,
+0.8 (1,887); `gemma3:12b` 113, 1.5, 1.8 (4,348); `mistral-small3.2:24b` 99, 1.5, 1.6
+(5,473); `qwen3.5:2b` 24, 15, 15; `qwen3.5:4b` 30, 20, 20; `qwen3.5:9b` 56, 34, 33 (all
+about 3,620). The first question includes loading the model. `qwen3.5:2b` also answered
+one of three questions with a sentence instead of a letter. A 734-frame request with PNG
+frames (171 MB) was refused with HTTP 413; the 1 fps reference run therefore uses a
+JPEG bundle (`--image-format jpg`, same frames, same size).
+
+**Results**, gemma4:e4b, Tears of Steel, 44 questions. Image tokens are under the Claude
+profile (230 per frame); the 1 fps reference is 168,820 tokens.
+
+| Frames | Threshold | Equal-change | Uniform | Image tokens | Share of 1 fps |
+| --- | --- | --- | --- | --- | --- |
+| none (control) | 17/44 (39%) | same | same | 0 | 0 |
+| 20 | 25 (57%) | 22 (50%) | 24 (55%) | 4,600 | 2.7% |
+| 60 | 32 (73%), 59 frames | 29 (66%) | 30 (68%) | 13,800 | 8.2% |
+| 150 | 35 (80%) | 36 (82%) | 31 (70%) | 34,500 | 20.4% |
+| 734 (1 fps reference) | | | 34 (77%) | 168,820 | 100% |
+
+Temporal questions (13 of the 44): control 6; at 20 frames 8, 6, 6; at 60 frames 8, 8,
+9; at 150 frames 9, 8, 9 (threshold, equal-change, uniform); 1 fps 8. Non-temporal
+(31): control 11; at 20 frames 17, 16, 18; at 60 frames 24, 21, 21; at 150 frames 26,
+28, 22; 1 fps 26.
+
+The 1 fps reference is `--rule uniform --max-frames 734` on the same 644x280 frames,
+saved as JPEG because 734 PNGs exceed Ollama's request limit. For gemma4 it is a
+69,138-token prompt: 48 minutes for the first question on this CPU-bound server, then 10
+to 25 s per question because every request re-sends 734 images, 57 minutes in all.
+
+A 95% interval at n = 44 is about 14 points wide each way. McNemar's test finds no pair
+of rules at the same budget significant (p from 0.18 to 1.0); every framed run beats the
+control at 60 and 150 frames (p at most 0.01), and at 20 frames only the threshold run
+comes close (p = 0.06). Against the 1 fps reference, the 20-frame runs are behind (p
+0.01 to 0.05) and nothing from 60 frames up differs from it (p at least 0.30). Full
+tables: `bench/harness.py report bench/results/*.json`; per-question grid with
+`--matrix`.
+
+**What the per-question record shows** (`bench/results/tos-*-gemma4e4b.json`):
+
+- The control's 39% is well above the 25% of chance: the model knows something about
+  this well-known open film, or some distractors are weak. Four questions were wrong
+  under every condition: the drink carton (tos07), two ordering questions (tos32, tos34)
+  and a before/after question (tos36).
+- The equal-change rule's first-share miss predicted last time is real. "What is the
+  first thing shown after the opening" (tos30, the engines firing) is wrong under
+  equal-change at 20 and 60 frames, where the black fade stands for the opening, and
+  right under the threshold rule at every budget; at 150 frames equal-change has a frame
+  there and gets it.
+- At 150 frames the change-driven rules lead uniform (35 and 36 against 31). Uniform
+  misses the organ, the dish antenna, the walking robot, the red car and the embrace:
+  short shots that fall between its 4.9 s ticks, where the threshold and equal-change
+  rules each keep a frame.
+- Questions that need one short moment (the magenta street text tos10, the ERROR panel
+  tos37, the red car tos22) were answered only at 150 frames, under any rule.
+- Synthetic clip, gemma4: threshold 10/15, equal-change 10/15, uniform 11/15; control
+  4/15 (chance). The three bundles share most frames; the misses are slide text and
+  durations. qwen3.5:9b: 14/15, missing only the title slide's duration.
+
+**Second model: gemma3:12b** (Q4_K_M, digest `f4031aab637d`, about 290 tokens per
+frame, 43,500 at 150 frames; its first question at 150 frames takes about 20 minutes,
+which is why the harness's request timeout is now an hour). Same bundles, same
+questions:
+
+| Frames | Threshold | Equal-change | Uniform |
+| --- | --- | --- | --- |
+| none (control) | 19/44 (43%) | same | same |
+| 20 | 24 (55%) | 27 (61%) | 25 (57%) |
+| 60 | 30 (68%), 59 frames | 29 (66%) | 31 (70%) |
+| 150 | 32 (73%) | 37 (84%) | 40 (91%) |
+
+Temporal: control 4; at 20 frames 5, 7, 6; at 60 frames 9, 6, 8; at 150 frames 8, 9,
+11. At 20 and 60 frames the rules are again within noise. At 150 frames the order is
+the reverse of gemma4's: uniform leads threshold by nine questions to one (p = 0.02),
+equal-change sits between (7 to 2 against threshold, p = 0.18; 2 to 5 against uniform,
+p = 0.45). The threshold run's extra misses are spread over content and order questions
+(the ERROR panel, the sitting man after the credits, the credits' director, the
+holograms, the eye colour, the carton order): nothing in the per-question grid singles
+out a scene. Synthetic clip: threshold 10/15, equal-change 10/15, uniform 12/15,
+control 7/15.
+
+**Reading.** Two models, one film, 44 questions. What holds for both models: every
+framed run beats the no-frames control from 60 frames up; accuracy rises with the frame
+budget up to 150 frames, 20% of the 1 fps tokens; the equal-change rule is never worst at
+150. What does not hold: the ranking of the rules. With gemma4 the two change-driven
+rules lead uniform at 150 frames (35 and 36 to 31, p 0.18 to 0.29); with gemma3 uniform
+leads threshold (40 to 32, p = 0.02) and equal-change is between. H1 is neither
+confirmed nor refuted, and the answer may differ by model: a guess worth testing is that
+the threshold rule's crowding of busy minutes (ten frames in one minute at 60 frames,
+more at 150) gives a model many near-duplicates to tell apart, where uniform's regular
+spacing and regular time list are easier to follow. The threshold rule stays the default
+for now only because no rule wins on both models; the equal-change rule's first-share
+miss (tos30) is its one consistent defect, and it is the steadier of the two
+change-driven rules at 150 frames. Deciding needs more questions, more videos and at
+least one strong model.
+
+H2 (keep 95% of the 1 fps accuracy at 25% of its tokens or fewer) holds on this film
+and model: the 150-frame bundles answer 35 and 36 questions against the reference's 34
+at 20.4% of its tokens, and the 59-frame threshold bundle answers 32 (94% of 34) at
+8.2%. Two cautions. The reference is weaker than it looks: an 8B model reading 734
+frames in a 69,000-token prompt misses things it gets from 150 frames (the "40 YEARS
+LATER" caption, the candles, the caption-before-title order), so part of the gap is the
+model's capacity, not the converter's merit, and a stronger model may gain more from 1
+fps. And the reference was asked once, from JPEG frames, on 44 questions.
+
 ## Next steps
 
-1. **Commit `feat/equal-change`** (v2md 0.3.0, `tools/coverage.py`, docs), merge into
-   `main` and push. `feat/model-layer` was merged and pushed on 29 November.
-2. **More real test videos**: a lecture and a screen recording are still missing. The
-   user's own screen recording is the most relevant workload (research plan, section
-   8.1); put files in `samples/` (git-ignored), rsync to `~/v2md-runs/samples/` on the GPU server.
-3. **Choose between the two selection rules with questions, not pixels**: that is the
-   Phase 2 harness (research plan, section 8), run on both rules at equal tokens. Still
-   open from Tears of Steel: the motion label is a whole-frame mean; the noise gate hides
-   small changes; a time-forced frame is the calmest frame of its window; the equal-change
-   rule's first share can swallow a dark opening together with the first real shots.
-4. **Baselines**: uniform one frame per second, slidegeist, vidwise and claude-real-video
-   on the same videos, compared at equal tokens.
-5. **Phase 1 of the research plan**: measure real token counts with provider
-   token-counting endpoints; test determinism across two machines. The Mac is arm64 and
-   the GPU server is x86_64, a good D3 test, but the Mac needs ffmpeg first (BtbN has no macOS
-   builds, so the version will differ, which is itself part of the test).
-6. Optional speech-to-text: `gemma4:e4b` accepts audio through Ollama; Whisper is not
-   installed anywhere. Either would live in the model layer, never in the core.
+1. **Commit `feat/question-harness`** (v2md 0.4.0, `bench/`, docs), merge into `main`
+   and push. `feat/equal-change` was merged and pushed on 29 November.
+2. **More questions and a second model.** 44 questions give 14-point intervals; about
+   150 to 300 are needed to see a five-point difference between rules. A second model
+   that reuses the prompt cache on the GPU server would double the evidence at no cost in
+   question writing; `gemma3:12b` has been run (see the harness section) and
+   `mistral-small3.2:24b` also reuses the cache and is untried. A less famous video
+   would remove the prior-knowledge floor the control shows (39% and 43%).
+3. **More real test videos**: a lecture and a screen recording are still missing, with
+   questions for each. The user's own screen recording is the most relevant workload
+   (research plan, section 8.1); put files in `samples/` (git-ignored), rsync to
+   `~/v2md-runs/samples/` on the GPU server.
+4. **The 1 fps reference with a stronger model** (H2): gemma4 answered 34/44 from 734
+   frames, no better than from 150. Whether that is the converter or the model's
+   capacity needs a model that can use 734 frames; on the GPU server that means `gemma3:12b` or
+   `mistral-small3.2:24b` with a context of about 220,000 or 270,000 tokens, which may
+   not fit the shared GPUs, or an API model with real token counts (Phase 1).
+5. **Baselines beyond uniform**: slidegeist, vidwise and claude-real-video on the same
+   videos at equal tokens.
+6. **Phase 1 of the research plan**: real token counts from provider token-counting
+   endpoints; determinism across two machines (the Mac is arm64, the GPU server x86_64; the Mac
+   needs ffmpeg first).
+7. Optional speech-to-text in the model layer only.
 
 ## Known limits
 
@@ -288,6 +446,21 @@ then the threshold rule remains the default and both stay available.
 - The summary's length is asked for, not enforced; qwen3.5:2b wrote eight sentences for
   a 59-frame index.
 - Tested on the synthetic clip and one film.
+
+`bench/harness.py`:
+
+- One request per question, all frames each time; practical only on a server that
+  reuses the prompt cache (gemma4 on the GPU server does, qwen3.5 does not). Ollama only.
+- Frame times are given as text before the images; the frames themselves carry no label,
+  so a model may lose track of which image is which. A 95% context guard aborts a run
+  whose prompt would be truncated.
+- The questions were written by the same author as the converter, from contact sheets at
+  3 s spacing, so events shorter than that are under-represented, and the author knew
+  what the rules tend to miss.
+- The no-frames control is the only check on prior knowledge; it is 39 to 43% on this
+  film.
+- One film, two small models, one seed. The two models rank the rules differently at
+  150 frames. Nothing here is a benchmark result.
 
 ## Open questions for the user
 

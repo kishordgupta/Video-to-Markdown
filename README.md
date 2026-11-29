@@ -8,8 +8,11 @@ far fewer tokens to "watch" it than it would at a human frame rate.
 selection, timeline, Markdown, hashes). It has been run on a synthetic test clip and on
 one open film (Tears of Steel, 12 minutes), not on any benchmark. `model_layer.py` adds
 the model-written layer (scene descriptions through a local Ollama vision model) and has
-been run on the same material with two small models. There is no speech-to-text yet.
-`docs/handoff.md` has the numbers.
+been run on the same material with two small models. `bench/` holds the first question
+harness: hand-written multiple-choice questions about the two test videos, a runner that
+scores a local vision model on any bundle, and the first results, which compare the two
+selection rules with a uniform-sampling baseline at equal tokens. There is no
+speech-to-text yet. `docs/handoff.md` has the numbers.
 
 ## Contents
 
@@ -19,6 +22,9 @@ been run on the same material with two small models. There is no speech-to-text 
 | [`model_layer.py`](model_layer.py) | Adds a labelled, model-written section to `video.md` and writes `model.json`, using an Ollama vision model |
 | [`tools/make_synthetic_clip.sh`](tools/make_synthetic_clip.sh) | Builds the 43-second synthetic test clip (five scenes, embedded subtitles) with ffmpeg |
 | [`tools/coverage.py`](tools/coverage.py) | Pixel-level representation error of one or more bundles of the same video, for comparing selection rules |
+| [`bench/harness.py`](bench/harness.py) | Question harness: asks an Ollama vision model multiple-choice questions from a bundle's frames, scores them, and compares paired runs |
+| [`bench/questions/`](bench/questions/) | The question sets: 44 for Tears of Steel, 15 for the synthetic clip, each marked temporal or not |
+| [`bench/results/`](bench/results/) | Result files from the runs reported in `docs/handoff.md`, with every model reply |
 | [`docs/handoff.md`](docs/handoff.md) | Current state, machines, results so far and next steps |
 | [`docs/report-summary.md`](docs/report-summary.md) | Two-page summary: findings, gap, design, plan, risks |
 | [`docs/prior-work.md`](docs/prior-work.md) | Survey of prior studies and tools, with links and a gap analysis |
@@ -32,10 +38,23 @@ Needs Python 3.10+, `numpy`, `Pillow`, and the `ffmpeg` and `ffprobe` programs.
 python3 v2md.py convert input.mp4 -o out/            # writes out/video.md, out/frames/, out/manifest.json
 python3 v2md.py convert input.mp4 -o out/ --max-frames 20
 python3 v2md.py convert input.mp4 -o out/ --rule equal-change   # the other selection rule
+python3 v2md.py convert input.mp4 -o out/ --rule uniform        # clock-based baseline, same frame count
 python3 v2md.py verify input.mp4 out/                # re-runs the analysis and compares hashes
 tools/make_synthetic_clip.sh out/synthetic.mp4       # 43-second test clip; needs ffmpeg with drawtext and a TTF font
 tools/coverage.py input.mp4 out-a/ out-b/            # compare bundles of the same video
 ```
+
+The question harness needs the same Ollama server as the model layer:
+
+```
+bench/harness.py run out/ bench/questions/tos.json -o bench/results/my-run.json --model gemma4:e4b
+bench/harness.py run --no-frames bench/questions/tos.json -o bench/results/control.json --model gemma4:e4b
+bench/harness.py report bench/results/*.json        # accuracy table and paired McNemar tests
+```
+
+It sends every kept frame with its time, then one question at a time, so a server that
+caches the prompt prefix answers each question after the first in about a second. The
+result file records the model, its digest, every reply, and the bundle's hash.
 
 The optional model layer needs a running [Ollama](https://ollama.com) server with a
 vision-capable model (tested with `qwen3.5:2b` and `gemma4:e4b`):
@@ -63,8 +82,12 @@ threshold, summed over the video, and the sum is split into equal shares with on
 per share, under the same time limit. On a film it spreads frames far more evenly over
 time than the threshold rule and needs almost no time-forced frames, at the cost of a
 somewhat higher pixel-level representation error. `tools/coverage.py` measures that error
-for any bundles of the same video. Which rule serves a model better is an open question
-for the evaluation phase.
+for any bundles of the same video. `--rule uniform` keeps the middle frame of each of
+`--max-frames` equal time shares, with no change analysis at all: it is the clock-based
+baseline the other two rules are compared with, at the same frame count and so the same
+image tokens. The first question-harness results on the two rules and the baseline are in
+`docs/handoff.md`; they come from one film, two small models and 44 questions, so they
+are a pilot, not a finding.
 
 Subtitles already in the file (or a `--subs` sidecar) are placed under the stretch they
 start in. No speech recognition is run.
