@@ -17,6 +17,9 @@ This file carries the context of the chat where the project started (27-28 Novem
 7. In Claude Code: approved creating the private repository, then working on the GPU server, then
    downloading a pinned ffmpeg build to the GPU server, then downloading Tears of Steel as the
    first real test video.
+8. Commit, merge into `main` and push (done for `feat/model-layer`, 29 November).
+9. "Try equal-change sampling next."
+
 
 ## What exists
 
@@ -25,14 +28,15 @@ This file carries the context of the chat where the project started (27-28 Novem
 | `docs/prior-work.md` | Survey of 33 papers plus tools and provider docs, with a gap table |
 | `docs/research-plan.md` | Hypotheses, design, bundle format, evaluation, six phases |
 | `docs/report-summary.md` | Two-page summary (also a Claude doc: https://claude.ai/artifact/RxC8yDpBZK7NMfMk3ktkf4) |
-| `v2md.py` | Deterministic layer, now **0.2.0** (time limit on moving stretches, threshold bisection, selection reason per frame). Identical output across thread counts on the GPU server, `verify` matches |
+| `v2md.py` | Deterministic layer, now **0.3.0**: two selection rules (`--rule threshold`, the default, or `--rule equal-change`), a time limit on moving stretches, selection reason per frame. Identical output across thread counts on the GPU server for both rules, `verify` matches |
+| `tools/coverage.py` | Per-frame representation error of one or more bundles of the same video; a pixel-level proxy for how well the kept frames stand for the rest |
 | `model_layer.py` | Model-written layer over a bundle, through Ollama, now **0.1.1** (prompt no longer leaks the index into descriptions). Run on the synthetic clip and on Tears of Steel with two models |
 | `tools/make_synthetic_clip.sh` | Reproduces the 43-second synthetic test clip (five scenes, embedded subtitles) |
-| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds the three chat commits |
-| Branch `feat/model-layer` | Local only, **uncommitted**: `model_layer.py`, `tools/`, this file, README and CLAUDE.md changes |
+| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds six commits: the three from the chat and the three from `feat/model-layer` (model layer, v2md 0.2.0, docs), pushed 29 November |
+| Branch `feat/equal-change` | Local only, **uncommitted**: v2md 0.3.0, `tools/coverage.py`, this file, README and CLAUDE.md changes |
 | Copy on the GPU server | `~/agent-video-converter` on the GPU server, mirrored by rsync from the Mac; venv at `.venv`; runs under `~/v2md-runs/` |
 | Test video | Tears of Steel 720p (CC BY 3.0, Blender Foundation) at `~/v2md-runs/samples/tos/tears_of_steel_720p.mov` on the GPU server: 12:14, 1280x534, 24 fps, H.264 + MP3, no subtitle track, 372,178,639 bytes, SHA-256 `efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f` |
-| Local bundles | On the Mac, git-ignored: `bundle/syn-a/` (synthetic clip, v2md 0.1.0, qwen3.5:2b layer), `bundle/tos-a/` (Tears of Steel, 0.1.0, 42 frames) and `bundle/tos2-a/` (Tears of Steel, 0.2.0, 59 frames, qwen3.5:2b layer with the fixed prompt) |
+| Local bundles | On the Mac, git-ignored: `bundle/syn-a/` (synthetic clip, v2md 0.1.0, qwen3.5:2b layer), `bundle/tos-a/` (Tears of Steel, 0.1.0, 42 frames), `bundle/tos2-a/` (Tears of Steel, 0.2.0 threshold rule, 59 frames, qwen3.5:2b layer with the fixed prompt) and `bundle/tos3-60/` (Tears of Steel, 0.3.0 equal-change rule, 60 frames, no model layer) |
 | Runs on real video | **One film** (Tears of Steel). Still wanted: a lecture and a screen recording |
 
 ## Machines
@@ -181,18 +185,69 @@ Checked by eye on five frames: the content descriptions were accurate (an engine
 called "a rocket launch" is defensible; the credits card was read exactly). The model
 layer adds about 3,000 tokens of text for 59 frames.
 
+## Equal-change sampling against the threshold rule (29 November)
+
+v2md 0.3.0 adds `--rule equal-change`, the candidate method of research plan stage 4: cap
+each analysed frame's change at the cut threshold (20 brightness units per cell, so a hard
+cut counts as one unit of novelty rather than minutes' worth of gradual motion), take the
+cumulative sum, and start a stretch wherever it crosses k/K of the total. The 30 s time
+limit applies as before (pieces in which nothing moved merge back into their neighbour),
+and a bisection finds the largest K that fits the budget. The threshold rule stays the
+default, so every 0.2.0 result stands: the synthetic clip's frames are byte-identical
+between 0.2.0 and 0.3.0, and both rules give the same 15 frames on it.
+
+`tools/coverage.py` gives a pixel-level way to compare bundles of the same video: for
+every analysed frame, the gated difference (same grid, same gate as v2md) between it and
+the frame that stands for it. Lower means the kept frames look more like the rest.
+
+Tears of Steel, both rules at three budgets (image tokens are the same at equal frame
+counts; frames per minute counts the 12 full minutes):
+
+| Budget | Rule | Kept | Time-forced | Stretch median / p90 / max | Frames per minute | Coverage error mean / p90 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 20 | threshold | 20 | 9 | 53 / 60 / 60 s | 0 to 5 | 47.3 / 71.1 |
+| 20 | equal-change | 20 | 1 | 38 / 60 / 61 s | 1 to 2 | 49.0 / 79.5 |
+| 60 | threshold | 59 | 12 | 7.8 / 30 / 30 s | 1 to 10 | 38.1 / 61.7 |
+| 60 | equal-change | 60 | 0 | 10.2 / 22 / 33 s | 3 to 8 | 41.1 / 70.8 |
+| 150 | threshold | 150 | 4 | 2.8 / 12 / 30 s | 2 to 23 | 25.7 / 47.6 |
+| 150 | equal-change | 150 | 0 | 3.8 / 9 / 16 s | 7 to 18 | 30.3 / 62.1 |
+
+What this says:
+
+- Equal-change spreads frames far more evenly across the film and needs almost no
+  time-forced frames: the change shares do the spreading. The threshold rule hugs the
+  biggest changes, which is why ten of its 60 frames land in the first minute and ten in
+  the ninth, and its frame count per minute swings from 1 to 10.
+- The threshold rule has the lower pixel-level error at every budget, by 4 to 18%. Its
+  frames sit where the picture changed most, so more of the surrounding frames look like
+  them. Equal-change pays for even coverage with frames that represent their stretch
+  less closely, and with one real miss: its first share runs 0:00 to 0:22 and its calmest
+  frame, at 0:08.5, is the black opening, so the engine-test shots from 0:10 to 0:22
+  have no frame at all. The threshold rule gave them four.
+- The "unrepresented" share (frames differing from their representative by at least the
+  base novelty, 0.5 per cell) is 92 to 97% for every bundle: a live-action film moves
+  all the time, so that criterion is too fine for it. Only the mean and p90 are
+  comparable.
+- Both rules are deterministic: at budget 60 the equal-change bundle hash, `frames/` and
+  `video.md` are identical across 1 and 4 decoder threads, and `verify` matches.
+- Speed is the same; the 4-thread converts took 50 to 63 s for either rule.
+
+Which rule helps a model answer questions is exactly hypothesis H1 and cannot be settled
+by pixels. It needs the Phase 2 evaluation harness (questions at equal tokens). Until
+then the threshold rule remains the default and both stay available.
+
 ## Next steps
 
-1. **Commit `feat/model-layer`** (v2md 0.2.0, model_layer 0.1.1, `tools/`, docs) and
-   merge or open a pull request.
+1. **Commit `feat/equal-change`** (v2md 0.3.0, `tools/coverage.py`, docs), merge into
+   `main` and push. `feat/model-layer` was merged and pushed on 29 November.
 2. **More real test videos**: a lecture and a screen recording are still missing. The
    user's own screen recording is the most relevant workload (research plan, section
    8.1); put files in `samples/` (git-ignored), rsync to `~/v2md-runs/samples/` on the GPU server.
-3. **Tune from what Tears of Steel showed**: the motion label is a whole-frame mean;
-   the noise gate hides small changes; time-forced frames are the calmest frame of their
-   30 s window, not the most informative one. Equal-change sampling (research plan,
-   stage 4) is the natural alternative to threshold plus time limit and would fill the
-   budget exactly without a search; worth trying side by side.
+3. **Choose between the two selection rules with questions, not pixels**: that is the
+   Phase 2 harness (research plan, section 8), run on both rules at equal tokens. Still
+   open from Tears of Steel: the motion label is a whole-frame mean; the noise gate hides
+   small changes; a time-forced frame is the calmest frame of its window; the equal-change
+   rule's first share can swallow a dark opening together with the first real shots.
 4. **Baselines**: uniform one frame per second, slidegeist, vidwise and claude-real-video
    on the same videos, compared at equal tokens.
 5. **Phase 1 of the research plan**: measure real token counts with provider
@@ -213,7 +268,9 @@ layer adds about 3,000 tokens of text for 59 frames.
 - Changes smaller than the noise gate (about 0.5 brightness units per cell on average,
   such as a small clock) never start a new stretch.
 - A frame forced by the time limit is the calmest frame of its window, which need not
-  be the most informative one.
+  be the most informative one. Under the equal-change rule the same applies to every
+  share: on Tears of Steel the first share's calmest frame is the black opening, which
+  then stands for the engine-test shots too.
 - The bisection assumes the frame count falls as the threshold rises; the merge rule
   can break that locally. The result is still deterministic, just not always the lowest
   fitting threshold.

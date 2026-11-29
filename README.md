@@ -18,6 +18,7 @@ been run on the same material with two small models. There is no speech-to-text 
 | [`v2md.py`](v2md.py) | Prototype converter: video in, `video.md` + `frames/` + `manifest.json` out |
 | [`model_layer.py`](model_layer.py) | Adds a labelled, model-written section to `video.md` and writes `model.json`, using an Ollama vision model |
 | [`tools/make_synthetic_clip.sh`](tools/make_synthetic_clip.sh) | Builds the 43-second synthetic test clip (five scenes, embedded subtitles) with ffmpeg |
+| [`tools/coverage.py`](tools/coverage.py) | Pixel-level representation error of one or more bundles of the same video, for comparing selection rules |
 | [`docs/handoff.md`](docs/handoff.md) | Current state, machines, results so far and next steps |
 | [`docs/report-summary.md`](docs/report-summary.md) | Two-page summary: findings, gap, design, plan, risks |
 | [`docs/prior-work.md`](docs/prior-work.md) | Survey of prior studies and tools, with links and a gap analysis |
@@ -30,8 +31,10 @@ Needs Python 3.10+, `numpy`, `Pillow`, and the `ffmpeg` and `ffprobe` programs.
 ```
 python3 v2md.py convert input.mp4 -o out/            # writes out/video.md, out/frames/, out/manifest.json
 python3 v2md.py convert input.mp4 -o out/ --max-frames 20
+python3 v2md.py convert input.mp4 -o out/ --rule equal-change   # the other selection rule
 python3 v2md.py verify input.mp4 out/                # re-runs the analysis and compares hashes
 tools/make_synthetic_clip.sh out/synthetic.mp4       # 43-second test clip; needs ffmpeg with drawtext and a TTF font
+tools/coverage.py input.mp4 out-a/ out-b/            # compare bundles of the same video
 ```
 
 The optional model layer needs a running [Ollama](https://ollama.com) server with a
@@ -53,9 +56,18 @@ minute of video is left without a frame; a static stretch is not cut, so a long 
 slide stays one frame. If that gives more frames than `--max-frames`, the threshold is
 raised in fixed steps until it fits and then bisected down to the lowest value that
 still fits; if the time limit alone makes too many frames, it is doubled. The manifest
-records why each frame was kept (`change`, `time` or `start`). Subtitles already in the
-file (or a `--subs` sidecar) are placed under the stretch they start in. No speech
-recognition is run.
+records why each frame was kept (`change`, `time` or `start`).
+
+`--rule equal-change` is the alternative: each frame's change is capped at the cut
+threshold, summed over the video, and the sum is split into equal shares with one frame
+per share, under the same time limit. On a film it spreads frames far more evenly over
+time than the threshold rule and needs almost no time-forced frames, at the cost of a
+somewhat higher pixel-level representation error. `tools/coverage.py` measures that error
+for any bundles of the same video. Which rule serves a model better is an open question
+for the evaluation phase.
+
+Subtitles already in the file (or a `--subs` sidecar) are placed under the stretch they
+start in. No speech recognition is run.
 
 Known limits of this version:
 

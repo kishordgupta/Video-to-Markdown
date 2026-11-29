@@ -26,8 +26,10 @@ tokens than clock-based frame sampling.
 ## Commands
 
 ```
-python3 v2md.py convert input.mp4 -o out/
+python3 v2md.py convert input.mp4 -o out/                   # threshold rule (default)
+python3 v2md.py convert input.mp4 -o out/ --rule equal-change
 python3 v2md.py verify input.mp4 out/
+tools/coverage.py input.mp4 out-a/ out-b/                   # compare bundles of one video
 python3 model_layer.py out/ --model qwen3.5:2b --summary   # optional model layer
 tools/make_synthetic_clip.sh out/synthetic.mp4             # reproducible 43 s test clip
 ```
