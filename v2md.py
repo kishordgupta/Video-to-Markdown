@@ -29,7 +29,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 # Analysis grid: every analysed frame is reduced to GRID_W x GRID_H brightness cells.
 GRID_W, GRID_H = 64, 36
@@ -138,27 +138,37 @@ def motion_label(mass: np.ndarray, p: int, q: int) -> str:
     return "motion"
 
 
-def stretch_starts(g: np.ndarray, tau: int, min_gap: int) -> list[int]:
-    """Start a new stretch when a frame differs from the stretch's first frame by tau or more."""
-    starts, ref = [0], g[0]
+def stretch_starts(g: np.ndarray, tau: int, min_gap: int, max_gap: int) -> list[tuple[int, bool]]:
+    """Start a new stretch when a frame differs from the stretch's first frame by tau or more,
+    or, if max_gap is set, when the stretch has lasted max_gap analysed frames.
+    Returns (start index, started by the time limit) pairs."""
+    starts, ref = [(0, False)], g[0]
     for i in range(1, len(g)):
-        if i - starts[-1] >= min_gap and gated(g[i], ref) >= tau:
-            starts.append(i)
+        since = i - starts[-1][0]
+        if since >= min_gap and gated(g[i], ref) >= tau:
+            starts.append((i, False))
+            ref = g[i]
+        elif max_gap and since >= max_gap:
+            starts.append((i, True))
             ref = g[i]
     return starts
 
 
-def build_rows(g: np.ndarray, mass: np.ndarray, cuts: np.ndarray, tau: int, min_gap: int) -> list[dict]:
-    starts = stretch_starts(g, tau, min_gap)
+def build_rows(g: np.ndarray, mass: np.ndarray, cuts: np.ndarray, tau: int, min_gap: int,
+               max_gap: int) -> list[dict]:
+    starts = stretch_starts(g, tau, min_gap, max_gap)
     rows: list[dict] = []
-    for k, p in enumerate(starts):
-        q = starts[k + 1] if k + 1 < len(starts) else len(g)
+    for k, (p, by_time) in enumerate(starts):
+        q = starts[k + 1][0] if k + 1 < len(starts) else len(g)
         rep = pick_stable(mass, p, q)
         # A stretch whose frame looks like the previous kept frame adds nothing: merge it.
-        if rows and gated(g[rep], g[rows[-1]["frame_index"]]) < tau // 2:
+        # One started by the time limit is merged only if nothing moved in it.
+        looks_same = bool(rows) and gated(g[rep], g[rows[-1]["frame_index"]]) < tau // 2
+        if looks_same and (not by_time or motion_label(mass, p, q) == "still"):
             rows[-1]["end_index"] = q
             continue
-        rows.append({"start_index": p, "end_index": q, "frame_index": rep})
+        rows.append({"start_index": p, "end_index": q, "frame_index": rep,
+                     "reason": "start" if p == 0 else ("time" if by_time else "change")})
     for r in rows:
         r["shot"] = 1 + int(np.searchsorted(cuts, r["frame_index"], side="right"))
         r["motion"] = motion_label(mass, r["start_index"], r["end_index"])
@@ -166,17 +176,35 @@ def build_rows(g: np.ndarray, mass: np.ndarray, cuts: np.ndarray, tau: int, min_
 
 
 def select(grid: np.ndarray, mass: np.ndarray, total: np.ndarray, afps: int,
-           max_frames: int, min_gap_s: Fraction) -> tuple[list[dict], int]:
-    """Keep one frame per stretch. If that is over the limit, raise the threshold and retry."""
+           max_frames: int, min_gap_s: Fraction, max_gap_s: Fraction) -> tuple[list[dict], int, int]:
+    """Keep one frame per stretch. If that is over the limit, raise the novelty threshold in
+    fixed steps until it fits, then bisect down to the lowest threshold that still fits. If
+    even the highest threshold does not fit (the time limit alone makes too many stretches),
+    double the time limit and start again. Returns rows, threshold, time limit in frames."""
     g = grid.astype(np.int16)
     min_gap = max(1, int(min_gap_s * afps))
+    max_gap = int(max_gap_s * afps)
     cuts = np.flatnonzero(total >= CUT_MEAN * CELLS)
-    tau = TAU_MIN
+    tau_max = 255 * CELLS
     while True:
-        rows = build_rows(g, mass, cuts, tau, min_gap)
-        if len(rows) <= max_frames or tau >= 255 * CELLS:
-            return rows, tau
-        tau = tau * 5 // 4 + 1
+        lo, hi = TAU_MIN - 1, TAU_MIN               # lo never fits (or is below the floor); hi is tried
+        rows = build_rows(g, mass, cuts, hi, min_gap, max_gap)
+        while len(rows) > max_frames and hi < tau_max:
+            lo, hi = hi, min(hi * 5 // 4 + 1, tau_max)
+            rows = build_rows(g, mass, cuts, hi, min_gap, max_gap)
+        if len(rows) > max_frames:
+            if not max_gap:
+                return rows, hi, max_gap
+            max_gap *= 2
+            continue
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            cand = build_rows(g, mass, cuts, mid, min_gap, max_gap)
+            if len(cand) <= max_frames:
+                hi, rows = mid, cand
+            else:
+                lo = mid
+        return rows, hi, max_gap
 
 
 # ---------------------------------------------------------------- frames
@@ -287,8 +315,9 @@ def analyse(video: Path, settings: dict):
     afps = settings["analysis_fps"]
     grid = read_grid(video, afps, settings["threads"])
     mass, total = change_signal(grid)
-    rows, tau = select(grid, mass, total, afps, settings["max_frames"],
-                       Fraction(settings["min_gap_seconds"]))
+    rows, tau, max_gap = select(grid, mass, total, afps, settings["max_frames"],
+                                Fraction(settings["min_gap_seconds"]),
+                                Fraction(settings.get("max_gap_seconds", "0")))
     ow, oh = output_size(info["width"], info["height"], settings["max_edge"], settings["profile"])
     wanted = sorted({r["frame_index"] for r in rows})
     pixels = dict(extract_frames(video, afps, wanted, ow, oh, settings["threads"]))
@@ -301,7 +330,7 @@ def analyse(video: Path, settings: dict):
         r["end_ms"] = idx_ms(r["end_index"], afps)
         r["frame_ms"] = idx_ms(r["frame_index"], afps)
         r["pixel_sha256"] = hashlib.sha256(pixels[r["frame_index"]]).hexdigest()
-    return info, rows, pixels, (ow, oh), len(grid), tau
+    return info, rows, pixels, (ow, oh), len(grid), tau, max_gap
 
 
 def bundle_hash(source_sha: str, settings: dict, size, rows: list[dict]) -> str:
@@ -316,7 +345,7 @@ def bundle_hash(source_sha: str, settings: dict, size, rows: list[dict]) -> str:
 
 
 def convert(video: Path, out: Path, settings: dict, sidecar: Path | None) -> dict:
-    info, rows, pixels, (ow, oh), analysed, tau = analyse(video, settings)
+    info, rows, pixels, (ow, oh), analysed, tau, max_gap = analyse(video, settings)
     source_sha = sha256_file(video)
     cues, sub_note = read_subtitles(video, sidecar, info, settings["threads"])
 
@@ -349,6 +378,13 @@ def convert(video: Path, out: Path, settings: dict, sidecar: Path | None) -> dic
               f"({afps} per second), saved at {ow}x{oh}")
     limit_note = ("reached, so smaller changes were skipped" if tau > TAU_MIN else "not reached")
     md.append(f"- Frame limit: {settings['max_frames']} ({limit_note})")
+    gap_set = Fraction(settings.get("max_gap_seconds", "0"))
+    gap_used = Fraction(max_gap, afps) if max_gap else Fraction(0)
+    if max_gap:
+        raised = f" (raised from {float(gap_set):g} s to fit the frame limit)" if gap_used != gap_set else ""
+        md.append(f"- Time limit: a new frame at least every {float(gap_used):g} s where the picture moves{raised}")
+    else:
+        md.append("- Time limit: none")
     md.append(f"- Subtitles: {sub_note}")
     md.append(f"- Converter: v2md {VERSION}, bundle hash `{b_hash[:16]}`")
     md.append("")
@@ -419,6 +455,7 @@ def convert(video: Path, out: Path, settings: dict, sidecar: Path | None) -> dic
         "output_size": [ow, oh],
         "analysed_frames": analysed,
         "novelty_threshold": tau,
+        "max_gap_used_seconds": str(gap_used),
         "subtitles": sub_note,
         "bundle_sha256": b_hash,
         "token_estimate": estimate,
@@ -431,7 +468,9 @@ def convert(video: Path, out: Path, settings: dict, sidecar: Path | None) -> dic
 def verify(video: Path, out: Path) -> bool:
     manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
     settings = manifest["settings"]
-    _info, rows, _pixels, size, _n, _tau = analyse(video, settings)
+    if manifest.get("converter") != f"v2md {VERSION}":
+        print(f"note: bundle was written by {manifest.get('converter')}, this is v2md {VERSION}")
+    _info, rows, _pixels, size, _n, _tau, _gap = analyse(video, settings)
     again = bundle_hash(sha256_file(video), settings, size, rows)
     ok = again == manifest["bundle_sha256"]
     print(("MATCH " if ok else "MISMATCH ") + again)
@@ -449,6 +488,9 @@ def main(argv=None) -> int:
     c.add_argument("--max-edge", type=int, default=640, help="longest side of saved frames (default 640)")
     c.add_argument("--min-gap-seconds", default="1",
                    help="shortest stretch one frame may stand for (default 1)")
+    c.add_argument("--max-gap-seconds", default="30",
+                   help="longest stretch one frame may stand for while the picture moves; "
+                        "0 turns the limit off (default 30)")
     c.add_argument("--profile", choices=["claude", "none"], default="claude",
                    help="size frames to a model's billing grid (default claude: 28-pixel patches)")
     c.add_argument("--image-format", choices=["png", "jpg"], default="png")
@@ -466,6 +508,7 @@ def main(argv=None) -> int:
         "max_frames": args.max_frames,
         "max_edge": args.max_edge,
         "min_gap_seconds": str(args.min_gap_seconds),
+        "max_gap_seconds": str(args.max_gap_seconds),
         "profile": args.profile,
         "image_format": args.image_format,
         "threads": args.threads,
