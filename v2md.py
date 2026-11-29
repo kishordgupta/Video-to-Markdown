@@ -29,7 +29,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 # Analysis grid: every analysed frame is reduced to GRID_W x GRID_H brightness cells.
 GRID_W, GRID_H = 64, 36
@@ -252,6 +252,25 @@ def select_equal_change(g: np.ndarray, mass: np.ndarray, cuts: np.ndarray, max_f
         return rows, lo, max_gap
 
 
+def select_uniform(g: np.ndarray, mass: np.ndarray, cuts: np.ndarray,
+                   max_frames: int) -> tuple[list[dict], int, int]:
+    """Uniform baseline: the video is cut into max_frames equal time shares and the middle
+    analysed frame of each share is kept, whatever the picture does. No merging, no time
+    limit, no novelty: this is the clock-based sampling the other rules are compared with.
+    Returns rows, shares, 0."""
+    n = len(g)
+    parts = max(1, min(max_frames, n))
+    rows: list[dict] = []
+    for k in range(parts):
+        p, q = n * k // parts, n * (k + 1) // parts
+        rows.append({"start_index": p, "end_index": q, "frame_index": (p + q) // 2,
+                     "reason": "uniform"})
+    for r in rows:
+        r["shot"] = 1 + int(np.searchsorted(cuts, r["frame_index"], side="right"))
+        r["motion"] = motion_label(mass, r["start_index"], r["end_index"])
+    return rows, parts, 0
+
+
 def select(grid: np.ndarray, mass: np.ndarray, total: np.ndarray, afps: int,
            max_frames: int, min_gap_s: Fraction, max_gap_s: Fraction,
            rule: str = "threshold") -> tuple[list[dict], int, int]:
@@ -266,6 +285,8 @@ def select(grid: np.ndarray, mass: np.ndarray, total: np.ndarray, afps: int,
     cuts = np.flatnonzero(total >= CUT_MEAN * CELLS)
     if rule == "equal-change":
         return select_equal_change(g, mass, cuts, max_frames, min_gap, max_gap)
+    if rule == "uniform":
+        return select_uniform(g, mass, cuts, max_frames)
     tau_max = 255 * CELLS
     while True:
         lo, hi = TAU_MIN - 1, TAU_MIN               # lo never fits (or is below the floor); hi is tried
@@ -462,6 +483,9 @@ def convert(video: Path, out: Path, settings: dict, sidecar: Path | None) -> dic
     if rule == "equal-change":
         md.append(f"- Selection: one frame per equal share of the picture's cumulative change, "
                   f"{tau} shares; frame limit {settings['max_frames']}")
+    elif rule == "uniform":
+        md.append(f"- Selection: the middle frame of each of {tau} equal time shares "
+                  f"(uniform baseline, no change analysis); frame limit {settings['max_frames']}")
     else:
         limit_note = ("reached, so smaller changes were skipped" if tau > TAU_MIN else "not reached")
         md.append(f"- Frame limit: {settings['max_frames']} ({limit_note})")
@@ -544,6 +568,7 @@ def convert(video: Path, out: Path, settings: dict, sidecar: Path | None) -> dic
         "selection": rule,
         "novelty_threshold": tau if rule == "threshold" else None,
         "equal_change_shares": tau if rule == "equal-change" else None,
+        "uniform_shares": tau if rule == "uniform" else None,
         "max_gap_used_seconds": str(gap_used),
         "subtitles": sub_note,
         "bundle_sha256": b_hash,
@@ -580,9 +605,10 @@ def main(argv=None) -> int:
     c.add_argument("--max-gap-seconds", default="30",
                    help="longest stretch one frame may stand for while the picture moves; "
                         "0 turns the limit off (default 30)")
-    c.add_argument("--rule", choices=["threshold", "equal-change"], default="threshold",
+    c.add_argument("--rule", choices=["threshold", "equal-change", "uniform"], default="threshold",
                    help="how stretches are found: a novelty threshold raised until the frames "
-                        "fit the limit (default), or equal shares of the cumulative change")
+                        "fit the limit (default), equal shares of the cumulative change, or "
+                        "equal time shares (the clock-based baseline)")
     c.add_argument("--profile", choices=["claude", "none"], default="claude",
                    help="size frames to a model's billing grid (default claude: 28-pixel patches)")
     c.add_argument("--image-format", choices=["png", "jpg"], default="png")
