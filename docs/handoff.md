@@ -25,6 +25,9 @@ This file carries the context of the chat where the project started (27-28 Novem
     approved separately).
 12. "Second model sweep": the same harness runs with `mistral-small3.2:24b` (chosen over
     adding test videos).
+13. "Do both": a new video with its own questions and the 1 fps reference with
+    `gemma4:31b` (30 November), then "Both" to downloading two archive.org videos, a
+    screencast and a lecture.
 
 
 ## What exists
@@ -36,15 +39,17 @@ This file carries the context of the chat where the project started (27-28 Novem
 | `docs/report-summary.md` | Two-page summary (also a Claude doc: https://claude.ai/artifact/RxC8yDpBZK7NMfMk3ktkf4) |
 | `v2md.py` | Deterministic layer, now **0.4.0**: three selection rules (`--rule threshold`, the default; `--rule equal-change`; `--rule uniform`, the clock-based baseline), a time limit on moving stretches, selection reason per frame. Identical output across thread counts on the GPU server, `verify` matches |
 | `tools/coverage.py` | Per-frame representation error of one or more bundles of the same video; a pixel-level proxy for how well the kept frames stand for the rest |
-| `bench/` | Question harness (`harness.py run` and `report`), question sets for Tears of Steel (44) and the synthetic clip (15), and 44 result files: gemma4:e4b, gemma3:12b and mistral-small3.2:24b on three rules at 20, 60 and 150 frames, no-frames controls, the synthetic clip, and a 1 fps reference run with gemma4 |
+| `bench/` | Question harness (`harness.py run` and `report`), question sets for Tears of Steel (44), the synthetic clip (15), the Going Linux screencast (41) and the Unizor lecture (30), and 44 result files: gemma4:e4b, gemma3:12b and mistral-small3.2:24b on three rules at 20, 60 and 150 frames, no-frames controls, the synthetic clip, and a 1 fps reference run with gemma4 |
 | `model_layer.py` | Model-written layer over a bundle, through Ollama, now **0.1.1** (prompt no longer leaks the index into descriptions). Run on the synthetic clip and on Tears of Steel with two models |
 | `tools/make_synthetic_clip.sh` | Reproduces the 43-second synthetic test clip (five scenes, embedded subtitles) |
 | GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds twelve commits: three from the chat and three each from `feat/model-layer`, `feat/equal-change` and `feat/question-harness` (v2md 0.4.0, `bench/`, docs), pushed 29 November |
 | Branch `feat/mistral-sweep` | Local only, **uncommitted** when this was written: 14 `mistral-small3.2:24b` result files, this file, README and CLAUDE.md changes |
 | Copy on the GPU server | `~/agent-video-converter` on the GPU server, mirrored by rsync from the Mac; venv at `.venv`; runs under `~/v2md-runs/` |
 | Test video | Tears of Steel 720p (CC BY 3.0, Blender Foundation) at `~/v2md-runs/samples/tos/tears_of_steel_720p.mov` on the GPU server: 12:14, 1280x534, 24 fps, H.264 + MP3, no subtitle track, 372,178,639 bytes, SHA-256 `efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f` |
+| Test video 2 | Going Linux Screencast #009, "Installing and Using TestDisk" (Larry Bushey, 2015, CC BY 4.0), archive.org item `glsc009`, at `~/v2md-runs/samples/glsc/glsc009.mp4` on the GPU server: 11:59, 1280x720, 25 fps, H.264 + AAC, 111,524,242 bytes, SHA-256 `0861cb03d9aca2e4eb2e4cb1b679219c79685ddce59277c42f65388a0f9e1523` |
+| Test video 3 | Unizor "Math 4 Teens - Induction - Problem 01" (Zor Shekhtman, 2010, CC BY 3.0), archive.org item `Unizor_Math4Teens_Induction-Problem01`, at `~/v2md-runs/samples/unizor/zor_math_teen_induction_p01.mp4` on the GPU server: 10:22, 640x480, 29.97 fps, MPEG-4 part 2 + AAC, 243,367,936 bytes, SHA-256 `b63098e9ece13873ee4300c6d9426f289db377b033f3938a3b140a8eccea6546` |
 | Local bundles | On the Mac, git-ignored: `bundle/syn-a/` (synthetic clip, v2md 0.1.0, qwen3.5:2b layer), `bundle/tos-a/` (Tears of Steel, 0.1.0, 42 frames), `bundle/tos2-a/` (Tears of Steel, 0.2.0 threshold rule, 59 frames, qwen3.5:2b layer with the fixed prompt) and `bundle/tos3-60/` (Tears of Steel, 0.3.0 equal-change rule, 60 frames, no model layer) |
-| Runs on real video | **One film** (Tears of Steel), converted under all three rules at 20, 60 and 150 frames and questioned with three models. Still wanted: a lecture and a screen recording |
+| Runs on real video | **One film** (Tears of Steel), converted under all three rules at 20, 60 and 150 frames and questioned with three models; a screencast and a lecture converted the same way, with their runs queued (section below) |
 
 ## Machines
 
@@ -444,6 +449,67 @@ fps. And the reference was asked once, from JPEG frames, on 44 questions. There 
 need about 215,000 and 185,000 tokens, beyond their contexts. `gemma4:31b` is the one
 larger model on the GPU server that could take the 69,000-token prompt, if it spends the same 94
 tokens per frame as `gemma4:e4b`; it has not been run.
+
+## Two new videos and the gemma4:31b runs (30 November, in progress)
+
+The user chose both remaining next steps: a video the models do not know, with its own
+questions, and the 1 fps reference with a stronger model. When this was written the model
+runs were queued on the GPU server and not yet collected; "Collecting the results" below says how.
+
+**Two videos from archive.org**, both Creative Commons, one of each missing workload,
+downloaded on the GPU server with the user's approval; sizes and MD5 sums match the archive's
+listing (details in "What exists"):
+
+- Screencast `glsc009.mp4` (CC BY 4.0, 2015, 11:59, 1280x720): slides, then an Ubuntu
+  MATE desktop where TestDisk is installed from the Software Center, a partition is
+  deleted in GParted and recovered with TestDisk in a terminal.
+- Lecture `zor_math_teen_induction_p01.mp4` (CC BY 3.0, 2010, 10:22, 640x480): one
+  instructor at a whiteboard proving 1+3+5+...+(2n-1) = n² by induction.
+
+**Question sets**, written as before by hand from contact sheets at one frame every 3 s
+(`~/v2md-runs/sheets/{glsc,unizor}/`, 3x3 tiles): `bench/questions/glsc.json`, 41
+questions (27 visible, 14 temporal; letters 11/10/10/10), and
+`bench/questions/unizor.json`, 30 questions (18 visible, 12 temporal; letters 7/8/7/8).
+Neither video should be known to the models, so the no-frames controls should sit near
+25%, where Tears of Steel's were 39 to 55%.
+
+**Bundles**: `~/v2md-runs/{glsc,unizor}-{thr,eq,uni}-{20,60,150}` plus `-uni-1fps`
+(uniform, JPEG, one frame per second: 718 and 622 frames). The lecture fills every budget
+(149 frames under both change-driven rules at 150, 59 under threshold at 60, as on the
+film). The screencast does not: at the 150 budget the threshold rule keeps 107 frames and
+equal-change 85, because slides and dialogs stay still for long spans and only moving
+stretches are cut by the time limit. The comparison at that tier therefore also uses
+uniform bundles at the same counts, `glsc-uni-107` and `glsc-uni-85`
+(`~/v2md-runs/match-uni.sh` builds them), beside `glsc-uni-150` for what uniform does
+with the full budget. On this kind of video the change-driven rules spend fewer tokens
+than the budget allows, which is a result in itself.
+
+**Runs queued on the GPU server**, two scripts, the second starting by itself when the first ends:
+
+1. `~/v2md-runs/sweep-gemma4-31b.sh` (log `sweep-gemma4-31b.log`, marker `SWEEP5
+   DONE`): `gemma4:31b` (31.3B, Q4_K_M, digest `6316f0629137`, 262k context, loaded at
+   23 GB with 80% on GPU) on the Tears of Steel bundles: controls, synthetic, 20/60/150
+   under three rules, then the 734-frame 1 fps bundle with the context chosen from the
+   tokens per frame measured at 150. Results seen before this was written: synthetic 13,
+   13, 14 of 15 (control 6); film at 20 frames 23, 27, 26 (threshold, equal-change,
+   uniform) with 5 to 8 unparsed replies each, at 60 frames 34, 35, 35. The unparsed
+   replies are refusals: when the frames lack the evidence this model writes "The
+   provided frames do not show..." instead of guessing, the 16-token reply budget cuts
+   it off, and the harness counts it as wrong. The smaller models always pick a letter.
+2. `~/v2md-runs/sweep-new.sh` (log `sweep-new.log`, marker `SWEEP6 DONE`): the two new
+   videos with `gemma4:e4b`, then `mistral-small3.2:24b`, then `gemma3:12b`, each
+   unloaded before the next: per video the control, the three rules at 20, 60 and 150
+   frames, and for the screencast the matched uniform bundles (107, 85); last, the two
+   1 fps references with `gemma4:e4b` at a 98,304-token context. Result files
+   `~/v2md-runs/results/{glsc,unizor}-{none,thr20,eq20,uni20,thr60,eq60,uni60,thr150,eq150,uni150,uni107,uni85,uni1fps}-{gemma4e4b,mistral24b,gemma3-12b}.json`.
+   Expected to take about twelve hours after the first script ends.
+
+**Collecting the results**: copy the new files into `bench/results/` (`scp
+user@gpu-server:'~/v2md-runs/results/{glsc,unizor}-*.json' bench/results/`, and the
+`tos-*-gemma4-31b.json` files), then `bench/harness.py report bench/results/*.json`,
+with `--matrix` for the per-question grid. The report groups runs by model and question
+set, so each video is its own block; for the screencast's top tier compare `threshold
+107` with `uniform 107` and `equal-change 85` with `uniform 85`.
 
 ## Next steps
 

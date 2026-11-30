@@ -1,0 +1,489 @@
+{
+ "video": "Unizor: Math 4 Teens - Induction - Problem 01 (Zor Shekhtman, 2010, CC BY 3.0), zor_math_teen_induction_p01.mp4 from archive.org item Unizor_Math4Teens_Induction-Problem01",
+ "source_sha256": "b63098e9ece13873ee4300c6d9426f289db377b033f3938a3b140a8eccea6546",
+ "duration_s": 622,
+ "written": "2026-11-30",
+ "notes": "Written by hand from contact sheets at one frame every 3 s (ffmpeg fps=1/3, 640x480). A whiteboard lecture: one instructor proves 1+3+5+...+(2n-1)=n^2 by induction. evidence_s gives the seconds at which the answer is visible. 18 questions about what is visible, 12 (temporal: true) about timing or order. The board's own spellings are kept (CHEK, and 1+2+.... in the ASSUME line).",
+ "questions": [
+  {
+   "id": "uz01",
+   "temporal": false,
+   "evidence_s": [
+    0,
+    620
+   ],
+   "q": "What is written in the top-left corner of the whiteboard throughout the video?",
+   "options": [
+    "\"MATH 4 KIDS / UNIZOR\"",
+    "\"INDUCTION / LESSON 1\"",
+    "\"PROBLEM SET 1\"",
+    "\"UNIZOR.COM / MATH 4 TEENS\""
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "uz02",
+   "temporal": false,
+   "evidence_s": [
+    33,
+    620
+   ],
+   "q": "What title is written at the top right of the whiteboard?",
+   "options": [
+    "\"INDUCTION LESSON\"",
+    "\"INDUCTION PROBLEM 1\"",
+    "\"SUM OF SQUARES\"",
+    "\"PROBLEM 2\""
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "uz03",
+   "temporal": false,
+   "evidence_s": [
+    0,
+    620
+   ],
+   "q": "What is behind the whiteboard?",
+   "options": [
+    "A window",
+    "A blackboard",
+    "Bookshelves full of books",
+    "A plain white wall"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "uz04",
+   "temporal": false,
+   "evidence_s": [
+    3,
+    620
+   ],
+   "q": "What is the instructor wearing?",
+   "options": [
+    "A dark suit jacket",
+    "A white T-shirt",
+    "A blue sweater",
+    "A light grey-green shirt with a dark tie"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "uz05",
+   "temporal": false,
+   "evidence_s": [
+    21,
+    530
+   ],
+   "q": "What colour is the marker the instructor writes with?",
+   "options": [
+    "Red",
+    "Blue",
+    "Green",
+    "Black"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "uz06",
+   "temporal": false,
+   "evidence_s": [
+    255,
+    620
+   ],
+   "q": "Which formula does the lecture prove?",
+   "options": [
+    "1+2+3+...+n = n(n+1)/2",
+    "1+3+5+...+(2n-1) = n²",
+    "1²+2²+...+n² = n(n+1)(2n+1)/6",
+    "2+4+6+...+2n = n(n+1)"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "uz07",
+   "temporal": false,
+   "evidence_s": [
+    186,
+    324
+   ],
+   "q": "Which expression does the instructor draw a box around on the board?",
+   "options": [
+    "2n+1",
+    "n²-1",
+    "2n-1",
+    "n+2"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "uz08",
+   "temporal": false,
+   "evidence_s": [
+    78,
+    126
+   ],
+   "q": "Early in the lecture, which three equalities are written in a column on the left of the board?",
+   "options": [
+    "1=1, 4=1+3, 9=1+3+5",
+    "1=1, 3=1+2, 6=1+2+3",
+    "2=2, 4=2+2, 8=2+2+2+2",
+    "1=1, 4=2+2, 9=3+3+3"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "uz09",
+   "temporal": false,
+   "evidence_s": [
+    405,
+    620
+   ],
+   "q": "What are the three numbered steps of the proof written on the board?",
+   "options": [
+    "GUESS, TEST, CONCLUDE",
+    "CHEK for n=1, ASSUME, PROVE",
+    "BASE, STEP, DONE",
+    "DEFINE, EXPAND, SIMPLIFY"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "uz10",
+   "temporal": false,
+   "evidence_s": [
+    351,
+    620
+   ],
+   "q": "How is the word \"check\" spelled in step 1 on the board?",
+   "options": [
+    "CHECK",
+    "CHK",
+    "CHEK",
+    "CHEC"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "uz11",
+   "temporal": false,
+   "evidence_s": [
+    399,
+    620
+   ],
+   "q": "What is written next to step 2, ASSUME?",
+   "options": [
+    "K² + 2K + 1 = (K+1)²",
+    "2K-1 is odd",
+    "n = K+1",
+    "1+2+....+(2·K-1) = K²"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "uz12",
+   "temporal": false,
+   "evidence_s": [
+    489,
+    620
+   ],
+   "q": "What is the last line written at the bottom of the board at the end of the lecture?",
+   "options": [
+    "= K² + 2K + 1 = (K+1)²",
+    "= K² + K + K + 1",
+    "= (K+1)(K+1) = K² + K",
+    "= n² + 1"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "uz13",
+   "temporal": false,
+   "evidence_s": [
+    150,
+    324
+   ],
+   "q": "What labels does the instructor write under the terms 1, 3, 5 and 7 of the sum?",
+   "options": [
+    "a, b, c, d",
+    "n=1 n=2 n=3 n=4",
+    "i ii iii iv",
+    "#1 #2 #3 #4"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "uz14",
+   "temporal": false,
+   "evidence_s": [
+    129,
+    525
+   ],
+   "q": "What does the instructor use to erase the board?",
+   "options": [
+    "His hand",
+    "A cloth",
+    "A black board eraser",
+    "A paper towel"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "uz15",
+   "temporal": false,
+   "evidence_s": [
+    0,
+    620
+   ],
+   "q": "How many people appear in the video?",
+   "options": [
+    "None",
+    "One",
+    "Two",
+    "Three"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "uz16",
+   "temporal": false,
+   "evidence_s": [
+    450,
+    620
+   ],
+   "q": "What is drawn under the part \"1+2+....+(2·K-1)\" of the PROVE line?",
+   "options": [
+    "A box",
+    "An arrow",
+    "A brace (curly bracket)",
+    "A row of dots"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "uz17",
+   "temporal": false,
+   "evidence_s": [
+    54,
+    126
+   ],
+   "q": "Which squares are written in the right-hand column early in the lecture?",
+   "options": [
+    "1²=1, 2²=4, 3²=9",
+    "1²=1, 2²=2, 3²=3",
+    "2²=4, 4²=16",
+    "1³=1, 2³=8"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "uz18",
+   "temporal": false,
+   "evidence_s": [
+    246,
+    324
+   ],
+   "q": "What is written directly under the term (2n-1) in the sum?",
+   "options": [
+    "#4",
+    "n²",
+    "#n",
+    "last"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "uz19",
+   "temporal": true,
+   "evidence_s": [
+    0,
+    3
+   ],
+   "q": "What is on the whiteboard at the very start of the video, before the instructor appears?",
+   "options": [
+    "The full proof",
+    "The title INDUCTION PROBLEM 1",
+    "It is completely blank",
+    "Only the UNIZOR.COM / MATH 4 TEENS heading"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "uz20",
+   "temporal": true,
+   "evidence_s": [
+    21,
+    105
+   ],
+   "q": "Which is written first: the title \"INDUCTION PROBLEM 1\" or the column \"1 = 1, 4 = 1+3, 9 = 1+3+5\"?",
+   "options": [
+    "The title INDUCTION PROBLEM 1",
+    "The column of equalities",
+    "Both at the same time",
+    "Neither is written"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "uz21",
+   "temporal": true,
+   "evidence_s": [
+    126,
+    135
+   ],
+   "q": "What does the instructor do right after the equalities 1=1, 4=1+3, 9=1+3+5 and the three squares are complete?",
+   "options": [
+    "He erases the board",
+    "He writes the three proof steps",
+    "He boxes 2n-1",
+    "He leaves the room"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "uz22",
+   "temporal": true,
+   "evidence_s": [
+    129,
+    525
+   ],
+   "q": "How many times does the instructor erase writing from the board during the lecture?",
+   "options": [
+    "Never",
+    "Once",
+    "Three times",
+    "Five times"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "uz23",
+   "temporal": true,
+   "evidence_s": [
+    180,
+    186
+   ],
+   "q": "At about what time is 2n-1 boxed on the board?",
+   "options": [
+    "About 0:30",
+    "About 3:05",
+    "About 6:00",
+    "About 9:30"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "uz24",
+   "temporal": true,
+   "evidence_s": [
+    333,
+    342
+   ],
+   "q": "What is on the board at about 5:35?",
+   "options": [
+    "It is blank",
+    "The full proof",
+    "The column 1, 4, 9",
+    "Only the sum formula 1+3+5+7...+(2n-1) = n² under the headings"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "uz25",
+   "temporal": true,
+   "evidence_s": [
+    378,
+    408
+   ],
+   "q": "Which is written first, \"2. ASSUME\" or \"3. PROVE\"?",
+   "options": [
+    "3. PROVE",
+    "2. ASSUME",
+    "Both at the same time",
+    "Neither appears"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "uz26",
+   "temporal": true,
+   "evidence_s": [
+    528,
+    622
+   ],
+   "q": "After the last line of the proof is written (about 8:48), for roughly how long does the instructor keep talking with the board unchanged?",
+   "options": [
+    "About 10 seconds",
+    "About a minute and a half",
+    "About 5 minutes",
+    "He leaves immediately"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "uz27",
+   "temporal": true,
+   "evidence_s": [
+    615,
+    622
+   ],
+   "q": "What is the last thing shown in the video?",
+   "options": [
+    "The instructor erasing the board",
+    "A title card",
+    "A blank board",
+    "The board with the completed proof and the instructor out of view"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "uz28",
+   "temporal": true,
+   "evidence_s": [
+    186,
+    198
+   ],
+   "q": "What does the instructor write immediately after boxing 2n-1?",
+   "options": [
+    "nth ODD NUMBER",
+    "= n²",
+    "1. CHEK for n=1",
+    "#n"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "uz29",
+   "temporal": true,
+   "evidence_s": [
+    486,
+    513
+   ],
+   "q": "Which is written first: \"= (K+1)²\" at the end of the K² + 2K + 1 line, or \"(K+1)(K+1) = K² + K + K + 1\"?",
+   "options": [
+    "= (K+1)²",
+    "(K+1)(K+1) = K² + K + K + 1",
+    "Both at the same time",
+    "Neither is written"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "uz30",
+   "temporal": true,
+   "evidence_s": [
+    18,
+    24
+   ],
+   "q": "At about what time does the instructor first write on the board?",
+   "options": [
+    "0:05",
+    "0:21",
+    "1:00",
+    "2:15"
+   ],
+   "answer": "B"
+  }
+ ]
+}
