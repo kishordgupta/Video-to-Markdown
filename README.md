@@ -86,8 +86,8 @@ for any bundles of the same video. `--rule uniform` keeps the middle frame of ea
 `--max-frames` equal time shares, with no change analysis at all: it is the clock-based
 baseline the other two rules are compared with, at the same frame count and so the same
 image tokens. The first question-harness results on the two rules and the baseline are in
-`docs/handoff.md`; they come from one film, two small models and 44 questions, so they
-are a pilot, not a finding.
+`docs/handoff.md`; they come from one film, three models of 8B to 24B and 44 questions,
+so they are a pilot, not a finding.
 
 Subtitles already in the file (or a `--subs` sidecar) are placed under the stretch they
 start in. No speech recognition is run.

@@ -19,8 +19,9 @@ tokens than clock-based frame sampling.
   clearly labelled layer that records the model name and version. It never enters the
   deterministic bundle hash.
 - Report results as they are. So far one synthetic clip and one film have been tested,
-  with a hand-written question set of 44 questions and two small models that rank the
-  selection rules differently; token savings are not established.
+  with a hand-written question set of 44 questions and three models (8B to 24B) that
+  rank the selection rules differently, the largest gaining little over its no-frames
+  control; token savings are not established.
 - Compare methods at equal tokens, and report temporally sensitive questions separately
   (research plan, section 8).
 
