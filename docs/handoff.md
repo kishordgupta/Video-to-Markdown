@@ -39,17 +39,17 @@ This file carries the context of the chat where the project started (27-28 Novem
 | `docs/report-summary.md` | Two-page summary (also a Claude doc: https://claude.ai/artifact/RxC8yDpBZK7NMfMk3ktkf4) |
 | `v2md.py` | Deterministic layer, now **0.4.0**: three selection rules (`--rule threshold`, the default; `--rule equal-change`; `--rule uniform`, the clock-based baseline), a time limit on moving stretches, selection reason per frame. Identical output across thread counts on the GPU server, `verify` matches |
 | `tools/coverage.py` | Per-frame representation error of one or more bundles of the same video; a pixel-level proxy for how well the kept frames stand for the rest |
-| `bench/` | Question harness (`harness.py run` and `report`), question sets for Tears of Steel (44), the synthetic clip (15), the Going Linux screencast (41) and the Unizor lecture (30), and 44 result files: gemma4:e4b, gemma3:12b and mistral-small3.2:24b on three rules at 20, 60 and 150 frames, no-frames controls, the synthetic clip, and a 1 fps reference run with gemma4 |
+| `bench/` | Question harness (`harness.py run` and `report`), question sets for Tears of Steel (44), the synthetic clip (15), the Going Linux screencast (41) and the Unizor lecture (30), and 127 result files: four models on the film (gemma4:e4b, gemma3:12b, mistral-small3.2:24b, gemma4:31b) and three on the screencast and lecture, under three rules at 20, 60 and 150 frames, with no-frames controls, the synthetic clip, and 1 fps references (gemma4:e4b on all three videos, gemma4:31b on the film) |
 | `model_layer.py` | Model-written layer over a bundle, through Ollama, now **0.1.1** (prompt no longer leaks the index into descriptions). Run on the synthetic clip and on Tears of Steel with two models |
 | `tools/make_synthetic_clip.sh` | Reproduces the 43-second synthetic test clip (five scenes, embedded subtitles) |
-| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds twelve commits: three from the chat and three each from `feat/model-layer`, `feat/equal-change` and `feat/question-harness` (v2md 0.4.0, `bench/`, docs), pushed 29 November |
-| Branch `feat/mistral-sweep` | Local only, **uncommitted** when this was written: 14 `mistral-small3.2:24b` result files, this file, README and CLAUDE.md changes |
+| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds fifteen commits: three from the chat, three each from `feat/model-layer`, `feat/equal-change` and `feat/question-harness`, two from `feat/mistral-sweep`, and one with the two new question sets made on `main` directly; pushed 30 November |
+| Uncommitted | When this was written: the 30 November result files (gemma4:31b, the screencast and the lecture) and the later sections of this file, README and CLAUDE.md changes |
 | Copy on the GPU server | `~/agent-video-converter` on the GPU server, mirrored by rsync from the Mac; venv at `.venv`; runs under `~/v2md-runs/` |
 | Test video | Tears of Steel 720p (CC BY 3.0, Blender Foundation) at `~/v2md-runs/samples/tos/tears_of_steel_720p.mov` on the GPU server: 12:14, 1280x534, 24 fps, H.264 + MP3, no subtitle track, 372,178,639 bytes, SHA-256 `efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f` |
 | Test video 2 | Going Linux Screencast #009, "Installing and Using TestDisk" (Larry Bushey, 2015, CC BY 4.0), archive.org item `glsc009`, at `~/v2md-runs/samples/glsc/glsc009.mp4` on the GPU server: 11:59, 1280x720, 25 fps, H.264 + AAC, 111,524,242 bytes, SHA-256 `0861cb03d9aca2e4eb2e4cb1b679219c79685ddce59277c42f65388a0f9e1523` |
 | Test video 3 | Unizor "Math 4 Teens - Induction - Problem 01" (Zor Shekhtman, 2010, CC BY 3.0), archive.org item `Unizor_Math4Teens_Induction-Problem01`, at `~/v2md-runs/samples/unizor/zor_math_teen_induction_p01.mp4` on the GPU server: 10:22, 640x480, 29.97 fps, MPEG-4 part 2 + AAC, 243,367,936 bytes, SHA-256 `b63098e9ece13873ee4300c6d9426f289db377b033f3938a3b140a8eccea6546` |
 | Local bundles | On the Mac, git-ignored: `bundle/syn-a/` (synthetic clip, v2md 0.1.0, qwen3.5:2b layer), `bundle/tos-a/` (Tears of Steel, 0.1.0, 42 frames), `bundle/tos2-a/` (Tears of Steel, 0.2.0 threshold rule, 59 frames, qwen3.5:2b layer with the fixed prompt) and `bundle/tos3-60/` (Tears of Steel, 0.3.0 equal-change rule, 60 frames, no model layer) |
-| Runs on real video | **One film** (Tears of Steel), converted under all three rules at 20, 60 and 150 frames and questioned with three models; a screencast and a lecture converted the same way, with their runs queued (section below) |
+| Runs on real video | **Three videos**: a film, a screencast and a lecture, each converted under all three rules at 20, 60 and 150 frames and at 1 fps, questioned with three local models (four on the film) |
 
 ## Machines
 
@@ -98,15 +98,19 @@ that Ollama splits even the 2B model between CPU and GPU, so answers take 1-3.5 
   (SmolVLM2-500M under Apache 2.0, FastVLM-0.5B, LFM2-VL-450M under Liquid's own licence,
   Whisper base at about 200 MB). Model output can differ across GPUs, so model-written
   text cannot carry the determinism guarantee.
-- First question-harness pilot (one film, three models of 8B to 24B, 44 questions): at
-  20 and 60 frames the threshold, equal-change and uniform rules are within noise of
-  each other. At 150 frames (20% of the 1 fps tokens) the ranking depends on the model:
-  with gemma4 the change-driven rules answer 35 and 36 questions against uniform's 31
-  and match the 1 fps reference (34) at a fifth of its tokens; with gemma3 uniform
-  answers 40 against threshold's 32 (p = 0.02) with equal-change at 37; with
-  mistral-small3.2 threshold and uniform tie at 32 and equal-change has 30. The two
-  smaller models beat their no-frames controls (39% and 43%) from 60 frames up; the 24B
-  mistral answers 55% blind and no framed run beats that significantly.
+- Question-harness pilot (three videos, four local models of 8B to 31B, 115 questions):
+  the threshold, equal-change and uniform rules are within noise of each other at equal
+  tokens on every video and budget, with one exception (gemma3:12b on the film at 150
+  frames, uniform ahead of threshold, p = 0.02), and the sign of the difference changes
+  with model and video. On the still screencast the change-driven rules stop at 107 and
+  85 frames of a 150 budget and answer as well as uniform at 150, so they save 29 to 43%
+  of the tokens at no cost. The strongest model, gemma4:31b, answers 41/44 from the film
+  at 1 fps and 40 from uniform's 150 frames at 20% of the tokens; the change-driven
+  rules give 37 and 36; on the lecture the small gemma4 matches its 1 fps reference
+  (25/30) with the change-driven rules at 150 frames and not with uniform (21). Controls
+  are 39 to 61%: the models know the film, and the other
+  question sets let world knowledge in. More frames do not always help: mistral loses
+  answers as frames are added.
 
 ## Design position (proposed, not all confirmed by the user)
 
@@ -450,11 +454,11 @@ need about 215,000 and 185,000 tokens, beyond their contexts. `gemma4:31b` is th
 larger model on the GPU server that could take the 69,000-token prompt, if it spends the same 94
 tokens per frame as `gemma4:e4b`; it has not been run.
 
-## Two new videos and the gemma4:31b runs (30 November, in progress)
+## Two new videos and the gemma4:31b runs (30 November)
 
 The user chose both remaining next steps: a video the models do not know, with its own
-questions, and the 1 fps reference with a stronger model. When this was written the model
-runs were queued on the GPU server and not yet collected; "Collecting the results" below says how.
+questions, and the 1 fps reference with a stronger model. Everything below is collected;
+four lecture runs had to be rerun with larger contexts (see "The new videos' runs").
 
 **Two videos from archive.org**, both Creative Commons, one of each missing workload,
 downloaded on the GPU server with the user's approval; sizes and MD5 sums match the archive's
@@ -484,60 +488,202 @@ uniform bundles at the same counts, `glsc-uni-107` and `glsc-uni-85`
 with the full budget. On this kind of video the change-driven rules spend fewer tokens
 than the budget allows, which is a result in itself.
 
-**Runs queued on the GPU server**, two scripts, the second starting by itself when the first ends:
+**gemma4:31b on Tears of Steel** (31.3B, Q4_K_M, digest `6316f0629137`, 262k context;
+`~/v2md-runs/sweep-gemma4-31b.sh`, log `sweep-gemma4-31b.log`, 15 result files
+`bench/results/*-gemma4-31b.json`). Loaded at 23 GB with 80% on GPU, it spends the same
+94 tokens per frame as `gemma4:e4b` (14,100 at 150 frames, 69,142 at 734) and is the
+first model on the GPU server to take the 734-frame 1 fps bundle. Cost: the first question of a
+run takes 40 s at 20 frames, 125 s at 60, 7 minutes at 150 and 81 minutes at 734; later
+questions 3, 4, 7 and 22 s; the 15 runs took 2 h 40 min.
 
-1. `~/v2md-runs/sweep-gemma4-31b.sh` (log `sweep-gemma4-31b.log`, marker `SWEEP5
-   DONE`): `gemma4:31b` (31.3B, Q4_K_M, digest `6316f0629137`, 262k context, loaded at
-   23 GB with 80% on GPU) on the Tears of Steel bundles: controls, synthetic, 20/60/150
-   under three rules, then the 734-frame 1 fps bundle with the context chosen from the
-   tokens per frame measured at 150. Results seen before this was written: synthetic 13,
-   13, 14 of 15 (control 6); film at 20 frames 23, 27, 26 (threshold, equal-change,
-   uniform) with 5 to 8 unparsed replies each, at 60 frames 34, 35, 35. The unparsed
-   replies are refusals: when the frames lack the evidence this model writes "The
-   provided frames do not show..." instead of guessing, the 16-token reply budget cuts
-   it off, and the harness counts it as wrong. The smaller models always pick a letter.
-2. `~/v2md-runs/sweep-new.sh` (log `sweep-new.log`, marker `SWEEP6 DONE`): the two new
-   videos with `gemma4:e4b`, then `mistral-small3.2:24b`, then `gemma3:12b`, each
-   unloaded before the next: per video the control, the three rules at 20, 60 and 150
-   frames, and for the screencast the matched uniform bundles (107, 85); last, the two
-   1 fps references with `gemma4:e4b` at a 98,304-token context. Result files
-   `~/v2md-runs/results/{glsc,unizor}-{none,thr20,eq20,uni20,thr60,eq60,uni60,thr150,eq150,uni150,uni107,uni85,uni1fps}-{gemma4e4b,mistral24b,gemma3-12b}.json`.
-   Expected to take about twelve hours after the first script ends.
+| Frames | Threshold | Equal-change | Uniform |
+| --- | --- | --- | --- |
+| none (control) | 27/44 (61%) | same | same |
+| 20 | 23 (52%), 8 unparsed | 27 (61%), 5 unparsed | 26 (59%), 6 unparsed |
+| 60 | 34 (77%), 59 frames, 4 unparsed | 35 (80%) | 35 (80%), 1 unparsed |
+| 150 | 37 (84%), 1 unparsed | 36 (82%) | 40 (91%) |
+| 734 (1 fps reference) | | | 41 (93%), 1 unparsed |
 
-**Collecting the results**: copy the new files into `bench/results/` (`scp
-user@gpu-server:'~/v2md-runs/results/{glsc,unizor}-*.json' bench/results/`, and the
-`tos-*-gemma4-31b.json` files), then `bench/harness.py report bench/results/*.json`,
-with `--matrix` for the per-question grid. The report groups runs by model and question
-set, so each video is its own block; for the screencast's top tier compare `threshold
-107` with `uniform 107` and `equal-change 85` with `uniform 85`.
+Temporal: control 6; at 20 frames 6, 7, 5; at 60 frames 9, 8, 9; at 150 frames 8, 7,
+11; 1 fps 11. Non-temporal: control 21; at 20 frames 17, 20, 21; at 60 frames 25, 27,
+26; at 150 frames 29, 29, 29; 1 fps 30. Synthetic clip: 13, 13, 14 of 15, control 6.
+What is new with this model:
+
+- It refuses instead of guessing. Every unparsed reply reads "The provided frames do
+  not show..." and is cut off by the 16-token reply budget; the harness counts it as
+  wrong. That is 5 to 8 per run at 20 frames, 0 to 4 at 60, at most 1 from 150 up. On
+  the questions it did answer at 20 frames it is right 64 to 69% of the time. The three
+  smaller models always pick a letter, so this model's 20-frame scores are depressed by
+  its honesty. A larger reply budget and a separate count of abstentions would be
+  fairer; that is a harness change for next time, not applied here so the four models
+  stay comparable.
+- Its control is 61%, the highest of the four models, and no 20-frame run beats it
+  (p 0.52 to 1.0): for a model that knows the film, 20 frames add nothing.
+- From 60 frames up the frames pay: 34 to 35 at 60 frames (p 0.06 to 0.17 against the
+  control), 36 to 40 at 150 (uniform 150 gains 14 questions and loses 1, p < 0.01).
+- The 1 fps reference is at last a reference: 41 of 44, missing only the first-minute
+  caption (tos03), the second readout value (tos33) and the time of the first solo
+  bridge shot (tos38). The red car (tos22) is answered only here, at one frame per
+  second; the ERROR panel (tos37) only from 150 frames up.
+- H2 against this reference: 95% of 41 is 39. Uniform at 150 frames (20.4% of the
+  tokens) answers 40 and meets it; threshold (37) and equal-change (36) at the same
+  budget do not, and nothing at 60 frames does (34 to 35, 83 to 85%). On the strongest
+  model available here, plain clock sampling meets H2 and the converter's change-driven
+  rules fall short of it, though the gap at 150 frames is within noise (p 0.22 and 0.45).
+- Ranking at 150 frames: uniform 40, threshold 37, equal-change 36. Across the four
+  models the change-driven rules lead uniform at 150 frames only with `gemma4:e4b` (35
+  and 36 to 31); with `gemma3:12b` (32, 37 to 40), `mistral-small3.2:24b` (32, 30 to 32)
+  and `gemma4:31b` (37, 36 to 40) uniform is level or ahead.
+
+**The new videos' runs** (`~/v2md-runs/sweep-new.sh`, log `sweep-new.log`, marker
+`SWEEP6 DONE`; the reruns in `rerun-new.sh`, log `rerun-new.log`, marker `SWEEP7
+DONE`): both videos with `gemma4:e4b`, then `mistral-small3.2:24b`, then `gemma3:12b`,
+each unloaded before the next; per video the control, the three rules at 20, 60 and 150
+frames, for the screencast the matched uniform bundles, and last the 1 fps references
+with `gemma4:e4b`. The 64 runs that completed took 7.1 hours. Four hit the context limit
+and were rerun with larger contexts: the videos' frames are bigger than the film's
+(644x364 for the screencast, 644x504 for the lecture, against 644x280; 299 and 414
+Claude-profile tokens a frame against 230), and the lecture's frames cost `gemma4:e4b`
+158 tokens each, `gemma3:12b` 283 and mistral 445 (film: 94, 290, 253), so mistral's
+three 150-frame lecture runs needed a 98,304-token context and the lecture's 622-frame
+1 fps run with `gemma4:e4b` needed 131,072. The three mistral runs then took 34 to 38
+minutes each (the model half on CPU at that context); the lecture reference then took 73
+minutes, 66 of them for its first question at a 98,947-token prompt. The 1 fps screencast run is an 86,000-token
+prompt for `gemma4:e4b`: 54 minutes for its first question, 61 for the run.
+
+**Screencast** (`glsc`, 41 questions, 27 visible and 14 temporal). Scores are
+threshold, equal-change, uniform; the top tier is compared at equal frame counts, since
+the change-driven rules stop at 107 and 85 frames of the 150 budget:
+
+| Frames | gemma4:e4b | gemma3:12b | mistral-small3.2:24b |
+| --- | --- | --- | --- |
+| none (control) | 17 (41%) | 21 (51%) | 18 (44%) |
+| 20 (equal-change 19) | 28, 23, 25 | 27, 27, 26 | 36, 31, 30 |
+| 60 (equal-change 59) | 28, 30, 31 | 31, 30, 33 | 34, 36, 34 |
+| threshold 107 against uniform 107 | 30 and 31 | 30 and 31 | 29 and 30 |
+| equal-change 85 against uniform 85 | 30 and 31 | 30 and 30 | 33 and 34 |
+| uniform 150 | 30 | 30 | 29 |
+| 718 (1 fps reference, JPEG) | 33 (80%) | | |
+
+Temporal, of 14: `gemma4:e4b` control 7; 20 frames 9, 6, 6; 60 frames 7, 8, 8; top tier
+8, 8 and uniform 8, 8; uniform 150 7; 1 fps 9. `gemma3:12b` control 6; 5, 7, 4; 5, 4, 7;
+5, 5 and 5, 4; 6. mistral control 6; 12, 10, 8; 9, 9, 11; 6, 9 and 5, 9; 6.
+
+What the screencast shows:
+
+- No pair of rules differs beyond noise at any budget (every p at least 0.12). At the
+  top tier the matched pairs are ties: threshold 107 against uniform 107 differs on 3 to
+  7 questions split evenly, equal-change 85 against uniform 85 on 1 to 9.
+- The change-driven rules spend fewer tokens for the same answers. Slides and dialogs
+  sit still, so threshold stops at 107 frames (32,000 Claude-profile tokens) and
+  equal-change at 85 (25,400), where uniform fills 150 (44,900). Uniform at 150 answers
+  30, 30 and 29 (`gemma4:e4b`, `gemma3`, mistral); threshold at 107 answers 30, 30, 29
+  and equal-change at 85 answers 30, 30, 33. That is the converter's thesis in its
+  smallest form: on still video it stops spending when nothing changes, at no cost in
+  answers.
+- mistral again does worse with more frames: 36 of 41 from the 20 threshold frames (12
+  of 14 temporal), 29 from 107 (6 temporal), 8 questions lost to 1 gained, p = 0.04. The
+  20 threshold frames land on the title slides and on each distinct screen, which is
+  what the questions ask about.
+- The 1 fps reference (`gemma4:e4b`, 718 JPEG frames) answers 33, against 28 to 31 from
+  20 to 150 frames: 2 to 5 more, not significant against any tier (p 0.12 to 0.62). 95%
+  of 33 is 31.4, so no tier meets H2 for this model, by one question.
+- The controls are 41 to 51%, not the 25% hoped for: 9 of the 41 questions are answered
+  blind by all three models, and they are TestDisk facts (its author's name and site,
+  its log-file prompt, how it lists a drive), the CC licence, and order questions whose
+  answer follows from the task (install before delete, the media list before the
+  partition-table type). The question writer leaked world knowledge; the next set
+  should ask for incidental detail (colours, positions, names on screen), not what the
+  software always does.
+- gl30, at what time the partition is deleted, is right in 3 of 34 framed runs: the
+  models read the frame-time list no better here than on the film.
+
+**Lecture** (`unizor`, 30 questions, 18 visible and 12 temporal; threshold keeps 59 and
+149 frames at the 60 and 150 budgets, equal-change 149 at 150):
+
+| Frames | gemma4:e4b | gemma3:12b | mistral-small3.2:24b |
+| --- | --- | --- | --- |
+| none (control) | 13 (43%), 2 unparsed | 16 (53%) | 17 (57%) |
+| 20 | 22, 20, 22 | 26, 23, 23 | 26, 27, 26 |
+| 60 | 23, 23, 22 | 25, 24, 25 | 27, 25, 26 |
+| 150 | 25, 25, 21 | 23, 24, 25 | 25, 25, 25 |
+| 622 (1 fps reference, JPEG) | 25 (83%) | | |
+
+Temporal, of 12: `gemma4:e4b` control 8; 8, 7, 8; 8, 8, 7; 9, 9, 8; 1 fps 9. `gemma3:12b`
+control 6; 9, 9, 9; 9, 8, 9; 8, 8, 9. mistral control 6; 8, 9, 8; 9, 8, 9; 8, 8, 8.
+
+What the lecture shows:
+
+- Every framed run beats its control (p from below 0.01 to 0.09), and from 20 frames up
+  the score is flat: one instructor at one whiteboard whose state changes slowly, so 20
+  frames already hold what the questions ask. No pair of rules differs beyond noise (p
+  at least 0.12; the change-driven rules lead uniform at 150 frames with `gemma4:e4b`,
+  25 and 25 to 21, 4 questions to 0 each, p = 0.12; with mistral all three rules answer
+  the same 25 at 150 frames).
+- The 1 fps reference (`gemma4:e4b`, 622 JPEG frames, 99,000 tokens for this model)
+  answers 25, the same as the two change-driven rules at 150 frames (1 and 2 questions
+  discordant each way) and 4 more than uniform at 150 (p = 0.22). 95% of 25 is 23.8: on
+  the lecture the change-driven rules meet H2 at 24% of the reference's tokens and
+  uniform does not, and nothing meets it at 60 frames (23) by one question. The
+  reference's five misses include two that every bundle misses (uz21, uz22) and, oddly,
+  how many people appear (uz15).
+- Two temporal questions defeat every bundle: what the instructor does right after the
+  first equalities (he erases, uz21, wrong in every framed run) and how many times he
+  erases (uz22, right in 2 of 24 and not at 1 fps). Counting events is beyond sampled
+  frames at these budgets.
+- The controls are 43 to 57% here too: 7 of 30 questions are answered blind by all three
+  models from the options alone (a title containing "INDUCTION PROBLEM 1", one person,
+  "ASSUME" before "PROVE").
+- A frame budget is not a token budget across videos of different shape: the lecture's
+  150-frame bundles are 62,100 Claude-profile tokens, the film's 34,500.
+
+**Reading across three videos and four models.** The selection rules do not separate.
+No pair of threshold, equal-change and uniform differs significantly at equal tokens on
+any video or budget, with one exception (gemma3:12b on the film at 150 frames, uniform
+ahead of threshold, p = 0.02), and the sign of the difference changes with the model and
+the video: H1 is not supported by this harness at these sizes. What does hold: on still
+video the change-driven rules stop short of the budget and answer as well as uniform at
+the full budget, 29 to 43% fewer tokens on the screencast; more frames are not always
+better, since mistral loses answers from 20 to 107 frames on the screencast and from
+its control to 60 frames on the film's temporal questions, and every model is flat from
+20 frames up on the lecture; H2 comes out both ways: the strongest model, gemma4:31b, meets it
+on the film only with uniform sampling (40 against the 1 fps reference's 41 at 20% of
+the tokens), the change-driven rules falling one to two questions short; on the lecture
+`gemma4:e4b` meets it only with the change-driven rules (25, the reference's own score,
+against uniform's 21); on the screencast no tier meets it, by one question; all within
+noise; the controls stay
+far above chance on every video (39 to 61%) because the models know the film and the
+question writer let world knowledge into the other sets; and temporal questions stay
+the weak side under every rule and budget, with counting and clock-reading questions
+rarely answered. The threshold rule stays the default: it never loses significantly, it
+spends the fewest tokens on still video, and it keeps the first-scene question that
+equal-change misses.
+
+**Collecting the results**: the files are in `bench/results/` as
+`{glsc,unizor}-{condition}-{model}.json`; `bench/harness.py report
+bench/results/glsc-*.json` (or `unizor-*`) prints a video's table. The report pairs runs
+by frame budget, so for the screencast's top tier use `--all-pairs` and read the
+`threshold 107 | uniform 107` and `equal-change 85 | uniform 85` rows.
 
 ## Next steps
 
-1. **Commit `feat/mistral-sweep`** (14 result files, docs), merge into `main` and push.
-   `feat/question-harness` was merged and pushed on 29 November.
-2. **More questions and a video the models do not know.** 44 questions give 14-point
-   intervals; about 150 to 300 are needed to see a five-point difference between rules.
-   Three models have been run on this film (`gemma4:e4b`, `gemma3:12b`,
-   `mistral-small3.2:24b`; harness section). The largest answers 55% of the questions
-   blind and gains little from frames, so a fourth model on Tears of Steel would add
-   little; the next evidence has to come from a less famous video with its own question
-   set, and from more questions.
-3. **More real test videos**: a lecture and a screen recording are still missing, with
-   questions for each. The user's own screen recording is the most relevant workload
-   (research plan, section 8.1); put files in `samples/` (git-ignored), rsync to
-   `~/v2md-runs/samples/` on the GPU server.
-4. **The 1 fps reference with a stronger model** (H2): gemma4:e4b answered 34/44 from
-   734 frames, no better than from 150. Whether that is the converter or the model's
-   capacity needs a model that can use 734 frames. On the GPU server `gemma3:12b` and
-   `mistral-small3.2:24b` cannot (about 215,000 and 185,000 tokens at their per-frame
-   cost, beyond their contexts); `gemma4:31b` probably can, at a 69,000-token prompt if
-   it spends the same 94 tokens per frame as `gemma4:e4b`; or an API model with real
-   token counts (Phase 1).
+1. **Commit and push** the 30 November result files (gemma4:31b, the screencast, the
+   lecture) and this file. `feat/mistral-sweep` was merged and pushed; the question sets
+   and the first version of the new-videos section went onto `main` directly (ffc572b)
+   and were pushed.
+2. **Questions that do not leak.** A second pass over the three sets, replacing the
+   questions a model answers blind (9 of 41 on the screencast, 7 of 30 on the lecture)
+   with incidental detail, and more of them: 30 to 44 questions give 14-point intervals,
+   and no difference between rules will show at that size.
+3. **Fairness for a model that refuses.** A reply budget of 64 tokens and an abstention
+   count in the report, then gemma4:31b again at 20 frames.
+4. **An API model with real token counts** (Phase 1 of the research plan). The four
+   local models disagree on the ranking of the rules and each has its own cost per
+   frame; the claim to test is about closed API models, and the 1 fps reference needs a
+   model that can use it, which gemma4:31b now shows is possible.
 5. **Baselines beyond uniform**: slidegeist, vidwise and claude-real-video on the same
-   videos at equal tokens.
-6. **Phase 1 of the research plan**: real token counts from provider token-counting
-   endpoints; determinism across two machines (the Mac is arm64, the GPU server x86_64; the Mac
-   needs ffmpeg first).
+   three videos at equal tokens.
+6. Determinism across two machines (the Mac is arm64 and needs ffmpeg first).
 7. Optional speech-to-text in the model layer only.
 
 ## Known limits
@@ -583,11 +729,18 @@ set, so each video is its own block; for the screencast's top tier compare `thre
 - The questions were written by the same author as the converter, from contact sheets at
   3 s spacing, so events shorter than that are under-represented, and the author knew
   what the rules tend to miss.
-- The no-frames control is the only check on prior knowledge; it is 39 to 55% on this
-  film, rising with model size.
-- One film, three models (8B to 24B), one seed. The models rank the rules differently
-  at 150 frames, and the largest gains little over its own no-frames control on this
-  well-known film. Nothing here is a benchmark result.
+- The no-frames control is the only check on prior knowledge; it is 39 to 61% on the
+  film, rising with model size, and 41 to 57% on the two videos the models cannot know,
+  because the question sets let world knowledge in (TestDisk facts, the shape of a
+  proof). Ask for incidental detail next time.
+- A refusal counts as a wrong answer. gemma4:31b declines when the frames lack the
+  evidence and the 16-token reply budget cuts the refusal off; the smaller models guess.
+  A larger budget and a separate abstention count would be fairer.
+- A frame budget is not a token budget across videos: frames are sized to a 644-pixel
+  width, so a 4:3 lecture frame costs 414 Claude-profile tokens and a 2.4:1 film frame
+  230, and each model's own cost per frame differs again (94 to 445).
+- Three videos, four local models (8B to 31B), one seed, 115 questions written by one
+  person. Nothing here is a benchmark result.
 
 ## Open questions for the user
 

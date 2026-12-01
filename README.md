@@ -9,9 +9,10 @@ selection, timeline, Markdown, hashes). It has been run on a synthetic test clip
 one open film (Tears of Steel, 12 minutes), not on any benchmark. `model_layer.py` adds
 the model-written layer (scene descriptions through a local Ollama vision model) and has
 been run on the same material with two small models. `bench/` holds the first question
-harness: hand-written multiple-choice questions about the two test videos, a runner that
-scores a local vision model on any bundle, and the first results, which compare the two
-selection rules with a uniform-sampling baseline at equal tokens. There is no
+harness: hand-written multiple-choice questions about a film, a screencast, a lecture
+and the synthetic clip, a runner that scores a local vision model on any bundle, and the
+first results, which compare the two selection rules with a uniform-sampling baseline at
+equal tokens. There is no
 speech-to-text yet. `docs/handoff.md` has the numbers.
 
 ## Contents
@@ -23,7 +24,7 @@ speech-to-text yet. `docs/handoff.md` has the numbers.
 | [`tools/make_synthetic_clip.sh`](tools/make_synthetic_clip.sh) | Builds the 43-second synthetic test clip (five scenes, embedded subtitles) with ffmpeg |
 | [`tools/coverage.py`](tools/coverage.py) | Pixel-level representation error of one or more bundles of the same video, for comparing selection rules |
 | [`bench/harness.py`](bench/harness.py) | Question harness: asks an Ollama vision model multiple-choice questions from a bundle's frames, scores them, and compares paired runs |
-| [`bench/questions/`](bench/questions/) | The question sets: 44 for Tears of Steel, 15 for the synthetic clip, each marked temporal or not |
+| [`bench/questions/`](bench/questions/) | The question sets: 44 for Tears of Steel, 41 for a Linux screencast, 30 for a whiteboard lecture, 15 for the synthetic clip, each marked temporal or not |
 | [`bench/results/`](bench/results/) | Result files from the runs reported in `docs/handoff.md`, with every model reply |
 | [`docs/handoff.md`](docs/handoff.md) | Current state, machines, results so far and next steps |
 | [`docs/report-summary.md`](docs/report-summary.md) | Two-page summary: findings, gap, design, plan, risks |
@@ -86,16 +87,19 @@ for any bundles of the same video. `--rule uniform` keeps the middle frame of ea
 `--max-frames` equal time shares, with no change analysis at all: it is the clock-based
 baseline the other two rules are compared with, at the same frame count and so the same
 image tokens. The first question-harness results on the two rules and the baseline are in
-`docs/handoff.md`; they come from one film, three models of 8B to 24B and 44 questions,
-so they are a pilot, not a finding.
+`docs/handoff.md`; they come from three videos, four local models of 8B to 31B and 115
+questions, so they are a pilot, not a finding. On a still screencast the change-driven
+rules stop short of the frame budget and answer as well as uniform sampling at the full
+budget; otherwise the rules are within noise of each other.
 
 Subtitles already in the file (or a `--subs` sidecar) are placed under the stretch they
 start in. No speech recognition is run.
 
 Known limits of this version:
 
-- Tested on one synthetic clip and one film. Thresholds are first guesses; only the time
-  limit and the threshold search have been adjusted from real video.
+- Tested on one synthetic clip, one film, one screencast and one lecture. Thresholds are
+  first guesses; only the time limit and the threshold search have been adjusted from
+  real video.
 - Continuous motion is capped at one frame per second, so it saves nothing there.
 - When the frame limit binds, a slide that builds up may be shown mid-build, and a frame
   forced by the time limit is the calmest frame of its window, not the most informative.

@@ -18,10 +18,10 @@ tokens than clock-based frame sampling.
 - Anything a model writes (scene descriptions, speech-to-text) goes in a separate,
   clearly labelled layer that records the model name and version. It never enters the
   deterministic bundle hash.
-- Report results as they are. So far one synthetic clip and one film have been tested,
-  with a hand-written question set of 44 questions and three models (8B to 24B) that
-  rank the selection rules differently, the largest gaining little over its no-frames
-  control; token savings are not established.
+- Report results as they are. So far one synthetic clip, one film, one screencast and
+  one lecture have been tested, with 115 hand-written questions and four local models
+  (8B to 31B): the selection rules are within noise of a uniform baseline at equal
+  tokens, token savings are shown only on still video, and nothing is a benchmark result.
 - Compare methods at equal tokens, and report temporally sensitive questions separately
   (research plan, section 8).
 
@@ -45,6 +45,8 @@ Ollama server with a vision model. Of the models on the GPU server, `gemma4:e4b`
 `mistral-small3.2:24b` reuse the prompt cache across questions and the `qwen3.5` models
 do not, which makes the harness twenty to thirty times slower with qwen. Ollama refuses a
 request over about 170 MB of images (HTTP 413): for hundreds of frames convert with
-`--image-format jpg`. Model inference and ffmpeg work run on the GPU server (see `docs/handoff.md`, "Machines"), never
+`--image-format jpg`. Tokens per frame depend on the frame shape and the model (94 to
+445 on 644-pixel-wide frames); the 4:3 lecture's 150-frame bundles need `--num-ctx 98304`
+for mistral and its 622-frame bundle `--num-ctx 131072` for `gemma4:e4b`. Model inference and ffmpeg work run on the GPU server (see `docs/handoff.md`, "Machines"), never
 on the Mac. On the GPU server ffmpeg is in `~/.local/bin`, which non-interactive SSH commands do
 not have on PATH: prefix them with `export PATH=$HOME/.local/bin:$PATH`.
