@@ -19,9 +19,11 @@ tokens than clock-based frame sampling.
   clearly labelled layer that records the model name and version. It never enters the
   deterministic bundle hash.
 - Report results as they are. So far one synthetic clip, one film, one screencast and
-  one lecture have been tested, with 115 hand-written questions and four local models
-  (8B to 31B): the selection rules are within noise of a uniform baseline at equal
-  tokens, token savings are shown only on still video, and nothing is a benchmark result.
+  one lecture have been tested, with 115 hand-written questions, 151 leak-screened q2
+  questions and four local models (8B to 31B): the selection rules are within noise of a
+  uniform baseline at equal tokens on both sets, token savings are shown only on still
+  video, and nothing is a benchmark result. The q2 screen is model-relative: a model
+  that was not screened needs its own screen or control.
 - Compare methods at equal tokens, and report temporally sensitive questions separately
   (research plan, section 8).
 
@@ -36,6 +38,8 @@ tools/coverage.py input.mp4 out-a/ out-b/                   # compare bundles of
 python3 model_layer.py out/ --model qwen3.5:2b --summary   # optional model layer
 bench/harness.py run out/ bench/questions/tos.json -o bench/results/NAME.json --model gemma4:e4b
 bench/harness.py report bench/results/*.json               # accuracy table, paired tests
+bench/screen.py run POOL.json -o SCREEN.json --model gemma4:e4b   # blind screen, 4 rotations
+bench/screen.py select POOL.json SCREEN-*.json -o SET.json         # keep what no model knows blind
 tools/make_synthetic_clip.sh out/synthetic.mp4             # reproducible 43 s test clip
 ```
 

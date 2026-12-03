@@ -1,0 +1,1259 @@
+{
+ "video": "Going Linux Screencast #009: Installing and Using TestDisk (Larry Bushey, 2015, CC BY 4.0), glsc009.mp4 from archive.org item glsc009",
+ "source_sha256": "0861cb03d9aca2e4eb2e4cb1b679219c79685ddce59277c42f65388a0f9e1523",
+ "duration_s": 719,
+ "written": "2026-12-02",
+ "notes": "Candidate pool for glsc-q2.json: the 41 questions of glsc.json (ids and wording unchanged) and 37 new ones, written by hand on 2 December 2026 from the same 3-second contact sheets and checked against the 1 fps frames where in doubt. The new questions ask for incidental detail (colours, positions, on-screen text, small events) that should not follow from knowing the video or the subject. New questions are drafted with the right option first; bench/screen.py select rotates the options of the questions it keeps so the right letters are balanced. Earlier notes on the first set: Written by hand from contact sheets at one frame every 3 s (ffmpeg fps=1/3, 1280x720 scaled to 640 wide). A screen recording of an Ubuntu MATE desktop: slides, installing TestDisk from the Software Center, deleting a partition in GParted, recovering it in TestDisk in a terminal. evidence_s gives the seconds at which the answer is visible. 27 questions about what is visible, 14 (temporal: true) about timing or order.",
+ "questions": [
+  {
+   "id": "gl01",
+   "temporal": false,
+   "evidence_s": [
+    39,
+    54
+   ],
+   "q": "According to the \"What We Used\" slide, which operating system was used?",
+   "options": [
+    "Ubuntu MATE 15.04",
+    "Linux Mint 17",
+    "Fedora 22",
+    "Debian 8"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gl02",
+   "temporal": false,
+   "evidence_s": [
+    39,
+    54
+   ],
+   "q": "Which computer is named on the \"What We Used\" slide?",
+   "options": [
+    "Dell XPS 13",
+    "HP Pavilion dm4",
+    "Lenovo ThinkPad T440",
+    "Acer Aspire One"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gl03",
+   "temporal": false,
+   "evidence_s": [
+    39,
+    54
+   ],
+   "q": "Which version of TestDisk is named on the \"What We Used\" slide?",
+   "options": [
+    "7.0",
+    "6.11",
+    "6.14-2",
+    "5.9"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gl04",
+   "temporal": false,
+   "evidence_s": [
+    12,
+    27
+   ],
+   "q": "Who is named as the presenter on the title slide?",
+   "options": [
+    "Bill Smith",
+    "Tom Grant",
+    "Christophe Grenier",
+    "Larry Bushey"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gl05",
+   "temporal": false,
+   "evidence_s": [
+    30,
+    36
+   ],
+   "q": "Under which licence does the screencast say it is released?",
+   "options": [
+    "Creative Commons Attribution 4.0 International",
+    "GNU GPL version 3",
+    "Public domain",
+    "Creative Commons Non-Commercial Share-Alike"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gl06",
+   "temporal": false,
+   "evidence_s": [
+    3,
+    90
+   ],
+   "q": "What character sits in the lower-left corner of the slides?",
+   "options": [
+    "A red hat",
+    "A cartoon penguin",
+    "A gecko",
+    "A blue swirl"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gl07",
+   "temporal": false,
+   "evidence_s": [
+    105,
+    180
+   ],
+   "q": "Which program is used to install TestDisk?",
+   "options": [
+    "Synaptic Package Manager",
+    "A terminal with apt-get",
+    "Ubuntu Software Center",
+    "GNOME Software"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gl08",
+   "temporal": false,
+   "evidence_s": [
+    117,
+    180
+   ],
+   "q": "How many ratings does the testdisk package show in the Software Center?",
+   "options": [
+    "12",
+    "41",
+    "128",
+    "73"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gl09",
+   "temporal": false,
+   "evidence_s": [
+    168,
+    180
+   ],
+   "q": "After installation, which programs does the Software Center say are run from a terminal?",
+   "options": [
+    "fidentify, photorec, testdisk",
+    "testdisk, gparted, fdisk",
+    "photorec only",
+    "testdisk and ddrescue"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gl10",
+   "temporal": false,
+   "evidence_s": [
+    93,
+    720
+   ],
+   "q": "What is the name of the home-folder icon on the desktop?",
+   "options": [
+    "larry's Home",
+    "lebushey's Home",
+    "Home Folder",
+    "going_linux's Home"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gl11",
+   "temporal": false,
+   "evidence_s": [
+    93,
+    720
+   ],
+   "q": "What does the desktop wallpaper show?",
+   "options": [
+    "A mountain landscape",
+    "The Ubuntu MATE logo",
+    "The Going Linux Podcast logo",
+    "A plain dark background"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gl12",
+   "temporal": false,
+   "evidence_s": [
+    270,
+    360
+   ],
+   "q": "Which tool is used to delete the partition on the external drive?",
+   "options": [
+    "fdisk",
+    "Disks (gnome-disk-utility)",
+    "TestDisk's Delete option",
+    "GParted"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gl13",
+   "temporal": false,
+   "evidence_s": [
+    288,
+    330
+   ],
+   "q": "What file system does GParted show on /dev/sdb1 before it is deleted?",
+   "options": [
+    "ext2",
+    "ext4",
+    "NTFS",
+    "FAT32"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gl14",
+   "temporal": false,
+   "evidence_s": [
+    471,
+    630
+   ],
+   "q": "How does TestDisk describe the external drive in its media list?",
+   "options": [
+    "Disk /dev/sdb - 500 GB / 465 GiB - Hitachi",
+    "Disk /dev/sdb - 160 GB / 149 GiB - CMS USB 2.0 Drive",
+    "Disk /dev/sdc - 32 GB / 29 GiB - SanDisk",
+    "Disk /dev/sdb - 1000 GB / 931 GiB - WD"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gl15",
+   "temporal": false,
+   "evidence_s": [
+    471,
+    630
+   ],
+   "q": "What is the model of the internal disk /dev/sda in TestDisk's media list?",
+   "options": [
+    "Samsung SSD 840",
+    "WDC WD5000",
+    "Hitachi HTS725050A9A364",
+    "Seagate ST500"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gl16",
+   "temporal": false,
+   "evidence_s": [
+    426,
+    429
+   ],
+   "q": "What command is typed in the terminal to start TestDisk?",
+   "options": [
+    "testdisk /dev/sdb",
+    "sudo apt-get install testdisk",
+    "photorec",
+    "sudo testdisk"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gl17",
+   "temporal": false,
+   "evidence_s": [
+    411,
+    720
+   ],
+   "q": "What colour is the terminal window's background?",
+   "options": [
+    "Dark green",
+    "Black",
+    "White",
+    "Dark blue"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gl18",
+   "temporal": false,
+   "evidence_s": [
+    432,
+    468
+   ],
+   "q": "Which option is highlighted on TestDisk's first screen about the log file?",
+   "options": [
+    "[ No Log ] Don't record anything",
+    "[ Create ] Create a new log file",
+    "[ Append ] Append information to log file",
+    "[ Quit ]"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gl19",
+   "temporal": false,
+   "evidence_s": [
+    504,
+    531
+   ],
+   "q": "Which partition table type is selected in TestDisk?",
+   "options": [
+    "[EFI GPT] EFI GPT partition map",
+    "[Mac] Apple partition map",
+    "[Intel] Intel/PC partition",
+    "[None] Non partitioned media"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gl20",
+   "temporal": false,
+   "evidence_s": [
+    564,
+    597
+   ],
+   "q": "What does TestDisk's Quick Search find on the drive?",
+   "options": [
+    "Nothing",
+    "Two partitions, Linux and swap",
+    "A FAT32 partition",
+    "One Linux partition of 312576642 sectors"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gl21",
+   "temporal": false,
+   "evidence_s": [
+    606,
+    618
+   ],
+   "q": "What message does TestDisk show after the partition table is written?",
+   "options": [
+    "You will have to reboot for the change to take effect.",
+    "Partition table written successfully.",
+    "Operation failed.",
+    "Please run fsck now."
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gl22",
+   "temporal": false,
+   "evidence_s": [
+    210,
+    243
+   ],
+   "q": "Which items does the file manager list on the 160 GB volume?",
+   "options": [
+    "Documents, Music, Pictures",
+    "2012-08-05-00-img, Screenshot-2.png, Screenshot-3.png",
+    "backup.tar.gz and notes.txt",
+    "The volume is empty"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gl23",
+   "temporal": false,
+   "evidence_s": [
+    210,
+    243
+   ],
+   "q": "How much free space does the file manager report on the 160 GB volume?",
+   "options": [
+    "453.9 GB",
+    "42.6 GB",
+    "106.3 GB",
+    "1.4 MB"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gl24",
+   "temporal": false,
+   "evidence_s": [
+    432,
+    630
+   ],
+   "q": "Whose name and website appear in TestDisk's header lines?",
+   "options": [
+    "Linus Torvalds, kernel.org",
+    "Larry Bushey, goinglinux.com",
+    "Canonical, ubuntu.com",
+    "Christophe GRENIER, www.cgsecurity.org"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gl25",
+   "temporal": false,
+   "evidence_s": [
+    270,
+    282
+   ],
+   "q": "What is the file system of /dev/sda1 in GParted?",
+   "options": [
+    "ext4",
+    "ext2",
+    "btrfs",
+    "xfs"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gl26",
+   "temporal": false,
+   "evidence_s": [
+    168,
+    180
+   ],
+   "q": "On what date does the Software Center say testdisk was installed?",
+   "options": [
+    "2013-07-01",
+    "2015-07-11",
+    "2012-08-04",
+    "2014-12-25"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gl27",
+   "temporal": false,
+   "evidence_s": [
+    687,
+    711
+   ],
+   "q": "What website is given on the closing card?",
+   "options": [
+    "http://www.cgsecurity.org",
+    "http://ubuntu-mate.org",
+    "http://services.goinglinux.com",
+    "http://archive.org"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gl28",
+   "temporal": true,
+   "evidence_s": [
+    120,
+    345
+   ],
+   "q": "Which happens first: TestDisk is installed from the Software Center, or the partition is deleted in GParted?",
+   "options": [
+    "The partition is deleted",
+    "Both happen at the same time",
+    "Neither happens",
+    "TestDisk is installed"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gl29",
+   "temporal": true,
+   "evidence_s": [
+    90,
+    96
+   ],
+   "q": "What is shown immediately after the \"Installing TestDisk\" title slide?",
+   "options": [
+    "The Ubuntu MATE desktop",
+    "A terminal",
+    "The GParted window",
+    "The closing card"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gl30",
+   "temporal": true,
+   "evidence_s": [
+    330,
+    348
+   ],
+   "q": "At about what time is the partition deleted and the deletion applied in GParted?",
+   "options": [
+    "About 2:30",
+    "About 5:40",
+    "About 8:50",
+    "About 11:00"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gl31",
+   "temporal": true,
+   "evidence_s": [
+    360,
+    411
+   ],
+   "q": "After the GParted window is closed, which window is the next to open?",
+   "options": [
+    "The Software Center",
+    "The file manager",
+    "A terminal",
+    "GParted again"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gl32",
+   "temporal": true,
+   "evidence_s": [
+    432,
+    471
+   ],
+   "q": "For roughly how long is TestDisk's log-file prompt (Create / Append / No Log) left on screen before the media list appears?",
+   "options": [
+    "About 3 seconds",
+    "About 15 seconds",
+    "About 2 minutes",
+    "About 40 seconds"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gl33",
+   "temporal": true,
+   "evidence_s": [
+    471,
+    531
+   ],
+   "q": "In TestDisk, which is shown first: the media list (sda, sdb) or the partition table type list (Intel, EFI GPT, Mac...)?",
+   "options": [
+    "The media list",
+    "The partition table type list",
+    "Both at the same time",
+    "Neither is shown"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gl34",
+   "temporal": true,
+   "evidence_s": [
+    105,
+    420
+   ],
+   "q": "In what order are the Software Center, GParted and the terminal used?",
+   "options": [
+    "Terminal, GParted, Software Center",
+    "Software Center, GParted, terminal",
+    "GParted, Software Center, terminal",
+    "Software Center, terminal, GParted"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gl35",
+   "temporal": true,
+   "evidence_s": [
+    408,
+    414
+   ],
+   "q": "At about what time does the terminal window first appear?",
+   "options": [
+    "About 1:30",
+    "About 4:20",
+    "About 6:50",
+    "About 9:15"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gl36",
+   "temporal": true,
+   "evidence_s": [
+    600,
+    603
+   ],
+   "q": "What happens at about 10:00?",
+   "options": [
+    "The Software Center opens",
+    "GParted deletes the partition",
+    "The closing card appears",
+    "TestDisk asks \"Write partition table, confirm ? (Y/N)\""
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gl37",
+   "temporal": true,
+   "evidence_s": [
+    675,
+    687
+   ],
+   "q": "What is the last window shown before the closing card?",
+   "options": [
+    "GParted, showing /dev/sdb1 as ext2 again",
+    "The terminal with TestDisk",
+    "The Software Center",
+    "The file manager"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gl38",
+   "temporal": true,
+   "evidence_s": [
+    210,
+    660
+   ],
+   "q": "When does the file manager show the three items on the 160 GB volume?",
+   "options": [
+    "Only before the partition is deleted",
+    "Both before the partition is deleted and after it is recovered",
+    "Only after it is recovered",
+    "Never"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gl39",
+   "temporal": true,
+   "evidence_s": [
+    363,
+    408
+   ],
+   "q": "Roughly how long is the bare desktop shown between GParted closing and the terminal opening?",
+   "options": [
+    "About 2 seconds",
+    "About 10 seconds",
+    "About 45 seconds",
+    "About 3 minutes"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gl40",
+   "temporal": true,
+   "evidence_s": [
+    0,
+    3
+   ],
+   "q": "What is the first thing shown after the opening black frame?",
+   "options": [
+    "The Ubuntu MATE desktop",
+    "The \"What We Used\" slide",
+    "The licence slide",
+    "The \"Going Linux Screencast #009\" title"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gl41",
+   "temporal": true,
+   "evidence_s": [
+    177,
+    213
+   ],
+   "q": "By how much does the desktop's clock advance between the end of the installation (about 2:57) and the file manager scene (about 3:30)?",
+   "options": [
+    "About 50 minutes",
+    "It does not change",
+    "About 5 minutes",
+    "About 3 hours"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn01",
+   "temporal": false,
+   "evidence_s": [
+    3,
+    90
+   ],
+   "q": "What is the background of the title slides?",
+   "options": [
+    "A blue gradient",
+    "Plain white",
+    "A photo of a city",
+    "Black with stars"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn02",
+   "temporal": false,
+   "evidence_s": [
+    39,
+    54
+   ],
+   "q": "What are the two column headings on the 'What We Used' slide?",
+   "options": [
+    "Computer and Software",
+    "Hardware and Software",
+    "Before and After",
+    "Tools and Steps"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn03",
+   "temporal": false,
+   "evidence_s": [
+    57,
+    81
+   ],
+   "q": "How many operating systems are listed under 'Open source & cross-platform' on the TestDisk slide?",
+   "options": [
+    "Five",
+    "Three",
+    "Seven",
+    "Two"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn04",
+   "temporal": false,
+   "evidence_s": [
+    57,
+    81
+   ],
+   "q": "Which of these is NOT listed under 'Open source & cross-platform' on the TestDisk slide?",
+   "options": [
+    "Solaris",
+    "BSD",
+    "OSX",
+    "DOS"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn05",
+   "temporal": false,
+   "evidence_s": [
+    57,
+    81
+   ],
+   "q": "How many bullet points are in the left column of the TestDisk slide?",
+   "options": [
+    "Three",
+    "One",
+    "Five",
+    "Seven"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn06",
+   "temporal": false,
+   "evidence_s": [
+    93,
+    720
+   ],
+   "q": "What blue shapes are part of the logo on the desktop wallpaper?",
+   "options": [
+    "Two filled circles",
+    "A five-pointed star",
+    "Three squares",
+    "A crescent moon"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn07",
+   "temporal": false,
+   "evidence_s": [
+    93,
+    720
+   ],
+   "q": "What colour is the home-folder icon on the desktop?",
+   "options": [
+    "Green",
+    "Blue",
+    "Red",
+    "Yellow"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn08",
+   "temporal": false,
+   "evidence_s": [
+    111,
+    120
+   ],
+   "q": "Where is the search box in the Software Center window?",
+   "options": [
+    "At the top right",
+    "At the bottom left",
+    "In the middle of the window",
+    "In a separate pop-up window"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn09",
+   "temporal": false,
+   "evidence_s": [
+    120,
+    123
+   ],
+   "q": "What colour does the testdisk row turn when it is selected in the Software Center's results?",
+   "options": [
+    "Green",
+    "Blue",
+    "Orange",
+    "Pink"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn10",
+   "temporal": false,
+   "evidence_s": [
+    126,
+    180
+   ],
+   "q": "What does the screenshot on the right of the testdisk page in the Software Center show?",
+   "options": [
+    "A black terminal window with text",
+    "A colourful pie chart",
+    "A photo of a hard disk",
+    "A penguin"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn11",
+   "temporal": false,
+   "evidence_s": [
+    162,
+    165
+   ],
+   "q": "What colour is the progress bar while testdisk installs?",
+   "options": [
+    "Green",
+    "Red",
+    "Blue",
+    "Purple"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn12",
+   "temporal": false,
+   "evidence_s": [
+    210,
+    243
+   ],
+   "q": "What is the title of the file manager window that shows the 160 GB volume?",
+   "options": [
+    "A long code beginning c1c3bbf5-93ef",
+    "160 GB Volume",
+    "lebushey",
+    "Home Folder"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn13",
+   "temporal": false,
+   "evidence_s": [
+    210,
+    243
+   ],
+   "q": "How does the file manager show the contents of the 160 GB volume?",
+   "options": [
+    "As a list with size, type and date columns",
+    "As large icons",
+    "As picture thumbnails",
+    "As a tree of folders only"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn14",
+   "temporal": false,
+   "evidence_s": [
+    645,
+    651
+   ],
+   "q": "Which of these folders is in lebushey's home folder?",
+   "options": [
+    "Dropbox",
+    "Steam",
+    "Projects",
+    "Games"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn15",
+   "temporal": false,
+   "evidence_s": [
+    645,
+    651
+   ],
+   "q": "How does the file manager show the home folder?",
+   "options": [
+    "As large icons",
+    "As a list with columns",
+    "As a terminal listing",
+    "As a slideshow"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn16",
+   "temporal": false,
+   "evidence_s": [
+    288,
+    330
+   ],
+   "q": "In GParted, what colour fills the used part of the /dev/sdb1 bar?",
+   "options": [
+    "Pale yellow",
+    "Dark blue",
+    "Red",
+    "Purple"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn17",
+   "temporal": false,
+   "evidence_s": [
+    333,
+    360
+   ],
+   "q": "After the partition is deleted, what colour is the GParted bar for /dev/sdb?",
+   "options": [
+    "Grey",
+    "Green",
+    "Red",
+    "Blue"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn18",
+   "temporal": false,
+   "evidence_s": [
+    342
+   ],
+   "q": "What icon is in the GParted dialog that asks 'Are you sure you want to apply the pending operations?'",
+   "options": [
+    "A red circle with an exclamation mark",
+    "A green tick",
+    "A blue question mark",
+    "A yellow triangle"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn19",
+   "temporal": false,
+   "evidence_s": [
+    345,
+    348
+   ],
+   "q": "What colour is the bar that says 'All operations successfully completed'?",
+   "options": [
+    "Green",
+    "Red",
+    "Blue",
+    "Grey"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn20",
+   "temporal": false,
+   "evidence_s": [
+    564,
+    597
+   ],
+   "q": "What colour highlights the partition that TestDisk finds after its Quick Search?",
+   "options": [
+    "Green",
+    "Red",
+    "Blue",
+    "Yellow"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn21",
+   "temporal": false,
+   "evidence_s": [
+    432,
+    630
+   ],
+   "q": "Which month and year appear in TestDisk's header line?",
+   "options": [
+    "July 2013",
+    "March 2015",
+    "January 2010",
+    "October 2012"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn22",
+   "temporal": false,
+   "evidence_s": [
+    645,
+    651
+   ],
+   "q": "Which new file is visible in the home folder after TestDisk has run?",
+   "options": [
+    "testdisk.log",
+    "photorec.cfg",
+    "recovered.img",
+    "partition.bak"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn23",
+   "temporal": false,
+   "evidence_s": [
+    687,
+    711
+   ],
+   "q": "Which three words are on the closing card?",
+   "options": [
+    "Watch · Share · Enjoy",
+    "Learn · Share · Grow",
+    "Download · Install · Run",
+    "Read · Think · Do"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn24",
+   "temporal": false,
+   "evidence_s": [
+    3,
+    9
+   ],
+   "q": "What number does the screencast have on its title slide?",
+   "options": [
+    "#009",
+    "#001",
+    "#012",
+    "#100"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn25",
+   "temporal": false,
+   "evidence_s": [
+    687,
+    711
+   ],
+   "q": "Who is named as the producer on the closing card?",
+   "options": [
+    "Going Linux Production Services",
+    "Canonical Ltd",
+    "The Linux Foundation",
+    "CGSecurity"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn26",
+   "temporal": false,
+   "evidence_s": [
+    432,
+    630
+   ],
+   "q": "In TestDisk, how is the selected menu item shown?",
+   "options": [
+    "As a highlighted, inverted bar",
+    "In bold red letters",
+    "With a blinking star",
+    "Underlined in blue"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn27",
+   "temporal": false,
+   "evidence_s": [
+    258
+   ],
+   "q": "In the Administration menu at about 4:18, which entry is at the top of the submenu?",
+   "options": [
+    "GParted",
+    "Network",
+    "Printers",
+    "Users and Groups"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn28",
+   "temporal": false,
+   "evidence_s": [
+    168,
+    180
+   ],
+   "q": "What symbol appears next to 'Installed' in the Software Center after installation?",
+   "options": [
+    "A green tick",
+    "A red cross",
+    "A blue star",
+    "A padlock"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn30",
+   "temporal": true,
+   "evidence_s": [
+    12,
+    27,
+    183,
+    186
+   ],
+   "q": "How many times does a 'Using TestDisk' title slide appear?",
+   "options": [
+    "Twice",
+    "Once",
+    "Three times",
+    "Never"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn31",
+   "temporal": true,
+   "evidence_s": [
+    39,
+    54
+   ],
+   "q": "For roughly how long is the 'What We Used' slide on screen?",
+   "options": [
+    "About 15 seconds",
+    "About 2 seconds",
+    "About 1 minute",
+    "About 3 minutes"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn32",
+   "temporal": true,
+   "evidence_s": [
+    147,
+    168
+   ],
+   "q": "Roughly how long does it take from clicking Install to the Software Center showing 'Installed'?",
+   "options": [
+    "About 20 seconds",
+    "About 2 seconds",
+    "About 3 minutes",
+    "About 10 minutes"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn33",
+   "temporal": true,
+   "evidence_s": [
+    261,
+    267,
+    666,
+    672
+   ],
+   "q": "How many times is the GParted authentication dialog shown?",
+   "options": [
+    "Twice",
+    "Once",
+    "Three times",
+    "Never"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn34",
+   "temporal": true,
+   "evidence_s": [
+    345,
+    348
+   ],
+   "q": "At about what time does GParted report 'All operations successfully completed'?",
+   "options": [
+    "About 5:48",
+    "About 2:45",
+    "About 8:30",
+    "About 11:20"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn35",
+   "temporal": true,
+   "evidence_s": [
+    645,
+    678
+   ],
+   "q": "Which comes first: the home folder showing testdisk.log, or GParted showing /dev/sdb1 as ext2 again?",
+   "options": [
+    "The home folder with testdisk.log",
+    "GParted with /dev/sdb1",
+    "Both at the same time",
+    "Neither appears"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn37",
+   "temporal": true,
+   "evidence_s": [
+    318,
+    324
+   ],
+   "q": "What happens to the '160 GB Volume' desktop icon while the partition is being deleted in GParted?",
+   "options": [
+    "It disappears",
+    "It turns red",
+    "It is renamed",
+    "It moves to the centre"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn38",
+   "temporal": true,
+   "evidence_s": [
+    93,
+    96
+   ],
+   "q": "At about what time does the desktop first appear?",
+   "options": [
+    "About 1:33",
+    "About 0:10",
+    "About 4:20",
+    "About 7:00"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn39",
+   "temporal": true,
+   "evidence_s": [
+    471,
+    504
+   ],
+   "q": "In TestDisk, which disk is highlighted first when the media list appears?",
+   "options": [
+    "/dev/sda, the 500 GB Hitachi disk",
+    "/dev/sdb, the 160 GB USB drive",
+    "Neither; Quit is highlighted",
+    "Both at once"
+   ],
+   "answer": "A"
+  }
+ ]
+}

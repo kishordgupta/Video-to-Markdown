@@ -1,0 +1,1775 @@
+{
+ "screen": "bench/screen.py 0.1.0",
+ "started": "2026-12-02T19:58:52+00:00",
+ "finished": "2026-12-02T20:04:03+00:00",
+ "model": {
+  "name": "mistral-small3.2:24b",
+  "digest": "5a408ab55df5c1b5cf46533c368813b30bf9e4d8fc39263bf2a3338cfa3b895b",
+  "family": "mistral3",
+  "parameter_size": "24.0B",
+  "quantization": "Q4_K_M",
+  "capabilities": [
+   "completion",
+   "vision",
+   "tools"
+  ],
+  "ollama_version": "0.40.14"
+ },
+ "options": {
+  "temperature": 0,
+  "seed": 0,
+  "num_predict": 16,
+  "num_ctx": 4096
+ },
+ "questions_file": "bench/questions/tos-q2-pool.json",
+ "questions_sha256": "98fa60a4d2d81ac71517b076fb74d5590b033bbcdd696e26647aacdfc67bbd03",
+ "rotations": 4,
+ "results": [
+  {
+   "id": "tos01",
+   "temporal": false,
+   "answer": "B",
+   "picks": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "right": 4,
+   "replies": [
+    "B. A city of canals with brick houses and bridges",
+    "A",
+    "D. A city of canals with brick houses and bridges",
+    "C. A city of canals with brick houses and bridges"
+   ]
+  },
+  {
+   "id": "tos02",
+   "temporal": false,
+   "answer": "C",
+   "picks": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "right": 4,
+   "replies": [
+    "C. Her right arm is mechanical",
+    "B. Her right arm is mechanical",
+    "A. Her right arm is mechanical",
+    "D. Her right arm is mechanical"
+   ]
+  },
+  {
+   "id": "tos03",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    2,
+    2,
+    3,
+    0
+   ],
+   "right": 1,
+   "replies": [
+    "C. \"ONE WEEK EARLIER\"",
+    "B. \"ONE WEEK EARLIER\"",
+    "B. \"AMSTERDAM, 2012\"",
+    "B. \"40 YEARS LATER\""
+   ]
+  },
+  {
+   "id": "tos04",
+   "temporal": false,
+   "answer": "D",
+   "picks": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "right": 4,
+   "replies": [
+    "D. A brain",
+    "C. A brain",
+    "B. A brain",
+    "A"
+   ]
+  },
+  {
+   "id": "tos05",
+   "temporal": false,
+   "answer": "D",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 0,
+   "replies": [
+    "A",
+    "D. A telescope",
+    "C. A telescope",
+    "B. A telescope"
+   ]
+  },
+  {
+   "id": "tos06",
+   "temporal": false,
+   "answer": "C",
+   "picks": [
+    2,
+    2,
+    0,
+    1
+   ],
+   "right": 2,
+   "replies": [
+    "C. Killer robots",
+    "B. Killer robots",
+    "C. A football final",
+    "C. An election"
+   ]
+  },
+  {
+   "id": "tos07",
+   "temporal": false,
+   "answer": "D",
+   "picks": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "right": 0,
+   "replies": [
+    "B. A metal flask",
+    "A",
+    "C. A glass bottle",
+    "C. A metal flask"
+   ]
+  },
+  {
+   "id": "tos08",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "B. A stained-glass rose window",
+    "D. A pipe organ",
+    "C. A pipe organ",
+    "B. A pipe organ"
+   ]
+  },
+  {
+   "id": "tos09",
+   "temporal": false,
+   "answer": "B",
+   "picks": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "right": 0,
+   "replies": [
+    "D. A monocle on a chain",
+    "C. A monocle on a chain",
+    "B. A monocle on a chain",
+    "A. A monocle on a chain"
+   ]
+  },
+  {
+   "id": "tos10",
+   "temporal": false,
+   "answer": "C",
+   "picks": [
+    1,
+    3,
+    3,
+    1
+   ],
+   "right": 0,
+   "replies": [
+    "B. \"40 YEARS LATER\"",
+    "C. \"MEMORY OVERWRITE\"",
+    "B. \"MEMORY OVERWRITE\"",
+    "C"
+   ]
+  },
+  {
+   "id": "tos11",
+   "temporal": false,
+   "answer": "D",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 0,
+   "replies": [
+    "A. \"BATTERY LEVEL\"",
+    "D. \"BATTERY LEVEL\"",
+    "C. \"BATTERY LEVEL\"",
+    "B. \"BATTERY LEVEL\""
+   ]
+  },
+  {
+   "id": "tos12",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A. \"ERROR!!!\"",
+    "D. \"ERROR!!!\"",
+    "C. \"ERROR!!!\"",
+    "B. \"ERROR!!!\""
+   ]
+  },
+  {
+   "id": "tos13",
+   "temporal": false,
+   "answer": "D",
+   "picks": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "right": 4,
+   "replies": [
+    "D. White clothing",
+    "C. White clothing",
+    "B. White clothing",
+    "A. White clothing"
+   ]
+  },
+  {
+   "id": "tos14",
+   "temporal": false,
+   "answer": "C",
+   "picks": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "right": 4,
+   "replies": [
+    "C. A heap of robot wreckage",
+    "B. A heap of robot wreckage",
+    "A",
+    "D. A heap of robot wreckage"
+   ]
+  },
+  {
+   "id": "tos15",
+   "temporal": false,
+   "answer": "D",
+   "picks": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "right": 4,
+   "replies": [
+    "D. Ian Hubert",
+    "C. Ian Hubert",
+    "B. Ian Hubert",
+    "A. Ian Hubert"
+   ]
+  },
+  {
+   "id": "tos16",
+   "temporal": false,
+   "answer": "B",
+   "picks": [
+    2,
+    0,
+    0,
+    1
+   ],
+   "right": 1,
+   "replies": [
+    "C. Houdini",
+    "D. Maya",
+    "C. Maya",
+    "C. Blender"
+   ]
+  },
+  {
+   "id": "tos17",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "C. All rights reserved",
+    "D. Creative Commons Attribution 3.0",
+    "C. Creative Commons Attribution 3.0",
+    "B. Creative Commons Attribution 3.0"
+   ]
+  },
+  {
+   "id": "tos18",
+   "temporal": false,
+   "answer": "C",
+   "picks": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "right": 1,
+   "replies": [
+    "C. www.tearsofsteel.org",
+    "D. www.blender.org",
+    "C. www.blender.org",
+    "B. www.blender.org"
+   ]
+  },
+  {
+   "id": "tos19",
+   "temporal": false,
+   "answer": "D",
+   "picks": [
+    1,
+    3,
+    3,
+    1
+   ],
+   "right": 2,
+   "replies": [
+    "B. A suit of armour",
+    "C. A large white dish antenna",
+    "B. A large white dish antenna",
+    "C. A suit of armour"
+   ]
+  },
+  {
+   "id": "tos20",
+   "temporal": false,
+   "answer": "C",
+   "picks": [
+    2,
+    2,
+    0,
+    2
+   ],
+   "right": 3,
+   "replies": [
+    "C. Orange and blue",
+    "B. Orange and blue",
+    "C. Red and green",
+    "D. Orange and blue"
+   ]
+  },
+  {
+   "id": "tos21",
+   "temporal": false,
+   "answer": "D",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 0,
+   "replies": [
+    "A. A tram",
+    "D. A tram",
+    "C. A tram",
+    "B. A tram"
+   ]
+  },
+  {
+   "id": "tos22",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    2,
+    0,
+    1,
+    1
+   ],
+   "right": 1,
+   "replies": [
+    "C. Black",
+    "D. Red",
+    "D. White",
+    "C. White"
+   ]
+  },
+  {
+   "id": "tos23",
+   "temporal": false,
+   "answer": "B",
+   "picks": [
+    1,
+    1,
+    3,
+    1
+   ],
+   "right": 3,
+   "replies": [
+    "B. A yellow-gold creature design",
+    "A. A yellow-gold creature design",
+    "B. Nothing, it is plain",
+    "C. A yellow-gold creature design"
+   ]
+  },
+  {
+   "id": "tos24",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A",
+    "D. Candles",
+    "C. Candles",
+    "B. Candles"
+   ]
+  },
+  {
+   "id": "tos25",
+   "temporal": false,
+   "answer": "C",
+   "picks": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "right": 0,
+   "replies": [
+    "B. Two",
+    "D. One",
+    "D. Two",
+    "C. Two"
+   ]
+  },
+  {
+   "id": "tos26",
+   "temporal": false,
+   "answer": "D",
+   "picks": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "right": 4,
+   "replies": [
+    "D. He embraces it",
+    "C. He embraces it",
+    "B. He embraces it",
+    "A. He embraces it"
+   ]
+  },
+  {
+   "id": "tos27",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    2,
+    2,
+    1,
+    1
+   ],
+   "right": 0,
+   "replies": [
+    "C. Blue",
+    "B. Blue",
+    "D. Green",
+    "C. Green"
+   ]
+  },
+  {
+   "id": "tos28",
+   "temporal": false,
+   "answer": "C",
+   "picks": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "right": 4,
+   "replies": [
+    "C. Looking around as he walks",
+    "B. Looking around as he walks",
+    "A. Looking around as he walks",
+    "D. Looking around as he walks"
+   ]
+  },
+  {
+   "id": "tos42",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "right": 1,
+   "replies": [
+    "B. Black and white",
+    "A. Black and white",
+    "C. Blue and orange",
+    "C. Black and white"
+   ]
+  },
+  {
+   "id": "tos43",
+   "temporal": false,
+   "answer": "D",
+   "picks": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "right": 4,
+   "replies": [
+    "D. Working at a glowing holographic console",
+    "C. Working at a glowing holographic console",
+    "B. Working at a glowing holographic console",
+    "A"
+   ]
+  },
+  {
+   "id": "tos44",
+   "temporal": false,
+   "answer": "C",
+   "picks": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "right": 4,
+   "replies": [
+    "C. Overcast daylight with green trees",
+    "B. Overcast daylight with green trees",
+    "A",
+    "D. Overcast daylight with green trees"
+   ]
+  },
+  {
+   "id": "tos29",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A. \"40 YEARS LATER\"",
+    "D. \"40 YEARS LATER\"",
+    "C. \"40 YEARS LATER\"",
+    "B. \"40 YEARS LATER\""
+   ]
+  },
+  {
+   "id": "tos30",
+   "temporal": true,
+   "answer": "B",
+   "picks": [
+    1,
+    3,
+    0,
+    0
+   ],
+   "right": 1,
+   "replies": [
+    "B. Large engines firing",
+    "C. The credits",
+    "C. A sniper in a tower",
+    "B. A sniper in a tower"
+   ]
+  },
+  {
+   "id": "tos31",
+   "temporal": true,
+   "answer": "C",
+   "picks": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "right": 4,
+   "replies": [
+    "C. Orange and blue wireframe holograms",
+    "B. Orange and blue wireframe holograms",
+    "A",
+    "D. Orange and blue wireframe holograms"
+   ]
+  },
+  {
+   "id": "tos32",
+   "temporal": true,
+   "answer": "B",
+   "picks": [
+    1,
+    3,
+    0,
+    0
+   ],
+   "right": 1,
+   "replies": [
+    "B",
+    "C",
+    "C",
+    "B"
+   ]
+  },
+  {
+   "id": "tos33",
+   "temporal": true,
+   "answer": "C",
+   "picks": [
+    3,
+    3,
+    3,
+    2
+   ],
+   "right": 1,
+   "replies": [
+    "D. 100.00%",
+    "C. 100.00%",
+    "B. 100.00%",
+    "D. 099.78%"
+   ]
+  },
+  {
+   "id": "tos34",
+   "temporal": true,
+   "answer": "C",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 0,
+   "replies": [
+    "A. The cast list",
+    "D. The cast list",
+    "C. The cast list",
+    "B. The cast list"
+   ]
+  },
+  {
+   "id": "tos35",
+   "temporal": true,
+   "answer": "B",
+   "picks": [
+    1,
+    2,
+    3,
+    1
+   ],
+   "right": 2,
+   "replies": [
+    "B. About 2 minutes",
+    "B. About 5 minutes",
+    "B. About 8 minutes",
+    "C. About 2 minutes"
+   ]
+  },
+  {
+   "id": "tos36",
+   "temporal": true,
+   "answer": "B",
+   "picks": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "right": 2,
+   "replies": [
+    "B. After",
+    "D",
+    "C. Before",
+    "C. After"
+   ]
+  },
+  {
+   "id": "tos37",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "right": 0,
+   "replies": [
+    "B. The title card",
+    "A. The title card",
+    "D. The title card",
+    "C. The title card"
+   ]
+  },
+  {
+   "id": "tos38",
+   "temporal": true,
+   "answer": "B",
+   "picks": [
+    2,
+    2,
+    3,
+    1
+   ],
+   "right": 1,
+   "replies": [
+    "C. About 8:30",
+    "B. About 8:30",
+    "B. About 11:50",
+    "C. About 4:20"
+   ]
+  },
+  {
+   "id": "tos39",
+   "temporal": true,
+   "answer": "D",
+   "picks": [
+    3,
+    3,
+    3,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "D. Brain, newspaper, organ",
+    "C. Brain, newspaper, organ",
+    "B. Brain, newspaper, organ",
+    "B. Newspaper, brain, organ"
+   ]
+  },
+  {
+   "id": "tos40",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "C. He fires a gun",
+    "D. He pulls himself up with a rope",
+    "C. He pulls himself up with a rope",
+    "B. He pulls himself up with a rope"
+   ]
+  },
+  {
+   "id": "tos41",
+   "temporal": true,
+   "answer": "B",
+   "picks": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "right": 3,
+   "replies": [
+    "B",
+    "D. Before the first bridge scene",
+    "D. After the robot-hand scene on the bridge, in the second half",
+    "C. After the robot-hand scene on the bridge, in the second half"
+   ]
+  },
+  {
+   "id": "tn01",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    2,
+    3,
+    3,
+    3
+   ],
+   "right": 0,
+   "replies": [
+    "C. Red tartan checks",
+    "C. Gold zips down the legs",
+    "B. Gold zips down the legs",
+    "A. Gold zips down the legs"
+   ]
+  },
+  {
+   "id": "tn02",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A. Dark green",
+    "D. Dark green",
+    "C. Dark green",
+    "B. Dark green"
+   ]
+  },
+  {
+   "id": "tn03",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "right": 2,
+   "replies": [
+    "B. Black",
+    "D. Bright blue",
+    "C. Bright blue",
+    "C. Black"
+   ]
+  },
+  {
+   "id": "tn04",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "right": 1,
+   "replies": [
+    "B. A Blender Institute production",
+    "A. A Blender Institute production",
+    "C. This film is supported by the Netherlands Film Fund",
+    "C. A Blender Institute production"
+   ]
+  },
+  {
+   "id": "tn05",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "C. Amsterdam, 2052",
+    "D. the Mango Open Movie project",
+    "C. the Mango Open Movie project",
+    "B"
+   ]
+  },
+  {
+   "id": "tn06",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "right": 0,
+   "replies": [
+    "B. A metal surgical tray",
+    "A. A metal surgical tray",
+    "D. A metal surgical tray",
+    "C. A metal surgical tray"
+   ]
+  },
+  {
+   "id": "tn07",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "C. ONLINE",
+    "D. READY",
+    "C. READY",
+    "B. READY"
+   ]
+  },
+  {
+   "id": "tn08",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A. Glasses",
+    "D. Glasses",
+    "C. Glasses",
+    "B. Glasses"
+   ]
+  },
+  {
+   "id": "tn09",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    3,
+    0,
+    1
+   ],
+   "right": 1,
+   "replies": [
+    "B. Green",
+    "C. Covered in white snow",
+    "C. Red and orange",
+    "C. Green"
+   ]
+  },
+  {
+   "id": "tn10",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "right": 1,
+   "replies": [
+    "B. Blue and white",
+    "A. Blue and white",
+    "C. Orange and white",
+    "C. Blue and white"
+   ]
+  },
+  {
+   "id": "tn11",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "B. White",
+    "D. Orange-red",
+    "C. Orange-red",
+    "B. Orange-red"
+   ]
+  },
+  {
+   "id": "tn12",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A. A large paper map",
+    "D. A large paper map",
+    "C. A large paper map",
+    "B. A large paper map"
+   ]
+  },
+  {
+   "id": "tn13",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A",
+    "D. Its front wall is missing, so it opens onto the overgrown",
+    "C",
+    "B"
+   ]
+  },
+  {
+   "id": "tn14",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A. A glowing dome of white squares",
+    "D. A glowing dome of white squares",
+    "C. A glowing dome of white squares",
+    "B. A glowing dome of white squares"
+   ]
+  },
+  {
+   "id": "tn15",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    2,
+    1,
+    1
+   ],
+   "right": 0,
+   "replies": [
+    "B. A red tram",
+    "B. A horse and cart",
+    "D. A red tram",
+    "C. A red tram"
+   ]
+  },
+  {
+   "id": "tn16",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "B. Towards the camera",
+    "D. Away from the camera",
+    "C. Away from the camera",
+    "B. Away from the camera"
+   ]
+  },
+  {
+   "id": "tn17",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    3,
+    3,
+    3,
+    0
+   ],
+   "right": 1,
+   "replies": [
+    "D. White",
+    "C. White",
+    "B. White",
+    "B. Yellow"
+   ]
+  },
+  {
+   "id": "tn18",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    2,
+    2,
+    3,
+    2
+   ],
+   "right": 0,
+   "replies": [
+    "C. Black leather",
+    "B. Black leather",
+    "B. Olive green",
+    "D. Black leather"
+   ]
+  },
+  {
+   "id": "tn19",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    3,
+    0,
+    0
+   ],
+   "right": 2,
+   "replies": [
+    "B. CELIA, PLEASE COME BACK",
+    "C. WE ARE ALL ROBOTS NOW",
+    "C. LOOK CELIA, WE HAVE TO FOLLOW OUR",
+    "B. LOOK CELIA, WE HAVE TO FOLLOW OUR"
+   ]
+  },
+  {
+   "id": "tn20",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A. Over red-tiled rooftops",
+    "D. Over red-tiled rooftops",
+    "C. Over red-tiled rooftops",
+    "B. Over red-tiled rooftops"
+   ]
+  },
+  {
+   "id": "tn21",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    3,
+    3,
+    3,
+    0
+   ],
+   "right": 1,
+   "replies": [
+    "D. White",
+    "C. White",
+    "B. White",
+    "B. Red"
+   ]
+  },
+  {
+   "id": "tn22",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    3,
+    3,
+    3,
+    1
+   ],
+   "right": 0,
+   "replies": [
+    "D. His jacket collar",
+    "C. His jacket collar",
+    "B. His jacket collar",
+    "C. His shoulder"
+   ]
+  },
+  {
+   "id": "tn23",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A. A translucent glassy shape covers part of it",
+    "D. A translucent glassy shape covers part of it",
+    "C. A translucent glassy shape covers part of it",
+    "B. A translucent glassy shape covers part of it"
+   ]
+  },
+  {
+   "id": "tn24",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "right": 0,
+   "replies": [
+    "B. Black",
+    "A. Black",
+    "D. Black",
+    "C. Black"
+   ]
+  },
+  {
+   "id": "tn25",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "B. Headphones",
+    "D. Sunglasses",
+    "C. Sunglasses",
+    "B. Sunglasses"
+   ]
+  },
+  {
+   "id": "tn26",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    2,
+    2,
+    1,
+    1
+   ],
+   "right": 0,
+   "replies": [
+    "C. Riding a motorbike",
+    "B. Riding a motorbike",
+    "D. Running across the floor",
+    "C. Running across the floor"
+   ]
+  },
+  {
+   "id": "tn27",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    3,
+    1,
+    1
+   ],
+   "right": 0,
+   "replies": [
+    "B. Shiny silver",
+    "C. Matte black",
+    "D. Shiny silver",
+    "C. Shiny silver"
+   ]
+  },
+  {
+   "id": "tn28",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "C. A sword",
+    "D. A mechanical hand",
+    "C. A mechanical hand",
+    "B. A mechanical hand"
+   ]
+  },
+  {
+   "id": "tn29",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A. Purple brain-like shapes",
+    "D. Purple brain-like shapes",
+    "C. Purple brain-like shapes",
+    "B. Purple brain-like shapes"
+   ]
+  },
+  {
+   "id": "tn30",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "C. A steel railway bridge",
+    "D. An arched stone bridge",
+    "C. An arched stone bridge",
+    "B. An arched stone bridge"
+   ]
+  },
+  {
+   "id": "tn31",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    2,
+    2,
+    3,
+    3
+   ],
+   "right": 0,
+   "replies": [
+    "C. Joris Kerbosch",
+    "B. Joris Kerbosch",
+    "B. Ian Hubert",
+    "A. Ian Hubert"
+   ]
+  },
+  {
+   "id": "tn32",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "D. Ian Hubert",
+    "D. Joris Kerbosch",
+    "C. Joris Kerbosch",
+    "B. Joris Kerbosch"
+   ]
+  },
+  {
+   "id": "tn33",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    0,
+    0,
+    3
+   ],
+   "right": 2,
+   "replies": [
+    "B. Vanja Rukavina",
+    "D",
+    "C. Denise Rebergen",
+    "A. Derek de Lint"
+   ]
+  },
+  {
+   "id": "tn34",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "right": 2,
+   "replies": [
+    "B. Thom",
+    "D. Barley",
+    "C. Barley",
+    "C. Thom"
+   ]
+  },
+  {
+   "id": "tn35",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "right": 2,
+   "replies": [
+    "B. Microsoft",
+    "D. Google",
+    "C. Google",
+    "C. Microsoft"
+   ]
+  },
+  {
+   "id": "tn36",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "right": 0,
+   "replies": [
+    "B. Reloads his rifle",
+    "A. Reloads his rifle",
+    "D. Reloads his rifle",
+    "C. Reloads his rifle"
+   ]
+  },
+  {
+   "id": "tn37",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    2,
+    1,
+    0
+   ],
+   "right": 2,
+   "replies": [
+    "A. A flying ship covered in lights",
+    "B. A train crossing a canal",
+    "D. A man walking on a bridge",
+    "B. A flying ship covered in lights"
+   ]
+  },
+  {
+   "id": "tn38",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "A",
+    "B. Sitting at a desk",
+    "C. Lying on blankets on the floor",
+    "B. Lying on blankets on the floor"
+   ]
+  },
+  {
+   "id": "tn39",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    2,
+    0,
+    1
+   ],
+   "right": 2,
+   "replies": [
+    "A. A brain-shaped hologram",
+    "B. A skull",
+    "C. A brain-shaped hologram",
+    "C. A heart"
+   ]
+  },
+  {
+   "id": "tn40",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "right": 2,
+   "replies": [
+    "B. A numeric keypad",
+    "A. A numeric keypad",
+    "C. Playback buttons such as rewind and play",
+    "B. Playback buttons such as rewind and play"
+   ]
+  },
+  {
+   "id": "tn41",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "B. The couple on the bridge",
+    "D. The industrial skyline",
+    "C. The industrial skyline",
+    "B. The industrial skyline"
+   ]
+  },
+  {
+   "id": "tn42",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A. A misty city skyline with a tall tower",
+    "D. A misty city skyline with a tall tower",
+    "C. A misty city skyline with a tall tower",
+    "B. A misty city skyline with a tall tower"
+   ]
+  },
+  {
+   "id": "tn43",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    2,
+    2,
+    0,
+    2
+   ],
+   "right": 1,
+   "replies": [
+    "C. About 7:00",
+    "B. About 7:00",
+    "C. About 4:45",
+    "D. About 7:00"
+   ]
+  },
+  {
+   "id": "tn44",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A",
+    "D. The people in white suits",
+    "C. The people in white suits",
+    "B. The people in white suits"
+   ]
+  },
+  {
+   "id": "tn45",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    2,
+    3,
+    3,
+    0
+   ],
+   "right": 1,
+   "replies": [
+    "C. About 3:30",
+    "C. About 9:30",
+    "B. About 9:30",
+    "B. About 6:18"
+   ]
+  },
+  {
+   "id": "tn46",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    3,
+    3,
+    0,
+    0
+   ],
+   "right": 2,
+   "replies": [
+    "D. Neither appears",
+    "C",
+    "C",
+    "B"
+   ]
+  },
+  {
+   "id": "tn47",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "C. They spell a new word",
+    "D. They break apart and scatter",
+    "C. They break apart and scatter",
+    "B. They break apart and scatter"
+   ]
+  },
+  {
+   "id": "tn48",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "right": 1,
+   "replies": [
+    "B. The red ERROR panel",
+    "D. The MEMORY OVERWRITE readout",
+    "D. The red ERROR panel",
+    "C. The red ERROR panel"
+   ]
+  },
+  {
+   "id": "tn49",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A",
+    "D. Written and Directed by Ian Hubert",
+    "C. Written and Directed by Ian Hubert",
+    "B. Written and Directed by Ian Hubert"
+   ]
+  },
+  {
+   "id": "tn50",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    2,
+    0,
+    3,
+    0
+   ],
+   "right": 2,
+   "replies": [
+    "C. About 3 minutes",
+    "D. About 40 seconds",
+    "B. About 6 minutes",
+    "B. About 40 seconds"
+   ]
+  },
+  {
+   "id": "tn51",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "right": 0,
+   "replies": [
+    "B. The title card",
+    "A. The title card",
+    "D. The title card",
+    "C. The title card"
+   ]
+  },
+  {
+   "id": "tn52",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    2,
+    3,
+    3,
+    2
+   ],
+   "right": 0,
+   "replies": [
+    "C. About 1 minute",
+    "C. About 3 minutes",
+    "B. About 3 minutes",
+    "D. About 1 minute"
+   ]
+  },
+  {
+   "id": "tn53",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A",
+    "D. The magenta 'I LOVE YOUR ROBOT HAND' text",
+    "C. The magenta 'I LOVE YOUR ROBOT HAND' text",
+    "B. The magenta 'I LOVE YOUR ROBOT HAND' text"
+   ]
+  }
+ ]
+}

@@ -24,7 +24,8 @@ speech-to-text yet. `docs/handoff.md` has the numbers.
 | [`tools/make_synthetic_clip.sh`](tools/make_synthetic_clip.sh) | Builds the 43-second synthetic test clip (five scenes, embedded subtitles) with ffmpeg |
 | [`tools/coverage.py`](tools/coverage.py) | Pixel-level representation error of one or more bundles of the same video, for comparing selection rules |
 | [`bench/harness.py`](bench/harness.py) | Question harness: asks an Ollama vision model multiple-choice questions from a bundle's frames, scores them, and compares paired runs |
-| [`bench/questions/`](bench/questions/) | The question sets: 44 for Tears of Steel, 41 for a Linux screencast, 30 for a whiteboard lecture, 15 for the synthetic clip, each marked temporal or not |
+| [`bench/screen.py`](bench/screen.py) | Finds questions a model can answer without the video: asks each blind under four option rotations, then keeps only the questions no screening model answers |
+| [`bench/questions/`](bench/questions/) | The question sets: 44 for Tears of Steel, 41 for a Linux screencast, 30 for a whiteboard lecture, 15 for the synthetic clip, each marked temporal or not; and the leak-screened `*-q2` sets (67, 50, 34) with the pools they were selected from |
 | [`bench/results/`](bench/results/) | Result files from the runs reported in `docs/handoff.md`, with every model reply |
 | [`docs/handoff.md`](docs/handoff.md) | Current state, machines, results so far and next steps |
 | [`docs/report-summary.md`](docs/report-summary.md) | Two-page summary: findings, gap, design, plan, risks |
@@ -51,6 +52,8 @@ The question harness needs the same Ollama server as the model layer:
 bench/harness.py run out/ bench/questions/tos.json -o bench/results/my-run.json --model gemma4:e4b
 bench/harness.py run --no-frames bench/questions/tos.json -o bench/results/control.json --model gemma4:e4b
 bench/harness.py report bench/results/*.json        # accuracy table and paired McNemar tests
+bench/screen.py run POOL.json -o SCREEN.json --model gemma4:e4b      # blind, four option rotations
+bench/screen.py select POOL.json SCREEN-*.json -o QUESTIONS.json     # drop what models answer blind
 ```
 
 It sends every kept frame with its time, then one question at a time, so a server that
@@ -87,10 +90,11 @@ for any bundles of the same video. `--rule uniform` keeps the middle frame of ea
 `--max-frames` equal time shares, with no change analysis at all: it is the clock-based
 baseline the other two rules are compared with, at the same frame count and so the same
 image tokens. The first question-harness results on the two rules and the baseline are in
-`docs/handoff.md`; they come from three videos, four local models of 8B to 31B and 115
-questions, so they are a pilot, not a finding. On a still screencast the change-driven
+`docs/handoff.md`; they come from three videos, four local models of 8B to 31B, 115
+questions in the first sets and 151 in sets screened so that the models cannot answer
+them blind, so they are a pilot, not a finding. On a still screencast the change-driven
 rules stop short of the frame budget and answer as well as uniform sampling at the full
-budget; otherwise the rules are within noise of each other.
+budget; otherwise the rules are within noise of each other on both question sets.
 
 Subtitles already in the file (or a `--subs` sidecar) are placed under the stretch they
 start in. No speech recognition is run.

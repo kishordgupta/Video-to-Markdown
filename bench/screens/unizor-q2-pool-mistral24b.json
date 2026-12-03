@@ -1,0 +1,983 @@
+{
+ "screen": "bench/screen.py 0.1.0",
+ "started": "2026-12-02T20:08:03+00:00",
+ "finished": "2026-12-02T20:11:03+00:00",
+ "model": {
+  "name": "mistral-small3.2:24b",
+  "digest": "5a408ab55df5c1b5cf46533c368813b30bf9e4d8fc39263bf2a3338cfa3b895b",
+  "family": "mistral3",
+  "parameter_size": "24.0B",
+  "quantization": "Q4_K_M",
+  "capabilities": [
+   "completion",
+   "vision",
+   "tools"
+  ],
+  "ollama_version": "0.40.14"
+ },
+ "options": {
+  "temperature": 0,
+  "seed": 0,
+  "num_predict": 16,
+  "num_ctx": 4096
+ },
+ "questions_file": "bench/questions/unizor-q2-pool.json",
+ "questions_sha256": "28c3423585f500a5be50551a3d5568f1c70e746811e9ffbfc4488fe06d41122f",
+ "rotations": 4,
+ "results": [
+  {
+   "id": "uz01",
+   "temporal": false,
+   "answer": "D",
+   "picks": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "right": 4,
+   "replies": [
+    "D. \"UNIZOR.COM / MATH 4 TEENS\"",
+    "C. \"UNIZOR.COM / MATH 4 TEENS\"",
+    "B. \"UNIZOR.COM / MATH 4 TEENS\"",
+    "A. \"UNIZOR.COM / MATH 4 TEENS\""
+   ]
+  },
+  {
+   "id": "uz02",
+   "temporal": false,
+   "answer": "B",
+   "picks": [
+    1,
+    3,
+    3,
+    1
+   ],
+   "right": 2,
+   "replies": [
+    "B. \"INDUCTION PROBLEM 1\"",
+    "C. \"PROBLEM 2\"",
+    "B. \"PROBLEM 2\"",
+    "C. \"INDUCTION PROBLEM 1\""
+   ]
+  },
+  {
+   "id": "uz03",
+   "temporal": false,
+   "answer": "C",
+   "picks": [
+    2,
+    3,
+    3,
+    1
+   ],
+   "right": 1,
+   "replies": [
+    "C. Bookshelves full of books",
+    "C. A plain white wall",
+    "B. A plain white wall",
+    "C. A blackboard"
+   ]
+  },
+  {
+   "id": "uz04",
+   "temporal": false,
+   "answer": "D",
+   "picks": [
+    3,
+    3,
+    3,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "D. A light grey-green shirt with a dark tie",
+    "C. A light grey-green shirt with a dark tie",
+    "B. A light grey-green shirt with a dark tie",
+    "B. A dark suit jacket"
+   ]
+  },
+  {
+   "id": "uz05",
+   "temporal": false,
+   "answer": "D",
+   "picks": [
+    3,
+    3,
+    3,
+    1
+   ],
+   "right": 3,
+   "replies": [
+    "D. Black",
+    "C. Black",
+    "B. Black",
+    "C. Blue"
+   ]
+  },
+  {
+   "id": "uz06",
+   "temporal": false,
+   "answer": "B",
+   "picks": [
+    0,
+    1,
+    2,
+    0
+   ],
+   "right": 1,
+   "replies": [
+    "A",
+    "A",
+    "A. 1²+2²+...+n² = n(n",
+    "B. 1+2+3+...+n = n(n+"
+   ]
+  },
+  {
+   "id": "uz07",
+   "temporal": false,
+   "answer": "C",
+   "picks": [
+    2,
+    2,
+    0,
+    2
+   ],
+   "right": 3,
+   "replies": [
+    "C. 2n-1",
+    "B. 2n-1",
+    "C",
+    "D. 2n-1"
+   ]
+  },
+  {
+   "id": "uz08",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "right": 1,
+   "replies": [
+    "B",
+    "A",
+    "D",
+    "B"
+   ]
+  },
+  {
+   "id": "uz09",
+   "temporal": false,
+   "answer": "B",
+   "picks": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "right": 0,
+   "replies": [
+    "C. BASE, STEP, DONE",
+    "B. BASE, STEP, DONE",
+    "A. BASE, STEP, DONE",
+    "D. BASE, STEP, DONE"
+   ]
+  },
+  {
+   "id": "uz10",
+   "temporal": false,
+   "answer": "C",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 0,
+   "replies": [
+    "A",
+    "D. CHECK",
+    "C",
+    "B"
+   ]
+  },
+  {
+   "id": "uz11",
+   "temporal": false,
+   "answer": "D",
+   "picks": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "right": 1,
+   "replies": [
+    "C. n = K+1",
+    "C. 1+2+....+(2·K-1) =",
+    "C. K² + 2K + 1 = (K+1",
+    "C. 2K-1 is odd"
+   ]
+  },
+  {
+   "id": "uz12",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A",
+    "D. = K² + 2K + 1 = (K+",
+    "C. = K² + 2K + 1 = (K+",
+    "B. = K² + 2K + 1 = (K+"
+   ]
+  },
+  {
+   "id": "uz13",
+   "temporal": false,
+   "answer": "D",
+   "picks": [
+    2,
+    2,
+    1,
+    0
+   ],
+   "right": 0,
+   "replies": [
+    "C. i ii iii iv",
+    "B. i ii iii iv",
+    "D. n=1 n=2 n=3 n=4",
+    "B. a, b, c, d"
+   ]
+  },
+  {
+   "id": "uz14",
+   "temporal": false,
+   "answer": "C",
+   "picks": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "right": 4,
+   "replies": [
+    "C. A black board eraser",
+    "B. A black board eraser",
+    "A. A black board eraser",
+    "D. A black board eraser"
+   ]
+  },
+  {
+   "id": "uz15",
+   "temporal": false,
+   "answer": "B",
+   "picks": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "right": 4,
+   "replies": [
+    "B. One",
+    "A. One",
+    "D. One",
+    "C. One"
+   ]
+  },
+  {
+   "id": "uz16",
+   "temporal": false,
+   "answer": "C",
+   "picks": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "right": 4,
+   "replies": [
+    "C. A brace (curly bracket)",
+    "B. A brace (curly bracket)",
+    "A. A brace (curly bracket)",
+    "D. An brace (curly bracket)"
+   ]
+  },
+  {
+   "id": "uz17",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A. 1²=1, 2²=4, 3",
+    "D. 1²=1, 2²=4, 3",
+    "C. 1²=1, 2²=4, 3",
+    "B. 1²=1, 2²=4, 3"
+   ]
+  },
+  {
+   "id": "uz18",
+   "temporal": false,
+   "answer": "C",
+   "picks": [
+    1,
+    2,
+    1,
+    1
+   ],
+   "right": 1,
+   "replies": [
+    "B. n²",
+    "B. #n",
+    "D. n²",
+    "C. n²"
+   ]
+  },
+  {
+   "id": "uz19",
+   "temporal": true,
+   "answer": "D",
+   "picks": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "right": 4,
+   "replies": [
+    "D. Only the UNIZOR.COM / MATH 4 TEENS",
+    "C",
+    "B. Only the UNIZOR.COM / MATH 4 TEENS",
+    "A"
+   ]
+  },
+  {
+   "id": "uz20",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A. The title INDUCTION PROBLEM 1",
+    "D. The title INDUCTION PROBLEM 1",
+    "C. The title INDUCTION PROBLEM 1",
+    "B. The title INDUCTION PROBLEM 1"
+   ]
+  },
+  {
+   "id": "uz21",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "right": 0,
+   "replies": [
+    "B. He writes the three proof steps",
+    "A. He writes the three proof steps",
+    "D. He writes the three proof steps",
+    "C. He writes the three proof steps"
+   ]
+  },
+  {
+   "id": "uz22",
+   "temporal": true,
+   "answer": "C",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 0,
+   "replies": [
+    "A. Never",
+    "D. Never",
+    "C. Never",
+    "B. Never"
+   ]
+  },
+  {
+   "id": "uz23",
+   "temporal": true,
+   "answer": "B",
+   "picks": [
+    2,
+    3,
+    3,
+    1
+   ],
+   "right": 1,
+   "replies": [
+    "C. About 6:00",
+    "C. About 9:30",
+    "B. About 9:30",
+    "C. About 3:05"
+   ]
+  },
+  {
+   "id": "uz24",
+   "temporal": true,
+   "answer": "D",
+   "picks": [
+    2,
+    3,
+    3,
+    3
+   ],
+   "right": 3,
+   "replies": [
+    "C. The column 1, 4, 9",
+    "C",
+    "B",
+    "A. Only the sum formula 1+3+5+7...+("
+   ]
+  },
+  {
+   "id": "uz25",
+   "temporal": true,
+   "answer": "B",
+   "picks": [
+    1,
+    3,
+    1,
+    1
+   ],
+   "right": 3,
+   "replies": [
+    "B. 2. ASSUME",
+    "C. Neither appears",
+    "D. 2. ASSUME",
+    "C. 2. ASSUME"
+   ]
+  },
+  {
+   "id": "uz26",
+   "temporal": true,
+   "answer": "B",
+   "picks": [
+    1,
+    2,
+    2,
+    1
+   ],
+   "right": 2,
+   "replies": [
+    "B. About a minute and a half",
+    "B. About 5 minutes",
+    "A. About 5 minutes",
+    "C. About a minute and a half"
+   ]
+  },
+  {
+   "id": "uz27",
+   "temporal": true,
+   "answer": "D",
+   "picks": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "right": 4,
+   "replies": [
+    "D",
+    "C. The board with the completed proof and the instructor out of view",
+    "B",
+    "A"
+   ]
+  },
+  {
+   "id": "uz28",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "right": 2,
+   "replies": [
+    "B. = n²",
+    "D. nth ODD NUMBER",
+    "C. nth ODD NUMBER",
+    "C. = n²"
+   ]
+  },
+  {
+   "id": "uz29",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "right": 1,
+   "replies": [
+    "B",
+    "A. (K+1)(K+1) = K² + K",
+    "C. = (K+1)²",
+    "C. (K+1)(K+1) = K² + K"
+   ]
+  },
+  {
+   "id": "uz30",
+   "temporal": true,
+   "answer": "B",
+   "picks": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "right": 2,
+   "replies": [
+    "B. 0:21",
+    "D. 0:05",
+    "C. 0:05",
+    "C. 0:21"
+   ]
+  },
+  {
+   "id": "un01",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "right": 2,
+   "replies": [
+    "A",
+    "A. A printed logo",
+    "C. Two buttoned chest pockets",
+    "C. A printed logo"
+   ]
+  },
+  {
+   "id": "un02",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A",
+    "D. On the ledge at the bottom of the whiteboard",
+    "C. On the ledge at the bottom of the whiteboard",
+    "B. On the ledge at the bottom of the whiteboard"
+   ]
+  },
+  {
+   "id": "un03",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A. A long vertical line",
+    "D. A long vertical line",
+    "C. A long vertical line",
+    "B. A long vertical line"
+   ]
+  },
+  {
+   "id": "un04",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    2,
+    0,
+    1,
+    1
+   ],
+   "right": 1,
+   "replies": [
+    "C. #2",
+    "D. #4",
+    "D. #1",
+    "C. #1"
+   ]
+  },
+  {
+   "id": "un05",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    3,
+    3,
+    0,
+    3
+   ],
+   "right": 1,
+   "replies": [
+    "D. Nothing",
+    "C. Nothing",
+    "C. An arrow drawn from the left",
+    "A"
+   ]
+  },
+  {
+   "id": "un06",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "right": 1,
+   "replies": [
+    "B. As 'NUMBER' on one line",
+    "D. Split over two lines as 'NOM' and 'BER'",
+    "D. As 'NUMBER' on one line",
+    "C. As 'NUMBER' on one line"
+   ]
+  },
+  {
+   "id": "un07",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "D. 1+1+",
+    "D. 1+2+",
+    "C. 1+2+",
+    "B. 1+2+"
+   ]
+  },
+  {
+   "id": "un08",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    2,
+    3,
+    3,
+    2
+   ],
+   "right": 0,
+   "replies": [
+    "C. n",
+    "C. x",
+    "B. x",
+    "D. n"
+   ]
+  },
+  {
+   "id": "un09",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "right": 3,
+   "replies": [
+    "A",
+    "D. From the left",
+    "C. From the left",
+    "C"
+   ]
+  },
+  {
+   "id": "un10",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "right": 3,
+   "replies": [
+    "A. Four",
+    "D. Four",
+    "C. Four",
+    "C. Three"
+   ]
+  },
+  {
+   "id": "un11",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A",
+    "D. Short and dark, thinning on top",
+    "C. Short and dark, thinning on top",
+    "B. Short and dark, thinning on top"
+   ]
+  },
+  {
+   "id": "un12",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    3,
+    3,
+    3,
+    1
+   ],
+   "right": 0,
+   "replies": [
+    "D. (K+1)(K-1)",
+    "C. (K+1)(K-1)",
+    "B. (K+1)(K-1)",
+    "C. K²+1"
+   ]
+  },
+  {
+   "id": "un13",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    3,
+    3,
+    0,
+    0
+   ],
+   "right": 2,
+   "replies": [
+    "D. A lanyard with a badge",
+    "C. A lanyard with a badge",
+    "C. A dark tie",
+    "B. A dark tie"
+   ]
+  },
+  {
+   "id": "un14",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    2,
+    0,
+    0,
+    1
+   ],
+   "right": 2,
+   "replies": [
+    "C. Dark navy",
+    "D. Light grey-green",
+    "C. Light grey-green",
+    "C. Bright white"
+   ]
+  },
+  {
+   "id": "un15",
+   "temporal": false,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A. (K+1)(K+1) =",
+    "D. (K+1)(K+1) =",
+    "C. (K+1)(K+1) =",
+    "B. (K+1)(K+1) ="
+   ]
+  },
+  {
+   "id": "un16",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    3,
+    3,
+    3,
+    0
+   ],
+   "right": 1,
+   "replies": [
+    "D. A blank box",
+    "C. A blank box",
+    "B. A blank box",
+    "B. A question mark"
+   ]
+  },
+  {
+   "id": "un17",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A. The top formula 1+3+5+7...+(2",
+    "D",
+    "C. The top formula 1+3+5+7...+(2",
+    "B. The top formula 1+3+5+7...+(2"
+   ]
+  },
+  {
+   "id": "un18",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "right": 0,
+   "replies": [
+    "B. He boxes it",
+    "A",
+    "D. He boxes it",
+    "C. He boxes it"
+   ]
+  },
+  {
+   "id": "un19",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A",
+    "D",
+    "C",
+    "B"
+   ]
+  },
+  {
+   "id": "un20",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": 4,
+   "replies": [
+    "A. '+(2n-1)' at the end of the sum,",
+    "D. '+(2n-1)' at the end of the sum,",
+    "C. '+(2n-1)' at the end of the sum,",
+    "B. '+(2n-1)' at the end of the sum,"
+   ]
+  },
+  {
+   "id": "un21",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    2,
+    0,
+    3,
+    0
+   ],
+   "right": 2,
+   "replies": [
+    "C. About 2 minutes",
+    "D. About 25 seconds",
+    "B. About 5 minutes",
+    "B. About 25 seconds"
+   ]
+  },
+  {
+   "id": "un22",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "right": 3,
+   "replies": [
+    "B. The formula with n²",
+    "D. The number 1 on the left",
+    "C. The number 1 on the left",
+    "B. The number 1 on the left"
+   ]
+  },
+  {
+   "id": "un23",
+   "temporal": true,
+   "answer": "A",
+   "picks": [
+    2,
+    2,
+    0,
+    0
+   ],
+   "right": 2,
+   "replies": [
+    "C. About 4:15",
+    "B. About 4:15",
+    "C. About 8:06",
+    "B. About 8:06"
+   ]
+  }
+ ]
+}

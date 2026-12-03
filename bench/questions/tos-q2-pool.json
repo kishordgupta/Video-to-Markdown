@@ -1,0 +1,1578 @@
+{
+ "video": "tears_of_steel_720p.mov",
+ "source_sha256": "efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f",
+ "duration_s": 734,
+ "written": "2026-12-02",
+ "notes": "Candidate pool for tos-q2.json: the 44 questions of tos.json (ids and wording unchanged) and 53 new ones, written by hand on 2 December 2026 from the same 3-second contact sheets and checked against the 1 fps frames where in doubt. The new questions ask for incidental detail (colours, positions, on-screen text, small events) that should not follow from knowing the video or the subject. New questions are drafted with the right option first; bench/screen.py select rotates the options of the questions it keeps so the right letters are balanced. Earlier notes on the first set: evidence_s lists seconds at which the answer is visible. temporal=true means the answer depends on when things happen or in what order, not just on what is visible (research plan, section 8). Four options each; one correct.",
+ "questions": [
+  {
+   "id": "tos01",
+   "temporal": false,
+   "evidence_s": [
+    24,
+    36,
+    348
+   ],
+   "q": "What kind of place are the early outdoor scenes with the young couple set in?",
+   "options": [
+    "A desert highway",
+    "A city of canals with brick houses and bridges",
+    "A snowy mountain village",
+    "A beach promenade"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "tos02",
+   "temporal": false,
+   "evidence_s": [
+    27,
+    36,
+    348,
+    357
+   ],
+   "q": "What is unusual about the young woman who stands with the young man on the bridge?",
+   "options": [
+    "She wears a space helmet",
+    "She carries a sword",
+    "Her right arm is mechanical",
+    "She is on crutches"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "tos03",
+   "temporal": false,
+   "evidence_s": [
+    42
+   ],
+   "q": "Which caption appears on screen within the first minute?",
+   "options": [
+    "\"40 YEARS LATER\"",
+    "\"THE END\"",
+    "\"ONE WEEK EARLIER\"",
+    "\"AMSTERDAM, 2012\""
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tos04",
+   "temporal": false,
+   "evidence_s": [
+    57,
+    60
+   ],
+   "q": "What object lies on a plate with pins stuck into it in the laboratory scene?",
+   "options": [
+    "A fish",
+    "A loaf of bread",
+    "A cake",
+    "A brain"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "tos05",
+   "temporal": false,
+   "evidence_s": [
+    81,
+    93,
+    117,
+    141
+   ],
+   "q": "What is the man in the tower holding while he watches the flying machines?",
+   "options": [
+    "A telescope",
+    "A camera",
+    "A fishing rod",
+    "A sniper rifle"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "tos06",
+   "temporal": false,
+   "evidence_s": [
+    78
+   ],
+   "q": "What is the newspaper headline about?",
+   "options": [
+    "A football final",
+    "An election",
+    "Killer robots",
+    "A flood"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "tos07",
+   "temporal": false,
+   "evidence_s": [
+    147,
+    150,
+    723,
+    726
+   ],
+   "q": "What does the man with the rifle drink from?",
+   "options": [
+    "A glass bottle",
+    "A metal flask",
+    "A mug",
+    "A drink carton"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "tos08",
+   "temporal": false,
+   "evidence_s": [
+    153,
+    156
+   ],
+   "q": "What large object fills the back wall of the ruined church?",
+   "options": [
+    "A pipe organ",
+    "A stained-glass rose window",
+    "A giant clock",
+    "A waterfall"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tos09",
+   "temporal": false,
+   "evidence_s": [
+    192,
+    204,
+    342,
+    558
+   ],
+   "q": "What does the stout man in the red coat have on his face?",
+   "options": [
+    "A gas mask",
+    "A mechanical eye implant",
+    "War paint",
+    "A monocle on a chain"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "tos10",
+   "temporal": false,
+   "evidence_s": [
+    354,
+    369,
+    405
+   ],
+   "q": "What is written in large magenta letters across the buildings during the bridge scene?",
+   "options": [
+    "\"WELCOME TO AMSTERDAM\"",
+    "\"40 YEARS LATER\"",
+    "\"CELIA, I LOVE YOUR ROBOT HAND\"",
+    "\"MEMORY OVERWRITE\""
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "tos11",
+   "temporal": false,
+   "evidence_s": [
+    297,
+    537
+   ],
+   "q": "What label is on the holographic readout that shows a percentage?",
+   "options": [
+    "\"BATTERY LEVEL\"",
+    "\"DOWNLOAD\"",
+    "\"SIGNAL LOST\"",
+    "\"MEMORY OVERWRITE\""
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "tos12",
+   "temporal": false,
+   "evidence_s": [
+    378
+   ],
+   "q": "What word appears on the red holographic panel in the control-room scenes?",
+   "options": [
+    "\"ERROR!!!\"",
+    "\"DONE\"",
+    "\"PAUSED\"",
+    "\"REWIND\""
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tos13",
+   "temporal": false,
+   "evidence_s": [
+    444,
+    462,
+    474,
+    477
+   ],
+   "q": "What are the people wearing in the scene inside the large hall with the white robotic machine?",
+   "options": [
+    "Military camouflage",
+    "Red coats",
+    "Wetsuits",
+    "White clothing"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "tos14",
+   "temporal": false,
+   "evidence_s": [
+    717,
+    720,
+    723,
+    726
+   ],
+   "q": "In the scene after the credits, what is the man with the rifle sitting on?",
+   "options": [
+    "A park bench",
+    "A boat",
+    "A heap of robot wreckage",
+    "A church roof"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "tos15",
+   "temporal": false,
+   "evidence_s": [
+    591
+   ],
+   "q": "Who is credited as the writer and director?",
+   "options": [
+    "Ton Roosendaal",
+    "Joris Kerbosch",
+    "Joram Letwory",
+    "Ian Hubert"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "tos16",
+   "temporal": false,
+   "evidence_s": [
+    621,
+    624
+   ],
+   "q": "Which software is credited with all the CG and VFX?",
+   "options": [
+    "Maya",
+    "Blender",
+    "Houdini",
+    "Unreal Engine"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "tos17",
+   "temporal": false,
+   "evidence_s": [
+    699,
+    702,
+    705
+   ],
+   "q": "What licence is named at the end of the credits?",
+   "options": [
+    "Creative Commons Attribution 3.0",
+    "GPL version 3",
+    "All rights reserved",
+    "MIT License"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tos18",
+   "temporal": false,
+   "evidence_s": [
+    702,
+    705
+   ],
+   "q": "What website address is shown at the end of the credits?",
+   "options": [
+    "www.blender.org",
+    "www.mangoproject.nl",
+    "www.tearsofsteel.org",
+    "www.filmfund.nl"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "tos19",
+   "temporal": false,
+   "evidence_s": [
+    177,
+    180,
+    204
+   ],
+   "q": "What prop stands beside the woman in the military-style jacket in the lamp-lit room?",
+   "options": [
+    "A grand piano",
+    "A suit of armour",
+    "A globe",
+    "A large white dish antenna"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "tos20",
+   "temporal": false,
+   "evidence_s": [
+    39,
+    45
+   ],
+   "q": "What colours are the two wireframe holographic figures that appear early in the film?",
+   "options": [
+    "Red and green",
+    "White and grey",
+    "Orange and blue",
+    "Purple and yellow"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "tos21",
+   "temporal": false,
+   "evidence_s": [
+    210,
+    222,
+    417,
+    510
+   ],
+   "q": "What kind of machine moves along the canal-side street in the daytime scenes?",
+   "options": [
+    "A tram",
+    "A horse-drawn cart",
+    "A tank",
+    "A large walking robot with several legs"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "tos22",
+   "temporal": false,
+   "evidence_s": [
+    279,
+    282
+   ],
+   "q": "What colour is the car parked in the street behind the young man on the bridge?",
+   "options": [
+    "Red",
+    "White",
+    "Black",
+    "Yellow"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tos23",
+   "temporal": false,
+   "evidence_s": [
+    276,
+    288,
+    510,
+    516
+   ],
+   "q": "What is on the back of the young man's jacket?",
+   "options": [
+    "A large number",
+    "A yellow-gold creature design",
+    "The word \"MANGO\"",
+    "Nothing, it is plain"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "tos24",
+   "temporal": false,
+   "evidence_s": [
+    99,
+    120,
+    135
+   ],
+   "q": "What lights the room where the old man lies on blankets in the tower?",
+   "options": [
+    "Candles",
+    "Neon tubes",
+    "A chandelier",
+    "A fireplace"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tos25",
+   "temporal": false,
+   "evidence_s": [
+    192,
+    195,
+    204,
+    225
+   ],
+   "q": "How many people are in the lamp-lit room when the man in the red coat is first seen there?",
+   "options": [
+    "One",
+    "Two",
+    "Three",
+    "Five"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "tos26",
+   "temporal": false,
+   "evidence_s": [
+    543,
+    546,
+    549
+   ],
+   "q": "Late in the film, what does the old man do with the robot in the workshop?",
+   "options": [
+    "He shoots it",
+    "He paints it",
+    "He rides it",
+    "He embraces it"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "tos27",
+   "temporal": false,
+   "evidence_s": [
+    60,
+    342,
+    558
+   ],
+   "q": "What colour does the eye implant of the man in the red coat glow in close-up?",
+   "options": [
+    "Red",
+    "Green",
+    "Blue",
+    "White"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tos28",
+   "temporal": false,
+   "evidence_s": [
+    264,
+    273,
+    285
+   ],
+   "q": "What is the young man doing when he is alone on the bridge?",
+   "options": [
+    "Fishing",
+    "Riding a bicycle",
+    "Looking around as he walks",
+    "Sleeping"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "tos42",
+   "temporal": false,
+   "evidence_s": [
+    588,
+    600,
+    630
+   ],
+   "q": "What colours is the artwork behind the credits?",
+   "options": [
+    "Blue and orange",
+    "Black and white",
+    "Green and purple",
+    "Red and gold"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tos43",
+   "temporal": false,
+   "evidence_s": [
+    51,
+    303,
+    420,
+    504,
+    540
+   ],
+   "q": "What is the man with glasses doing in his scenes?",
+   "options": [
+    "Driving a car",
+    "Playing an organ",
+    "Cooking",
+    "Working at a glowing holographic console"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "tos44",
+   "temporal": false,
+   "evidence_s": [
+    24,
+    261,
+    348
+   ],
+   "q": "What is the weather like in the daytime bridge scenes?",
+   "options": [
+    "Snow",
+    "Heavy rain",
+    "Overcast daylight with green trees",
+    "Night"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "tos29",
+   "temporal": true,
+   "evidence_s": [
+    42,
+    66
+   ],
+   "q": "Which appears first, the caption \"40 YEARS LATER\" or the title card \"TEARS OF STEEL\"?",
+   "options": [
+    "\"40 YEARS LATER\"",
+    "\"TEARS OF STEEL\"",
+    "They appear together",
+    "Neither appears"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tos30",
+   "temporal": true,
+   "evidence_s": [
+    9,
+    12,
+    15
+   ],
+   "q": "What is the first thing shown after the black opening and the project caption?",
+   "options": [
+    "A sniper in a tower",
+    "Large engines firing",
+    "A newspaper",
+    "The credits"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "tos31",
+   "temporal": true,
+   "evidence_s": [
+    36,
+    39
+   ],
+   "q": "What follows immediately after the young couple's first conversation on the bridge?",
+   "options": [
+    "Credits",
+    "A brain on a plate",
+    "Orange and blue wireframe holograms",
+    "A church organ"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "tos32",
+   "temporal": true,
+   "evidence_s": [
+    147,
+    165
+   ],
+   "q": "Which happens first?",
+   "options": [
+    "The old man walks towards the glowing round machine in the church",
+    "The man with the rifle drinks from a carton",
+    "Both at the same moment",
+    "Neither happens"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "tos33",
+   "temporal": true,
+   "evidence_s": [
+    297,
+    537
+   ],
+   "q": "The MEMORY OVERWRITE readout is shown twice. What does the second one read?",
+   "options": [
+    "004.95%",
+    "050.00%",
+    "099.78%",
+    "100.00%"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "tos34",
+   "temporal": true,
+   "evidence_s": [
+    606,
+    717,
+    726
+   ],
+   "q": "Which of these is shown last in the film?",
+   "options": [
+    "The cast list",
+    "The young couple on the bridge",
+    "The man with the rifle sitting on wreckage",
+    "The brain on the plate"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "tos35",
+   "temporal": true,
+   "evidence_s": [
+    591,
+    705
+   ],
+   "q": "Roughly how long do the end credits run, from the director's credit to the website card?",
+   "options": [
+    "About 30 seconds",
+    "About 2 minutes",
+    "About 5 minutes",
+    "About 8 minutes"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "tos36",
+   "temporal": true,
+   "evidence_s": [
+    192,
+    261
+   ],
+   "q": "Does the young man's solo walk on the bridge come before or after the first scene with three people in the lamp-lit room?",
+   "options": [
+    "Before",
+    "After",
+    "During",
+    "There is no solo walk"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "tos37",
+   "temporal": true,
+   "evidence_s": [
+    375,
+    378
+   ],
+   "q": "What is shown immediately after a hand presses the green PLAYBACK button?",
+   "options": [
+    "A red ERROR panel",
+    "The title card",
+    "The film ends",
+    "A newspaper"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tos38",
+   "temporal": true,
+   "evidence_s": [
+    261,
+    264
+   ],
+   "q": "At about what point in the film does the young man first appear alone on the bridge?",
+   "options": [
+    "About 0:30",
+    "About 4:20",
+    "About 8:30",
+    "About 11:50"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "tos39",
+   "temporal": true,
+   "evidence_s": [
+    57,
+    78,
+    153
+   ],
+   "q": "Put these in the order they first appear: the brain on a plate, the newspaper, the pipe organ.",
+   "options": [
+    "Newspaper, brain, organ",
+    "Organ, newspaper, brain",
+    "Brain, organ, newspaper",
+    "Brain, newspaper, organ"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "tos40",
+   "temporal": true,
+   "evidence_s": [
+    144,
+    147
+   ],
+   "q": "What does the old man do right before the man with the rifle drinks from the carton?",
+   "options": [
+    "He pulls himself up with a rope",
+    "He falls asleep",
+    "He fires a gun",
+    "He leaves through a door"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tos41",
+   "temporal": true,
+   "evidence_s": [
+    357,
+    444,
+    477
+   ],
+   "q": "When does the scene with the people in white in the big hall occur?",
+   "options": [
+    "Before the first bridge scene",
+    "After the robot-hand scene on the bridge, in the second half",
+    "At the very start",
+    "After the credits"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "tn01",
+   "temporal": false,
+   "evidence_s": [
+    24,
+    36
+   ],
+   "q": "In the opening scene on the bridge, what is on the young woman's dark trousers?",
+   "options": [
+    "Pink stripes",
+    "White polka dots",
+    "Red tartan checks",
+    "Gold zips down the legs"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn02",
+   "temporal": false,
+   "evidence_s": [
+    24,
+    36
+   ],
+   "q": "What colour are the iron railings of the bridge in the opening scene?",
+   "options": [
+    "Dark green",
+    "Bright red",
+    "White",
+    "Gold"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn03",
+   "temporal": false,
+   "evidence_s": [
+    24,
+    36
+   ],
+   "q": "What colour are the sleeves of the young woman's jacket in the opening scene on the bridge?",
+   "options": [
+    "Bright blue",
+    "Black",
+    "Pink",
+    "White"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn04",
+   "temporal": false,
+   "evidence_s": [
+    18,
+    21
+   ],
+   "q": "What message appears in the lower left corner over the industrial skyline at about 0:18?",
+   "options": [
+    "This film is supported by the Netherlands Film Fund",
+    "A Blender Institute production",
+    "Filmed on location in Amsterdam",
+    "In memory of the robots"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn05",
+   "temporal": false,
+   "evidence_s": [
+    6
+   ],
+   "q": "What text appears on the black screen at about 0:06, before the engines are shown?",
+   "options": [
+    "the Mango Open Movie project",
+    "a film by Ian Hubert",
+    "Amsterdam, 2052",
+    "Part one: the bridge"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn06",
+   "temporal": false,
+   "evidence_s": [
+    57,
+    60
+   ],
+   "q": "What is the plate with the pinned brain resting on?",
+   "options": [
+    "An open book",
+    "A metal surgical tray",
+    "A computer keyboard",
+    "A velvet cushion"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn07",
+   "temporal": false,
+   "evidence_s": [
+    54
+   ],
+   "q": "Which word is written in large letters on the screen behind the scientist at about 0:54?",
+   "options": [
+    "READY",
+    "ERROR",
+    "ONLINE",
+    "DANGER"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn08",
+   "temporal": false,
+   "evidence_s": [
+    51
+   ],
+   "q": "What is the man at the glowing console wearing on his face at about 0:51?",
+   "options": [
+    "Glasses",
+    "A gas mask",
+    "An eye patch",
+    "A surgical mask"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn09",
+   "temporal": false,
+   "evidence_s": [
+    87,
+    114
+   ],
+   "q": "In the sniper's scope view, what colour are most of the rooftops below the flying ship?",
+   "options": [
+    "Red and orange",
+    "Green",
+    "Black",
+    "Covered in white snow"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn10",
+   "temporal": false,
+   "evidence_s": [
+    147,
+    150
+   ],
+   "q": "What colours are on the drink carton the man with the rifle drinks from?",
+   "options": [
+    "Orange and white",
+    "Blue and white",
+    "Green and silver",
+    "Black and red"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn11",
+   "temporal": false,
+   "evidence_s": [
+    171,
+    180
+   ],
+   "q": "In the room with a map on the wall (about 2:51), what colour is the lampshade in the foreground?",
+   "options": [
+    "Orange-red",
+    "White",
+    "Green",
+    "Purple"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn12",
+   "temporal": false,
+   "evidence_s": [
+    171,
+    249
+   ],
+   "q": "What hangs on the wall of the room where the old man meets the woman in the military jacket?",
+   "options": [
+    "A large paper map",
+    "A movie poster",
+    "A cuckoo clock",
+    "A national flag"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn13",
+   "temporal": false,
+   "evidence_s": [
+    183,
+    186
+   ],
+   "q": "In the wide shot at about 3:03, what is unusual about the lit room where the old man stands?",
+   "options": [
+    "Its front wall is missing, so it opens onto the overgrown street",
+    "It is upside down",
+    "It is flooded with water",
+    "It is on fire"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn14",
+   "temporal": false,
+   "evidence_s": [
+    216,
+    219
+   ],
+   "q": "At about 3:36, the man in the red coat stands with his arms spread inside what?",
+   "options": [
+    "A glowing dome of white squares",
+    "A ring of fire",
+    "A waterfall",
+    "A crowd of cheering people"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn15",
+   "temporal": false,
+   "evidence_s": [
+    222
+   ],
+   "q": "What stands in the street next to the brick houses at about 3:42?",
+   "options": [
+    "A giant grey robot",
+    "A red tram",
+    "A horse and cart",
+    "A construction crane"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn16",
+   "temporal": false,
+   "evidence_s": [
+    234,
+    252
+   ],
+   "q": "When the three people stand together in the street at about 3:54, which way are they facing?",
+   "options": [
+    "Away from the camera",
+    "Towards the camera",
+    "Towards each other",
+    "They are lying on the ground"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn17",
+   "temporal": false,
+   "evidence_s": [
+    273,
+    276
+   ],
+   "q": "What colour is the arrow sign on the post behind the young man on the bridge at about 4:33?",
+   "options": [
+    "Yellow",
+    "Blue",
+    "Green",
+    "White"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn18",
+   "temporal": false,
+   "evidence_s": [
+    303,
+    306
+   ],
+   "q": "What colour is the jacket of the man with glasses at the glowing console (about 5:03)?",
+   "options": [
+    "Lilac purple",
+    "Bright yellow",
+    "Black leather",
+    "Olive green"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn19",
+   "temporal": false,
+   "evidence_s": [
+    312,
+    321
+   ],
+   "q": "Besides 'CELIA, I LOVE YOUR ROBOT HAND', which other sentence appears in large magenta letters over the canal houses?",
+   "options": [
+    "LOOK CELIA, WE HAVE TO FOLLOW OUR PASSIONS...",
+    "CELIA, PLEASE COME BACK",
+    "I WILL BUILD YOU A NEW HAND",
+    "WE ARE ALL ROBOTS NOW"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn20",
+   "temporal": false,
+   "evidence_s": [
+    333,
+    336
+   ],
+   "q": "At about 5:33, where is the robot climbing?",
+   "options": [
+    "Over red-tiled rooftops",
+    "Up a church tower",
+    "Along a canal bank",
+    "Through a tunnel"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn21",
+   "temporal": false,
+   "evidence_s": [
+    342
+   ],
+   "q": "At about 5:42, what colour is the text shown over the eye of the man with the mechanical eyepiece?",
+   "options": [
+    "Red",
+    "Green",
+    "Blue",
+    "White"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn22",
+   "temporal": false,
+   "evidence_s": [
+    369,
+    396
+   ],
+   "q": "Between about 6:09 and 6:36, where does the woman's robot hand hold the young man?",
+   "options": [
+    "His face",
+    "His shoulder",
+    "His wrist",
+    "His jacket collar"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn23",
+   "temporal": false,
+   "evidence_s": [
+    387,
+    390
+   ],
+   "q": "At about 6:30, what is strange about the young woman's face?",
+   "options": [
+    "A translucent glassy shape covers part of it",
+    "It is painted silver",
+    "She wears a gas mask",
+    "It is lit bright red"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn24",
+   "temporal": false,
+   "evidence_s": [
+    24,
+    600
+   ],
+   "q": "What colour is the young woman's hair?",
+   "options": [
+    "Auburn",
+    "Black",
+    "Platinum blond",
+    "Dyed blue"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn25",
+   "temporal": false,
+   "evidence_s": [
+    444,
+    456
+   ],
+   "q": "At about 7:24, what hangs from the collar of the fair-haired young man in the white suit?",
+   "options": [
+    "Sunglasses",
+    "Headphones",
+    "A whistle",
+    "A security badge"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn26",
+   "temporal": false,
+   "evidence_s": [
+    501
+   ],
+   "q": "At about 8:21, how is the man in the dark padded jacket moving?",
+   "options": [
+    "Hanging from a rope",
+    "Running across the floor",
+    "Riding a motorbike",
+    "Climbing a ladder"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn27",
+   "temporal": false,
+   "evidence_s": [
+    522,
+    525
+   ],
+   "q": "At about 8:42, what colour is the large wheel-shaped machine among the plants?",
+   "options": [
+    "Rusty orange",
+    "Shiny silver",
+    "Bright blue",
+    "Matte black"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn28",
+   "temporal": false,
+   "evidence_s": [
+    540
+   ],
+   "q": "At about 9:00, what does the man with glasses hold up?",
+   "options": [
+    "A mechanical hand",
+    "A coffee mug",
+    "A sword",
+    "A burning torch"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn29",
+   "temporal": false,
+   "evidence_s": [
+    543,
+    549
+   ],
+   "q": "What glows inside the glass domes of the robot the old man works on at about 9:03?",
+   "options": [
+    "Purple brain-like shapes",
+    "Green flames",
+    "Blue fish",
+    "Red hearts"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn30",
+   "temporal": false,
+   "evidence_s": [
+    585
+   ],
+   "q": "At about 9:45, what crosses the water in the overgrown ruin where the old man stands near the robots?",
+   "options": [
+    "An arched stone bridge",
+    "A rope bridge",
+    "A steel railway bridge",
+    "A row of stepping stones"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn31",
+   "temporal": false,
+   "evidence_s": [
+    603
+   ],
+   "q": "Who is credited for Music and Sound?",
+   "options": [
+    "Joram Letwory",
+    "Ton Roosendaal",
+    "Joris Kerbosch",
+    "Ian Hubert"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn32",
+   "temporal": false,
+   "evidence_s": [
+    597
+   ],
+   "q": "Who is credited as Director of Photography?",
+   "options": [
+    "Joris Kerbosch",
+    "Joram Letwory",
+    "Ton Roosendaal",
+    "Ian Hubert"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn33",
+   "temporal": false,
+   "evidence_s": [
+    606,
+    609
+   ],
+   "q": "In the cast list, who plays Celia?",
+   "options": [
+    "Denise Rebergen",
+    "Vanja Rukavina",
+    "Jody Bhe",
+    "Derek de Lint"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn34",
+   "temporal": false,
+   "evidence_s": [
+    606,
+    609
+   ],
+   "q": "In the cast list, which role does Sergio Hasselbaink play?",
+   "options": [
+    "Barley",
+    "Thom",
+    "Captain",
+    "Tech head"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn35",
+   "temporal": false,
+   "evidence_s": [
+    651,
+    654
+   ],
+   "q": "Which company is named as Premium sponsor in the credits?",
+   "options": [
+    "Google",
+    "Microsoft",
+    "Apple",
+    "Amazon"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn36",
+   "temporal": false,
+   "evidence_s": [
+    720,
+    726
+   ],
+   "q": "What does the man sitting on the robot wreckage do at the very end?",
+   "options": [
+    "Drinks from a carton",
+    "Reloads his rifle",
+    "Reads a newspaper",
+    "Falls asleep"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn37",
+   "temporal": false,
+   "evidence_s": [
+    84,
+    114
+   ],
+   "q": "What does the sniper watch through his scope?",
+   "options": [
+    "A flying ship covered in lights",
+    "A man walking on a bridge",
+    "A train crossing a canal",
+    "A helicopter landing"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn38",
+   "temporal": false,
+   "evidence_s": [
+    99
+   ],
+   "q": "At about 1:39, where is the old man?",
+   "options": [
+    "Lying on blankets on the floor",
+    "Standing at a window",
+    "Sitting at a desk",
+    "Climbing a rope"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn39",
+   "temporal": false,
+   "evidence_s": [
+    42
+   ],
+   "q": "At about 0:42, what glows magenta on the left as the '40 YEARS LATER' caption appears?",
+   "options": [
+    "A brain-shaped hologram",
+    "A heart",
+    "A skull",
+    "A neon sign reading OPEN"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn40",
+   "temporal": false,
+   "evidence_s": [
+    48
+   ],
+   "q": "What kind of controls are on the green holographic panel at about 0:48?",
+   "options": [
+    "Playback buttons such as rewind and play",
+    "A numeric keypad",
+    "A steering wheel",
+    "A piano keyboard"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn41",
+   "temporal": true,
+   "evidence_s": [
+    18,
+    24
+   ],
+   "q": "Which is shown first: the industrial skyline with tall chimneys, or the young couple on the bridge?",
+   "options": [
+    "The industrial skyline",
+    "The couple on the bridge",
+    "Both at the same time",
+    "Neither appears"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn42",
+   "temporal": true,
+   "evidence_s": [
+    66,
+    69
+   ],
+   "q": "What is shown immediately after the 'TEARS OF STEEL' title card?",
+   "options": [
+    "A misty city skyline with a tall tower",
+    "The couple on the bridge",
+    "The end credits",
+    "A laboratory with a brain"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn43",
+   "temporal": true,
+   "evidence_s": [
+    285,
+    300
+   ],
+   "q": "At about what time does the giant robot first appear beside the young man on the bridge?",
+   "options": [
+    "About 4:45",
+    "About 0:30",
+    "About 7:00",
+    "About 10:30"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn44",
+   "temporal": true,
+   "evidence_s": [
+    462,
+    522
+   ],
+   "q": "Which is shown first: the people in white suits fighting robots in the big hall, or the rusty orange machinery among the plants?",
+   "options": [
+    "The people in white suits",
+    "The rusty orange machinery",
+    "Both at the same time",
+    "Neither appears"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn45",
+   "temporal": true,
+   "evidence_s": [
+    378
+   ],
+   "q": "At about what time does the red ERROR panel appear?",
+   "options": [
+    "About 6:18",
+    "About 1:00",
+    "About 3:30",
+    "About 9:30"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn46",
+   "temporal": true,
+   "evidence_s": [
+    312,
+    354
+   ],
+   "q": "Which magenta sentence appears first over the canal houses?",
+   "options": [
+    "LOOK CELIA, WE HAVE TO FOLLOW OUR PASSIONS...",
+    "CELIA, I LOVE YOUR ROBOT HAND",
+    "Both appear at the same time",
+    "Neither appears"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn47",
+   "temporal": true,
+   "evidence_s": [
+    318,
+    321
+   ],
+   "q": "What happens to the magenta letters over the canal houses at about 5:21?",
+   "options": [
+    "They break apart and scatter",
+    "They turn green",
+    "They spell a new word",
+    "They catch fire"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn48",
+   "temporal": true,
+   "evidence_s": [
+    534,
+    540
+   ],
+   "q": "What is shown just before the man with glasses holds up the mechanical hand at about 9:00?",
+   "options": [
+    "The MEMORY OVERWRITE readout",
+    "The red ERROR panel",
+    "The title card",
+    "The cast list"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn49",
+   "temporal": true,
+   "evidence_s": [
+    588,
+    609
+   ],
+   "q": "Which credit appears first?",
+   "options": [
+    "Written and Directed by Ian Hubert",
+    "Produced by Ton Roosendaal",
+    "Music and Sound by Joram Letwory",
+    "The cast list"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn50",
+   "temporal": true,
+   "evidence_s": [
+    654,
+    696
+   ],
+   "q": "Roughly how long do the long lists of DVD pre-sale sponsor names fill the screen?",
+   "options": [
+    "About 40 seconds",
+    "About 3 seconds",
+    "About 3 minutes",
+    "About 6 minutes"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn51",
+   "temporal": true,
+   "evidence_s": [
+    705,
+    711
+   ],
+   "q": "What comes right after the screen that says 'Licensed as Creative Commons Attribution 3.0, www.tearsofsteel.org'?",
+   "options": [
+    "A black screen, then the robot-wreckage scene",
+    "The title card",
+    "The couple on the bridge",
+    "Nothing; the film ends there"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn52",
+   "temporal": true,
+   "evidence_s": [
+    24,
+    39
+   ],
+   "q": "For roughly how long is the opening bridge scene shown before the holograms appear?",
+   "options": [
+    "About 15 seconds",
+    "About 2 seconds",
+    "About 1 minute",
+    "About 3 minutes"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "tn53",
+   "temporal": false,
+   "evidence_s": [
+    366,
+    396
+   ],
+   "q": "While the robot hand holds the young man's face (about 6:09), what is in the background?",
+   "options": [
+    "The magenta 'I LOVE YOUR ROBOT HAND' text",
+    "A burning building",
+    "A giant robot",
+    "A cheering crowd"
+   ],
+   "answer": "A"
+  }
+ ]
+}

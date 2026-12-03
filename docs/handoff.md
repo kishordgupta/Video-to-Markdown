@@ -1,7 +1,8 @@
-# Handoff: state of the project on 29 November 2026
+# Handoff: state of the project on 3 December 2026
 
 This file carries the context of the chat where the project started (27-28 November
-2026) and of the first Claude Code session that continued it (28-29 November).
+2026) and of the first Claude Code session that continued it (28 November to 3
+December).
 
 ## What the user asked for, in order
 
@@ -28,6 +29,10 @@ This file carries the context of the chat where the project started (27-28 Novem
 13. "Do both": a new video with its own questions and the 1 fps reference with
     `gemma4:31b` (30 November), then "Both" to downloading two archive.org videos, a
     screencast and a lecture.
+14. Commit and push the 30 November results (done, 1 December).
+15. "Questions that don't leak" (2 December): question sets screened so that models
+    cannot answer them blind, then the sweep again on them; "Collect the q2 results
+    when done" (3 December).
 
 
 ## What exists
@@ -39,11 +44,11 @@ This file carries the context of the chat where the project started (27-28 Novem
 | `docs/report-summary.md` | Two-page summary (also a Claude doc: https://claude.ai/artifact/RxC8yDpBZK7NMfMk3ktkf4) |
 | `v2md.py` | Deterministic layer, now **0.4.0**: three selection rules (`--rule threshold`, the default; `--rule equal-change`; `--rule uniform`, the clock-based baseline), a time limit on moving stretches, selection reason per frame. Identical output across thread counts on the GPU server, `verify` matches |
 | `tools/coverage.py` | Per-frame representation error of one or more bundles of the same video; a pixel-level proxy for how well the kept frames stand for the rest |
-| `bench/` | Question harness (`harness.py run` and `report`), question sets for Tears of Steel (44), the synthetic clip (15), the Going Linux screencast (41) and the Unizor lecture (30), and 127 result files: four models on the film (gemma4:e4b, gemma3:12b, mistral-small3.2:24b, gemma4:31b) and three on the screencast and lecture, under three rules at 20, 60 and 150 frames, with no-frames controls, the synthetic clip, and 1 fps references (gemma4:e4b on all three videos, gemma4:31b on the film) |
+| `bench/` | Question harness (`harness.py run` and `report`) and blind screen (`screen.py run` and `select`). First question sets for Tears of Steel (44), the synthetic clip (15), the Going Linux screencast (41) and the Unizor lecture (30), with 127 result files in `bench/results/`: four models on the film (gemma4:e4b, gemma3:12b, mistral-small3.2:24b, gemma4:31b) and three on the screencast and lecture, under three rules at 20, 60 and 150 frames, with no-frames controls, the synthetic clip, and 1 fps references (gemma4:e4b on all three videos, gemma4:31b on the film). Leak-screened q2 sets (`tos-q2` 67, `glsc-q2` 50, `unizor-q2` 34) with their pools, 12 screen files in `bench/screens/`, and 102 result files in `bench/results-q2/` (the same sweep on q2 with three models, plus gemma4:31b controls) |
 | `model_layer.py` | Model-written layer over a bundle, through Ollama, now **0.1.1** (prompt no longer leaks the index into descriptions). Run on the synthetic clip and on Tears of Steel with two models |
 | `tools/make_synthetic_clip.sh` | Reproduces the 43-second synthetic test clip (five scenes, embedded subtitles) |
-| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds fifteen commits: three from the chat, three each from `feat/model-layer`, `feat/equal-change` and `feat/question-harness`, two from `feat/mistral-sweep`, and one with the two new question sets made on `main` directly; pushed 30 November |
-| Uncommitted | When this was written: the 30 November result files (gemma4:31b, the screencast and the lecture) and the later sections of this file, README and CLAUDE.md changes |
+| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds seventeen commits, the last two being the 30 November results and their write-up; pushed 1 December |
+| Uncommitted | When this was written, on branch `feat/questions-q2`: `bench/screen.py`, the q2 question sets and pools, `bench/screens/`, `bench/results-q2/`, the q2 section of this file, README and CLAUDE.md changes |
 | Copy on the GPU server | `~/agent-video-converter` on the GPU server, mirrored by rsync from the Mac; venv at `.venv`; runs under `~/v2md-runs/` |
 | Test video | Tears of Steel 720p (CC BY 3.0, Blender Foundation) at `~/v2md-runs/samples/tos/tears_of_steel_720p.mov` on the GPU server: 12:14, 1280x534, 24 fps, H.264 + MP3, no subtitle track, 372,178,639 bytes, SHA-256 `efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f` |
 | Test video 2 | Going Linux Screencast #009, "Installing and Using TestDisk" (Larry Bushey, 2015, CC BY 4.0), archive.org item `glsc009`, at `~/v2md-runs/samples/glsc/glsc009.mp4` on the GPU server: 11:59, 1280x720, 25 fps, H.264 + AAC, 111,524,242 bytes, SHA-256 `0861cb03d9aca2e4eb2e4cb1b679219c79685ddce59277c42f65388a0f9e1523` |
@@ -98,19 +103,24 @@ that Ollama splits even the 2B model between CPU and GPU, so answers take 1-3.5 
   (SmolVLM2-500M under Apache 2.0, FastVLM-0.5B, LFM2-VL-450M under Liquid's own licence,
   Whisper base at about 200 MB). Model output can differ across GPUs, so model-written
   text cannot carry the determinism guarantee.
-- Question-harness pilot (three videos, four local models of 8B to 31B, 115 questions):
-  the threshold, equal-change and uniform rules are within noise of each other at equal
-  tokens on every video and budget, with one exception (gemma3:12b on the film at 150
-  frames, uniform ahead of threshold, p = 0.02), and the sign of the difference changes
-  with model and video. On the still screencast the change-driven rules stop at 107 and
-  85 frames of a 150 budget and answer as well as uniform at 150, so they save 29 to 43%
-  of the tokens at no cost. The strongest model, gemma4:31b, answers 41/44 from the film
-  at 1 fps and 40 from uniform's 150 frames at 20% of the tokens; the change-driven
-  rules give 37 and 36; on the lecture the small gemma4 matches its 1 fps reference
-  (25/30) with the change-driven rules at 150 frames and not with uniform (21). Controls
-  are 39 to 61%: the models know the film, and the other
-  question sets let world knowledge in. More frames do not always help: mistral loses
-  answers as frames are added.
+- Question-harness pilot (three videos, four local models of 8B to 31B, 115 questions in
+  the first sets and 151 in the leak-screened q2 sets): the threshold, equal-change and
+  uniform rules are within noise of each other at equal tokens on every video and
+  budget. On the q2 sets 4 of 78 rule comparisons fall below p = 0.05, about what chance
+  gives, and the sign of the differences moves with the question set on the same
+  bundles. On the still screencast the change-driven rules stop at 107 and 85 frames of
+  a 150 budget and answer as well as uniform at 150, on both question sets, so they save
+  29 to 43% of the tokens at no cost. The first sets let models answer 39 to 61% blind;
+  the q2 sets, screened blind under four option rotations, bring the screened models'
+  controls to 18 to 34% (one lucky 50%), and frames then add 24 to 56 points. A held-out
+  model, gemma4:31b, still answers the q2 sets 36 to 56% blind: the screen is
+  model-relative. H2 depends on video and questions: with gemma4:e4b on q2 the 1 fps
+  reference is ahead of every 150-frame bundle on the film (54 against 47 of 67), met
+  from 60 frames on the screencast, and on the lecture the reference itself falls below
+  20 frames. gemma4:31b answers 41/44 of the first film set at 1 fps and 40 from
+  uniform's 150 frames at 20% of the tokens. More frames do not always help: mistral
+  loses answers as frames are added, and on the lecture at 67,000 tokens stops giving a
+  letter.
 
 ## Design position (proposed, not all confirmed by the user)
 
@@ -665,22 +675,211 @@ bench/results/glsc-*.json` (or `unizor-*`) prints a video's table. The report pa
 by frame budget, so for the screencast's top tier use `--all-pairs` and read the
 `threshold 107 | uniform 107` and `equal-change 85 | uniform 85` rows.
 
+## Leak-screened question sets, q2 (2 December)
+
+The user chose the first next step: questions a model cannot answer without the video.
+The first sets let models answer 39 to 61% blind, so the frames' contribution was
+measured against a high floor.
+
+**Method.** `bench/screen.py` asks every question blind four times, with the options
+rotated so each option is shown once under each letter, and records which option the
+model picks. A model that guesses picks the right option about once in four; one that
+knows the answer, or can tell it from the options, picks it three or four times. A
+question is dropped when, for at least two of the three screening models
+(`gemma4:e4b`, `gemma3:12b`, `mistral-small3.2:24b`), the right option was picked in at
+least three of four rotations; for a guessing model the chance of that is under 1%. The
+rule was fixed before the screen was run. The kept questions are written with their
+options rotated so the right letters run A, B, C, D in turn. Screening is
+deterministic: the old questions, screened twice, gave identical picks on all 345
+model-question pairs.
+
+**Pools and selection.** Each pool is the first set (ids and wording unchanged) plus
+new questions written on 2 December from the same 3-second contact sheets, aimed at
+incidental detail: colours, positions, on-screen text, small events. Doubtful details
+were checked against the 1 fps frames, which removed two wrong screencast questions
+before screening (the terminal does not move after it opens).
+
+| Video | Pool | Kept | Old kept | New kept | Temporal kept |
+| --- | --- | --- | --- | --- | --- |
+| Film (`tos-q2`) | 97 | 67 | 27 of 44 | 40 of 53 | 17 |
+| Screencast (`glsc-q2`) | 78 | 50 | 25 of 41 | 25 of 37 | 13 |
+| Lecture (`unizor-q2`) | 53 | 34 | 22 of 30 | 12 of 23 | 11 |
+
+Writing for incidental detail was not enough on its own: the screen dropped 13 of 53
+new film questions, 12 of 37 screencast and 11 of 23 lecture ones, against 17 of 44,
+16 of 41 and 8 of 30 old ones. On the lecture the new questions leaked more than the
+old: a whiteboard proof leaves few details a model cannot reason out. The old
+controls confirm the split: on the questions later dropped, the old no-frames runs had
+been right 56 to 100% of the time; on the kept ones, 15 to 50%.
+
+**Held-out check, and its limit.** `gemma4:31b` took no part in the screen. On the
+kept questions it picks the right option in three or four rotations for 30 of 67 film,
+20 of 50 screencast and 18 of 34 lecture questions (on the dropped ones, 27 of 30, 23
+of 28 and 15 of 19), and its plain no-frames control on the q2 sets is 49% on the film,
+36% on the screencast and 56% on the lecture, against 61% on the old film set. The
+screen removes what the screening models know or can infer, and a stronger model knows
+or infers more: on the lecture, much of the answer follows from the mathematics. The q2
+sets are near chance for the three models that screened them (their kept questions
+average 3.2 to 3.7 right of 12 rotations, against 3.0 for guessing) and fit for
+comparing selection rules on those models, but they are not leak-free in general. Any
+other model, an API model above all, needs its own screen or at least its own control.
+Those three models' controls on q2 are also biased low by construction, since the
+questions were chosen for their wrong answers; the paired comparisons between rules are
+not affected.
+
+**The q2 sweep** (`~/v2md-runs/sweep-q2.sh`, log `sweep-q2.log`, marker `SWEEPQ2
+DONE`): the same bundles and harness settings as the first sweep, run on the q2 sets
+with `gemma4:e4b`, then `mistral-small3.2:24b`, then `gemma3:12b`; per video the
+control, the three rules at 20, 60 and 150 frames, the screencast's matched uniform 85
+and 107, and last the three 1 fps references with `gemma4:e4b`. 99 runs in 15.1 hours
+(2-3 December), none failed; mistral's 150-frame lecture runs had a 98,304-token context
+from the start. The files are in `bench/results-q2/`, named
+`{tos,glsc,unizor}-q2-{condition}-{model}.json`.
+
+Every control answer equals the screen's pick under the same option order, on all 604
+model-question pairs (the three screening models and `gemma4:31b`): a control is one
+draw from the screen, and the screen is repeatable through the harness.
+
+Scores are threshold, equal-change, uniform, as before.
+
+**Film** (`tos-q2`, 67 questions, 50 visible and 17 temporal; threshold keeps 59 frames
+at the 60 budget):
+
+| Frames | gemma4:e4b | gemma3:12b | mistral-small3.2:24b |
+| --- | --- | --- | --- |
+| none (control) | 18 (27%), 4 unparsed | 16 (24%) | 22 (33%) |
+| 20 | 34, 31, 34 | 28, 30, 36 | 30, 32, 35 |
+| 60 | 37, 45, 43 | 34, 42, 46 | 38, 38, 44 |
+| 150 | 43, 47, 40 | 41, 53, 44 | 39, 42, 42 |
+| 734 (1 fps reference, JPEG) | 54 (81%) | | |
+
+Temporal, of 17: `gemma4:e4b` control 6; 20 frames 10, 10, 7; 60 frames 7, 11, 10; 150
+frames 10, 12, 9; 1 fps 11. `gemma3:12b` control 5; 5, 7, 7; 9, 8, 9; 8, 11, 6. mistral
+control 5; 6, 6, 5; 9, 5, 9; 6, 8, 8.
+
+**Screencast** (`glsc-q2`, 50 questions, 37 visible and 13 temporal; equal-change keeps
+19 and 59 frames at the 20 and 60 budgets):
+
+| Frames | gemma4:e4b | gemma3:12b | mistral-small3.2:24b |
+| --- | --- | --- | --- |
+| none (control) | 17 (34%) | 15 (30%) | 13 (26%) |
+| 20 | 29, 30, 26 | 22, 29, 27 | 37, 34, 34 |
+| 60 | 35, 34, 32 | 33, 34, 31 | 35, 41, 39 |
+| threshold 107 against uniform 107 | 34 and 31 | 30 and 34 | 36 and 38 |
+| equal-change 85 against uniform 85 | 33 and 32 | 31 and 31 | 38 and 38 |
+| uniform 150 | 34 | 28 | 32 |
+| 718 (1 fps reference, JPEG) | 32 (64%) | | |
+
+Temporal, of 13: `gemma4:e4b` control 3; 20 frames 7, 6, 3; 60 frames 8, 6, 5; top
+tier 6 and 5, 5 and 5; uniform 150 6; 1 fps 5. `gemma3:12b` control 4; 4, 5, 4; 5, 5,
+4; 2 and 3, 3 and 3; 2. mistral control 1; 9, 5, 6; 7, 8, 7; 5 and 6, 6 and 6; 4.
+
+**Lecture** (`unizor-q2`, 34 questions, 23 visible and 11 temporal; threshold keeps 59
+frames at 60, threshold and equal-change 149 at 150):
+
+| Frames | gemma4:e4b | gemma3:12b | mistral-small3.2:24b |
+| --- | --- | --- | --- |
+| none (control) | 6 (18%), 1 unparsed | 8 (24%) | 17 (50%) |
+| 20 | 25, 25, 24 | 25, 27, 24 | 24, 25, 22 |
+| 60 | 24, 26, 26 | 26, 25, 23 | 23, 21, 24 |
+| 150 | 25, 24, 25 | 27, 27, 27 | 18, 18, 16; 2, 2 and 7 unparsed |
+| 622 (1 fps reference, JPEG) | 22 (65%) | | |
+
+Temporal, of 11: `gemma4:e4b` control 2; 20 frames 5, 4, 4; 60 frames 5, 6, 5; 150
+frames 5, 5, 6; 1 fps 5. `gemma3:12b` control 2; 5, 5, 4; 4, 4, 2; 6, 5, 6. mistral
+control 5; 5, 5, 4; 4, 3, 4; 2, 2, 2.
+
+What the q2 sets show:
+
+- **The controls are near chance and the frames carry the score.** The screened
+  models' controls are 18 to 34% (chance 25%), with one exception: mistral on the
+  lecture, 17 of 34, which is the luck of the one option order the set uses (12.5 of 34
+  averaged over the four rotations). A framed run now beats its control by 24 to 56
+  points on average per model and video (12 for mistral on the lecture, with its lucky
+  control and its 150-frame losses), against 10 to 35 on the first sets; on the
+  lecture `gemma4:e4b` goes from 32 to 56 points and `gemma3:12b` from 27 to 52.
+  Framed scores fell too (mean 56 to 75% per model and video, against 64 to 86%):
+  incidental detail is harder to catch than the gist.
+- **The rules still do not separate.** Of the 78 rule-against-rule comparisons at equal
+  tokens (27 on the film, 24 on the screencast with its matched top tier, 27 on the
+  lecture), 4 fall below p = 0.05, about the 3.9 that chance gives: `gemma3:12b` on the
+  film at 150 frames, equal-change ahead of threshold (16 questions to 4, p = 0.01) and
+  of uniform (11 to 2, p = 0.02); `gemma3:12b` on the film at 60 frames, uniform ahead
+  of threshold 59 (16 to 4, p = 0.01); mistral on the screencast at 60 frames,
+  equal-change 59 ahead of threshold (6 to 0, p = 0.03). The first sets' one exception,
+  `gemma3:12b` on the film at 150 frames with uniform ahead of threshold (p = 0.02),
+  does not repeat (9 to 6, p = 0.61). H1 is still not supported.
+- **The sign moves with the questions, on the same bundles.** On the film at 60 frames
+  threshold now trails uniform with all three models (37, 34, 38 against 43, 46, 44);
+  on the first set it was ahead with two (32 and 28 against 30 and 25). Equal-change at
+  150 frames now leads or ties uniform with all three (47, 53, 42 against 40, 44, 42);
+  on the first set it trailed with `gemma3:12b` (37 against 40) and mistral (30
+  against 32). Which rule looks better depends on
+  which details the questions ask for, which is what noise around no real difference
+  looks like.
+- **The screencast saving holds.** Threshold at 107 frames and equal-change at 85
+  answer 34 and 33 (`gemma4:e4b`), 30 and 31 (`gemma3:12b`), 36 and 38 (mistral),
+  against uniform 150's 34, 28 and 32: as well or better at 29 to 43% fewer tokens, the
+  same result as on the first set.
+- **More frames still do not always help.** mistral on the lecture falls from 22 to 25
+  at 20 frames to 16 to 18 at 150: at a 67,000-token prompt it starts to explain
+  instead of naming a letter, and the 16-token reply budget cuts 2 to 7 replies off.
+  mistral on the screencast peaks at 59 frames (41) and gives 32 at uniform 150.
+  `gemma3:12b` on the screencast loses temporal answers from 60 frames to the top tier
+  (5 to 2 or 3).
+- **H2 comes out three ways on `gemma4:e4b`.** On the film the 1 fps reference (54 of
+  67, 69,000 tokens for this model) is ahead of every bundle: 95% of 54 is 51.3, and the
+  best 150-frame bundle, equal-change at 14,100 tokens, answers 47 (7 questions behind,
+  p = 0.14; threshold 150 and uniform 150 at p = 0.01 and below 0.01). On the first film
+  set the change-driven 150-frame bundles had matched the reference (35 and 36 against
+  34); the q2 questions ask for details that only dense sampling catches. On the screencast (reference 32, 86,000 tokens)
+  every rule meets H2 from 60 frames (35, 34, 32 at about 7,300 tokens) and none at 20
+  (29, 30, 26). On the lecture the reference (22, 99,000 tokens) falls below every
+  bundle from 20 frames up (24 to 26 at 3,300 tokens and more): the small model does
+  worse with 622 frames than with 20, so H2 is met there only because the reference is
+  weak.
+- **Temporal questions stay the weak side.** In framed runs they score 29 to 71% on the
+  film, 15 to 69% on the screencast and 18 to 55% on the lecture, against 42 to 86%, 49
+  to 89% and 61 to 96% for the visible ones. Four questions are almost never answered:
+  what the instructor does after the first equalities (uz21, he erases: 0 of 28 framed
+  runs), when 2n-1 is boxed (uz23, 1 of 28), what he writes right after boxing it (uz28,
+  2 of 28), and how long the install takes (gn32, 2 of 34). The keys of uz23 and uz28
+  were checked again against the 1 fps frames: 2n-1 is boxed at about 3:07 and "nth ODD
+  NUMBER" is written from 3:11 to 3:17.
+
+**Reading.** The q2 sets do what they were built for: on the three screened models the
+controls sit near chance and the frames are worth 24 to 56 points (12 for mistral on
+the lecture). They do not change
+the verdict on the selection rules. At equal tokens the rules are within noise on every
+video and budget, 4 of 78 comparisons below p = 0.05 as chance would give, and the sign
+of the differences moves with the question set on the same bundles. What holds on both
+sets: on still video the change-driven rules stop short of the budget and answer as well
+as uniform at the full budget; more frames are not always better; temporal questions are
+the weak side. H2 depends on the video and on the questions: met on the screencast from
+60 frames, met on the lecture only because the 1 fps reference falls short, and not met
+on the film, where incidental-detail questions favour dense sampling. The threshold rule
+stays the default for the reasons given before; nothing here argues for or against it
+beyond noise.
+
 ## Next steps
 
-1. **Commit and push** the 30 November result files (gemma4:31b, the screencast, the
-   lecture) and this file. `feat/mistral-sweep` was merged and pushed; the question sets
-   and the first version of the new-videos section went onto `main` directly (ffc572b)
-   and were pushed.
-2. **Questions that do not leak.** A second pass over the three sets, replacing the
-   questions a model answers blind (9 of 41 on the screencast, 7 of 30 on the lecture)
-   with incidental detail, and more of them: 30 to 44 questions give 14-point intervals,
-   and no difference between rules will show at that size.
-3. **Fairness for a model that refuses.** A reply budget of 64 tokens and an abstention
-   count in the report, then gemma4:31b again at 20 frames.
-4. **An API model with real token counts** (Phase 1 of the research plan). The four
-   local models disagree on the ranking of the rules and each has its own cost per
-   frame; the claim to test is about closed API models, and the 1 fps reference needs a
-   model that can use it, which gemma4:31b now shows is possible.
+1. **Commit and push** `feat/questions-q2`: `bench/screen.py`, the q2 sets and pools,
+   the screens, the q2 results and this file.
+2. **Fairness for a model that refuses or explains.** A reply budget of 64 tokens and an
+   abstention count in the report. Two cases need it: gemma4:31b declines when the frames
+   lack the evidence, and mistral at a 67,000-token prompt explains instead of naming a
+   letter (2 to 7 of 34 lecture replies cut off). Then gemma4:31b on the q2 sets at 20
+   and 150 frames.
+3. **An API model with real token counts** (Phase 1 of the research plan), on the q2
+   sets. The held-out check shows the screen is model-relative, so the API model needs
+   its own blind screen of the q2 pools (`bench/screen.py run`), or at least its own
+   control, before its framed scores mean anything.
+4. **Size, if rule differences still matter.** With 34 to 67 questions the 95%
+   intervals reach 11 to 14 points either side, and two rules at the same budget
+   disagree on a median 9% (lecture), 16% (screencast) and 25% (film) of questions;
+   showing a 5-point difference with a paired test at 80% power would take roughly 300,
+   500 and 800 questions per video. The question that matters more for the converter is H2, the
+   token-accuracy curve against a dense reference, which these sets already measure.
 5. **Baselines beyond uniform**: slidegeist, vidwise and claude-real-video on the same
    three videos at equal tokens.
 6. Determinism across two machines (the Mac is arm64 and needs ffmpeg first).
@@ -729,18 +928,22 @@ by frame budget, so for the screencast's top tier use `--all-pairs` and read the
 - The questions were written by the same author as the converter, from contact sheets at
   3 s spacing, so events shorter than that are under-represented, and the author knew
   what the rules tend to miss.
-- The no-frames control is the only check on prior knowledge; it is 39 to 61% on the
-  film, rising with model size, and 41 to 57% on the two videos the models cannot know,
-  because the question sets let world knowledge in (TestDisk facts, the shape of a
-  proof). Ask for incidental detail next time.
+- The no-frames control is the only check on prior knowledge in a run. On the first
+  sets it is 39 to 61% on the film, rising with model size, and 41 to 57% on the two
+  videos the models cannot know, because the questions let world knowledge in
+  (TestDisk facts, the shape of a proof). The q2 sets were screened blind on three
+  models and bring their controls to 18 to 34% (one 50% by luck of the option order),
+  but the screen is model-relative: gemma4:31b, not screened, answers them 36 to 56%
+  blind. Screened models' controls are biased low by construction.
 - A refusal counts as a wrong answer. gemma4:31b declines when the frames lack the
   evidence and the 16-token reply budget cuts the refusal off; the smaller models guess.
   A larger budget and a separate abstention count would be fairer.
 - A frame budget is not a token budget across videos: frames are sized to a 644-pixel
   width, so a 4:3 lecture frame costs 414 Claude-profile tokens and a 2.4:1 film frame
   230, and each model's own cost per frame differs again (94 to 445).
-- Three videos, four local models (8B to 31B), one seed, 115 questions written by one
-  person. Nothing here is a benchmark result.
+- Three videos, four local models (8B to 31B), one seed, 115 first-set and 151 q2
+  questions written by one person (q2 shares 74 questions with the first sets). Nothing
+  here is a benchmark result.
 
 ## Open questions for the user
 

@@ -1,0 +1,720 @@
+{
+ "video": "Unizor: Math 4 Teens - Induction - Problem 01 (Zor Shekhtman, 2010, CC BY 3.0), zor_math_teen_induction_p01.mp4 from archive.org item Unizor_Math4Teens_Induction-Problem01",
+ "source_sha256": "b63098e9ece13873ee4300c6d9426f289db377b033f3938a3b140a8eccea6546",
+ "duration_s": 622,
+ "written": "2026-12-02",
+ "notes": "Candidate pool for unizor-q2.json: the 30 questions of unizor.json (ids and wording unchanged) and 23 new ones, written by hand on 2 December 2026 from the same 3-second contact sheets and checked against the 1 fps frames where in doubt. The new questions ask for incidental detail (colours, positions, on-screen text, small events) that should not follow from knowing the video or the subject. New questions are drafted with the right option first; bench/screen.py select rotates the options of the questions it keeps so the right letters are balanced. Earlier notes on the first set: Written by hand from contact sheets at one frame every 3 s (ffmpeg fps=1/3, 640x480). A whiteboard lecture: one instructor proves 1+3+5+...+(2n-1)=n^2 by induction. evidence_s gives the seconds at which the answer is visible. 18 questions about what is visible, 12 (temporal: true) about timing or order. The board's own spellings are kept (CHEK, and 1+2+.... in the ASSUME line).",
+ "selection": {
+  "tool": "bench/screen.py 0.1.0",
+  "pool": "bench/questions/unizor-q2-pool.json",
+  "pool_sha256": "28c3423585f500a5be50551a3d5568f1c70e746811e9ffbfc4488fe06d41122f",
+  "pool_questions": 53,
+  "screens": [
+   {
+    "file": "bench/screens/unizor-q2-pool-gemma4e4b.json",
+    "model": "gemma4:e4b",
+    "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb"
+   },
+   {
+    "file": "bench/screens/unizor-q2-pool-gemma3-12b.json",
+    "model": "gemma3:12b",
+    "digest": "f4031aab637d1ffa37b42570452ae0e4fad0314754d17ded67322e4b95836f8a"
+   },
+   {
+    "file": "bench/screens/unizor-q2-pool-mistral24b.json",
+    "model": "mistral-small3.2:24b",
+    "digest": "5a408ab55df5c1b5cf46533c368813b30bf9e4d8fc39263bf2a3338cfa3b895b"
+   }
+  ],
+  "rule": "dropped when, in at least 2 screens, the right option was picked in at least 3 of 4 rotations",
+  "dropped": [
+   {
+    "id": "uz01",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "uz12",
+    "models": [
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "uz14",
+    "models": [
+     "gemma4:e4b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "uz17",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "uz19",
+    "models": [
+     "gemma4:e4b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "uz20",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "uz25",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "uz27",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "un02",
+    "models": [
+     "gemma4:e4b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "un03",
+    "models": [
+     "gemma4:e4b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "un07",
+    "models": [
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "un09",
+    "models": [
+     "gemma4:e4b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "un11",
+    "models": [
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "un15",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "un17",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "un19",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "un20",
+    "models": [
+     "gemma4:e4b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "un21",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b"
+    ]
+   },
+   {
+    "id": "un22",
+    "models": [
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "uz02",
+   "temporal": false,
+   "evidence_s": [
+    33,
+    620
+   ],
+   "q": "What title is written at the top right of the whiteboard?",
+   "options": [
+    "\"INDUCTION PROBLEM 1\"",
+    "\"SUM OF SQUARES\"",
+    "\"PROBLEM 2\"",
+    "\"INDUCTION LESSON\""
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "uz03",
+   "temporal": false,
+   "evidence_s": [
+    0,
+    620
+   ],
+   "q": "What is behind the whiteboard?",
+   "options": [
+    "A blackboard",
+    "Bookshelves full of books",
+    "A plain white wall",
+    "A window"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "uz04",
+   "temporal": false,
+   "evidence_s": [
+    3,
+    620
+   ],
+   "q": "What is the instructor wearing?",
+   "options": [
+    "A white T-shirt",
+    "A blue sweater",
+    "A light grey-green shirt with a dark tie",
+    "A dark suit jacket"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "uz05",
+   "temporal": false,
+   "evidence_s": [
+    21,
+    530
+   ],
+   "q": "What colour is the marker the instructor writes with?",
+   "options": [
+    "Red",
+    "Blue",
+    "Green",
+    "Black"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "uz06",
+   "temporal": false,
+   "evidence_s": [
+    255,
+    620
+   ],
+   "q": "Which formula does the lecture prove?",
+   "options": [
+    "1+3+5+...+(2n-1) = n²",
+    "1²+2²+...+n² = n(n+1)(2n+1)/6",
+    "2+4+6+...+2n = n(n+1)",
+    "1+2+3+...+n = n(n+1)/2"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "uz07",
+   "temporal": false,
+   "evidence_s": [
+    186,
+    324
+   ],
+   "q": "Which expression does the instructor draw a box around on the board?",
+   "options": [
+    "n²-1",
+    "2n-1",
+    "n+2",
+    "2n+1"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "uz08",
+   "temporal": false,
+   "evidence_s": [
+    78,
+    126
+   ],
+   "q": "Early in the lecture, which three equalities are written in a column on the left of the board?",
+   "options": [
+    "2=2, 4=2+2, 8=2+2+2+2",
+    "1=1, 4=2+2, 9=3+3+3",
+    "1=1, 4=1+3, 9=1+3+5",
+    "1=1, 3=1+2, 6=1+2+3"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "uz09",
+   "temporal": false,
+   "evidence_s": [
+    405,
+    620
+   ],
+   "q": "What are the three numbered steps of the proof written on the board?",
+   "options": [
+    "BASE, STEP, DONE",
+    "DEFINE, EXPAND, SIMPLIFY",
+    "GUESS, TEST, CONCLUDE",
+    "CHEK for n=1, ASSUME, PROVE"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "uz10",
+   "temporal": false,
+   "evidence_s": [
+    351,
+    620
+   ],
+   "q": "How is the word \"check\" spelled in step 1 on the board?",
+   "options": [
+    "CHEK",
+    "CHEC",
+    "CHECK",
+    "CHK"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "uz11",
+   "temporal": false,
+   "evidence_s": [
+    399,
+    620
+   ],
+   "q": "What is written next to step 2, ASSUME?",
+   "options": [
+    "n = K+1",
+    "1+2+....+(2·K-1) = K²",
+    "K² + 2K + 1 = (K+1)²",
+    "2K-1 is odd"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "uz13",
+   "temporal": false,
+   "evidence_s": [
+    150,
+    324
+   ],
+   "q": "What labels does the instructor write under the terms 1, 3, 5 and 7 of the sum?",
+   "options": [
+    "n=1 n=2 n=3 n=4",
+    "i ii iii iv",
+    "#1 #2 #3 #4",
+    "a, b, c, d"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "uz15",
+   "temporal": false,
+   "evidence_s": [
+    0,
+    620
+   ],
+   "q": "How many people appear in the video?",
+   "options": [
+    "Two",
+    "Three",
+    "None",
+    "One"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "uz16",
+   "temporal": false,
+   "evidence_s": [
+    450,
+    620
+   ],
+   "q": "What is drawn under the part \"1+2+....+(2·K-1)\" of the PROVE line?",
+   "options": [
+    "A brace (curly bracket)",
+    "A row of dots",
+    "A box",
+    "An arrow"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "uz18",
+   "temporal": false,
+   "evidence_s": [
+    246,
+    324
+   ],
+   "q": "What is written directly under the term (2n-1) in the sum?",
+   "options": [
+    "n²",
+    "#n",
+    "last",
+    "#4"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "uz21",
+   "temporal": true,
+   "evidence_s": [
+    126,
+    135
+   ],
+   "q": "What does the instructor do right after the equalities 1=1, 4=1+3, 9=1+3+5 and the three squares are complete?",
+   "options": [
+    "He boxes 2n-1",
+    "He leaves the room",
+    "He erases the board",
+    "He writes the three proof steps"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "uz22",
+   "temporal": true,
+   "evidence_s": [
+    129,
+    525
+   ],
+   "q": "How many times does the instructor erase writing from the board during the lecture?",
+   "options": [
+    "Five times",
+    "Never",
+    "Once",
+    "Three times"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "uz23",
+   "temporal": true,
+   "evidence_s": [
+    180,
+    186
+   ],
+   "q": "At about what time is 2n-1 boxed on the board?",
+   "options": [
+    "About 3:05",
+    "About 6:00",
+    "About 9:30",
+    "About 0:30"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "uz24",
+   "temporal": true,
+   "evidence_s": [
+    333,
+    342
+   ],
+   "q": "What is on the board at about 5:35?",
+   "options": [
+    "The column 1, 4, 9",
+    "Only the sum formula 1+3+5+7...+(2n-1) = n² under the headings",
+    "It is blank",
+    "The full proof"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "uz26",
+   "temporal": true,
+   "evidence_s": [
+    528,
+    622
+   ],
+   "q": "After the last line of the proof is written (about 8:48), for roughly how long does the instructor keep talking with the board unchanged?",
+   "options": [
+    "He leaves immediately",
+    "About 10 seconds",
+    "About a minute and a half",
+    "About 5 minutes"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "uz28",
+   "temporal": true,
+   "evidence_s": [
+    186,
+    198
+   ],
+   "q": "What does the instructor write immediately after boxing 2n-1?",
+   "options": [
+    "= n²",
+    "1. CHEK for n=1",
+    "#n",
+    "nth ODD NUMBER"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "uz29",
+   "temporal": true,
+   "evidence_s": [
+    486,
+    513
+   ],
+   "q": "Which is written first: \"= (K+1)²\" at the end of the K² + 2K + 1 line, or \"(K+1)(K+1) = K² + K + K + 1\"?",
+   "options": [
+    "= (K+1)²",
+    "(K+1)(K+1) = K² + K + K + 1",
+    "Both at the same time",
+    "Neither is written"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "uz30",
+   "temporal": true,
+   "evidence_s": [
+    18,
+    24
+   ],
+   "q": "At about what time does the instructor first write on the board?",
+   "options": [
+    "0:05",
+    "0:21",
+    "1:00",
+    "2:15"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "un01",
+   "temporal": false,
+   "evidence_s": [
+    6,
+    620
+   ],
+   "q": "What is on the front of the instructor's shirt?",
+   "options": [
+    "Bold stripes",
+    "A name badge",
+    "Two buttoned chest pockets",
+    "A printed logo"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "un04",
+   "temporal": false,
+   "evidence_s": [
+    174,
+    324
+   ],
+   "q": "Which label in '#1 #2 #3 #4' is underlined?",
+   "options": [
+    "#1",
+    "#2",
+    "#3",
+    "#4"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "un05",
+   "temporal": false,
+   "evidence_s": [
+    153,
+    324
+   ],
+   "q": "What points at '#1' on the board?",
+   "options": [
+    "An arrow drawn from the left",
+    "A circle drawn around it",
+    "A star",
+    "Nothing"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "un06",
+   "temporal": false,
+   "evidence_s": [
+    198,
+    324
+   ],
+   "q": "How is the word NUMBER written after 'n th ODD'?",
+   "options": [
+    "As 'No.'",
+    "Split over two lines as 'NOM' and 'BER'",
+    "As 'NUMBER' on one line",
+    "As 'NUM.'"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "un08",
+   "temporal": false,
+   "evidence_s": [
+    399,
+    620
+   ],
+   "q": "Which letter stands for the assumed case in steps 2 and 3?",
+   "options": [
+    "n",
+    "x",
+    "K",
+    "m"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "un10",
+   "temporal": false,
+   "evidence_s": [
+    138,
+    240
+   ],
+   "q": "How many odd numbers are written out before the dots in '1+3+5+7...'?",
+   "options": [
+    "Three",
+    "Five",
+    "Six",
+    "Four"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "un12",
+   "temporal": false,
+   "evidence_s": [
+    489,
+    620
+   ],
+   "q": "In the last line of the proof, what is written between the two equals signs?",
+   "options": [
+    "K²+2K+1",
+    "K²+1",
+    "2K+1",
+    "(K+1)(K-1)"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "un13",
+   "temporal": false,
+   "evidence_s": [
+    0,
+    620
+   ],
+   "q": "What is the instructor wearing around his neck?",
+   "options": [
+    "A lanyard with a badge",
+    "A dark tie",
+    "A bow tie",
+    "A scarf"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "un14",
+   "temporal": false,
+   "evidence_s": [
+    3,
+    620
+   ],
+   "q": "What colour is the instructor's shirt?",
+   "options": [
+    "Dark navy",
+    "Red check",
+    "Light grey-green",
+    "Bright white"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "un16",
+   "temporal": true,
+   "evidence_s": [
+    66,
+    72
+   ],
+   "q": "When he first writes 2² on the board (about 1:09), what does he put after the equals sign before writing 4?",
+   "options": [
+    "4",
+    "9",
+    "A blank box",
+    "A question mark"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "un18",
+   "temporal": true,
+   "evidence_s": [
+    507,
+    528
+   ],
+   "q": "What happens to the line '(K+1)(K+1) = K²+K+K+1' after he writes it?",
+   "options": [
+    "He erases it",
+    "He boxes it",
+    "He underlines it twice",
+    "He copies it to the top"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "un23",
+   "temporal": true,
+   "evidence_s": [
+    480,
+    489
+   ],
+   "q": "At about what time does he finish writing '= (K+1)²'?",
+   "options": [
+    "About 10:00",
+    "About 8:06",
+    "About 1:30",
+    "About 4:15"
+   ],
+   "answer": "B"
+  }
+ ]
+}

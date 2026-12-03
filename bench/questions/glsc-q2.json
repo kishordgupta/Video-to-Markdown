@@ -1,0 +1,1049 @@
+{
+ "video": "Going Linux Screencast #009: Installing and Using TestDisk (Larry Bushey, 2015, CC BY 4.0), glsc009.mp4 from archive.org item glsc009",
+ "source_sha256": "0861cb03d9aca2e4eb2e4cb1b679219c79685ddce59277c42f65388a0f9e1523",
+ "duration_s": 719,
+ "written": "2026-12-02",
+ "notes": "Candidate pool for glsc-q2.json: the 41 questions of glsc.json (ids and wording unchanged) and 37 new ones, written by hand on 2 December 2026 from the same 3-second contact sheets and checked against the 1 fps frames where in doubt. The new questions ask for incidental detail (colours, positions, on-screen text, small events) that should not follow from knowing the video or the subject. New questions are drafted with the right option first; bench/screen.py select rotates the options of the questions it keeps so the right letters are balanced. Earlier notes on the first set: Written by hand from contact sheets at one frame every 3 s (ffmpeg fps=1/3, 1280x720 scaled to 640 wide). A screen recording of an Ubuntu MATE desktop: slides, installing TestDisk from the Software Center, deleting a partition in GParted, recovering it in TestDisk in a terminal. evidence_s gives the seconds at which the answer is visible. 27 questions about what is visible, 14 (temporal: true) about timing or order.",
+ "selection": {
+  "tool": "bench/screen.py 0.1.0",
+  "pool": "bench/questions/glsc-q2-pool.json",
+  "pool_sha256": "fe3b729c0362d7a33ac78bcf3cfdf2e05b64b5900fdcb7e32688b5548e09b084",
+  "pool_questions": 78,
+  "screens": [
+   {
+    "file": "bench/screens/glsc-q2-pool-gemma4e4b.json",
+    "model": "gemma4:e4b",
+    "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb"
+   },
+   {
+    "file": "bench/screens/glsc-q2-pool-gemma3-12b.json",
+    "model": "gemma3:12b",
+    "digest": "f4031aab637d1ffa37b42570452ae0e4fad0314754d17ded67322e4b95836f8a"
+   },
+   {
+    "file": "bench/screens/glsc-q2-pool-mistral24b.json",
+    "model": "mistral-small3.2:24b",
+    "digest": "5a408ab55df5c1b5cf46533c368813b30bf9e4d8fc39263bf2a3338cfa3b895b"
+   }
+  ],
+  "rule": "dropped when, in at least 2 screens, the right option was picked in at least 3 of 4 rotations",
+  "dropped": [
+   {
+    "id": "gl01",
+    "models": [
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gl03",
+    "models": [
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gl05",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gl12",
+    "models": [
+     "gemma4:e4b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gl16",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gl19",
+    "models": [
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gl24",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gl25",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gl27",
+    "models": [
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gl28",
+    "models": [
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gl33",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b"
+    ]
+   },
+   {
+    "id": "gl34",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b"
+    ]
+   },
+   {
+    "id": "gl36",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gl37",
+    "models": [
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gl38",
+    "models": [
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gl40",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gn08",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gn10",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gn13",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gn18",
+    "models": [
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gn19",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gn22",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gn25",
+    "models": [
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gn26",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gn28",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gn35",
+    "models": [
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gn37",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   },
+   {
+    "id": "gn39",
+    "models": [
+     "gemma4:e4b",
+     "gemma3:12b",
+     "mistral-small3.2:24b"
+    ]
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "gl02",
+   "temporal": false,
+   "evidence_s": [
+    39,
+    54
+   ],
+   "q": "Which computer is named on the \"What We Used\" slide?",
+   "options": [
+    "HP Pavilion dm4",
+    "Lenovo ThinkPad T440",
+    "Acer Aspire One",
+    "Dell XPS 13"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gl04",
+   "temporal": false,
+   "evidence_s": [
+    12,
+    27
+   ],
+   "q": "Who is named as the presenter on the title slide?",
+   "options": [
+    "Christophe Grenier",
+    "Larry Bushey",
+    "Bill Smith",
+    "Tom Grant"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gl06",
+   "temporal": false,
+   "evidence_s": [
+    3,
+    90
+   ],
+   "q": "What character sits in the lower-left corner of the slides?",
+   "options": [
+    "A blue swirl",
+    "A red hat",
+    "A cartoon penguin",
+    "A gecko"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gl07",
+   "temporal": false,
+   "evidence_s": [
+    105,
+    180
+   ],
+   "q": "Which program is used to install TestDisk?",
+   "options": [
+    "GNOME Software",
+    "Synaptic Package Manager",
+    "A terminal with apt-get",
+    "Ubuntu Software Center"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gl08",
+   "temporal": false,
+   "evidence_s": [
+    117,
+    180
+   ],
+   "q": "How many ratings does the testdisk package show in the Software Center?",
+   "options": [
+    "73",
+    "12",
+    "41",
+    "128"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gl09",
+   "temporal": false,
+   "evidence_s": [
+    168,
+    180
+   ],
+   "q": "After installation, which programs does the Software Center say are run from a terminal?",
+   "options": [
+    "testdisk and ddrescue",
+    "fidentify, photorec, testdisk",
+    "testdisk, gparted, fdisk",
+    "photorec only"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gl10",
+   "temporal": false,
+   "evidence_s": [
+    93,
+    720
+   ],
+   "q": "What is the name of the home-folder icon on the desktop?",
+   "options": [
+    "going_linux's Home",
+    "larry's Home",
+    "lebushey's Home",
+    "Home Folder"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gl11",
+   "temporal": false,
+   "evidence_s": [
+    93,
+    720
+   ],
+   "q": "What does the desktop wallpaper show?",
+   "options": [
+    "A plain dark background",
+    "A mountain landscape",
+    "The Ubuntu MATE logo",
+    "The Going Linux Podcast logo"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gl13",
+   "temporal": false,
+   "evidence_s": [
+    288,
+    330
+   ],
+   "q": "What file system does GParted show on /dev/sdb1 before it is deleted?",
+   "options": [
+    "ext2",
+    "ext4",
+    "NTFS",
+    "FAT32"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gl14",
+   "temporal": false,
+   "evidence_s": [
+    471,
+    630
+   ],
+   "q": "How does TestDisk describe the external drive in its media list?",
+   "options": [
+    "Disk /dev/sdb - 500 GB / 465 GiB - Hitachi",
+    "Disk /dev/sdb - 160 GB / 149 GiB - CMS USB 2.0 Drive",
+    "Disk /dev/sdc - 32 GB / 29 GiB - SanDisk",
+    "Disk /dev/sdb - 1000 GB / 931 GiB - WD"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gl15",
+   "temporal": false,
+   "evidence_s": [
+    471,
+    630
+   ],
+   "q": "What is the model of the internal disk /dev/sda in TestDisk's media list?",
+   "options": [
+    "Samsung SSD 840",
+    "WDC WD5000",
+    "Hitachi HTS725050A9A364",
+    "Seagate ST500"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gl17",
+   "temporal": false,
+   "evidence_s": [
+    411,
+    720
+   ],
+   "q": "What colour is the terminal window's background?",
+   "options": [
+    "Black",
+    "White",
+    "Dark blue",
+    "Dark green"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gl18",
+   "temporal": false,
+   "evidence_s": [
+    432,
+    468
+   ],
+   "q": "Which option is highlighted on TestDisk's first screen about the log file?",
+   "options": [
+    "[ Create ] Create a new log file",
+    "[ Append ] Append information to log file",
+    "[ Quit ]",
+    "[ No Log ] Don't record anything"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gl20",
+   "temporal": false,
+   "evidence_s": [
+    564,
+    597
+   ],
+   "q": "What does TestDisk's Quick Search find on the drive?",
+   "options": [
+    "A FAT32 partition",
+    "One Linux partition of 312576642 sectors",
+    "Nothing",
+    "Two partitions, Linux and swap"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gl21",
+   "temporal": false,
+   "evidence_s": [
+    606,
+    618
+   ],
+   "q": "What message does TestDisk show after the partition table is written?",
+   "options": [
+    "Operation failed.",
+    "Please run fsck now.",
+    "You will have to reboot for the change to take effect.",
+    "Partition table written successfully."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gl22",
+   "temporal": false,
+   "evidence_s": [
+    210,
+    243
+   ],
+   "q": "Which items does the file manager list on the 160 GB volume?",
+   "options": [
+    "backup.tar.gz and notes.txt",
+    "The volume is empty",
+    "Documents, Music, Pictures",
+    "2012-08-05-00-img, Screenshot-2.png, Screenshot-3.png"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gl23",
+   "temporal": false,
+   "evidence_s": [
+    210,
+    243
+   ],
+   "q": "How much free space does the file manager report on the 160 GB volume?",
+   "options": [
+    "106.3 GB",
+    "1.4 MB",
+    "453.9 GB",
+    "42.6 GB"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gl26",
+   "temporal": false,
+   "evidence_s": [
+    168,
+    180
+   ],
+   "q": "On what date does the Software Center say testdisk was installed?",
+   "options": [
+    "2013-07-01",
+    "2015-07-11",
+    "2012-08-04",
+    "2014-12-25"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gl29",
+   "temporal": true,
+   "evidence_s": [
+    90,
+    96
+   ],
+   "q": "What is shown immediately after the \"Installing TestDisk\" title slide?",
+   "options": [
+    "The GParted window",
+    "The closing card",
+    "The Ubuntu MATE desktop",
+    "A terminal"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gl30",
+   "temporal": true,
+   "evidence_s": [
+    330,
+    348
+   ],
+   "q": "At about what time is the partition deleted and the deletion applied in GParted?",
+   "options": [
+    "About 8:50",
+    "About 11:00",
+    "About 2:30",
+    "About 5:40"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gl31",
+   "temporal": true,
+   "evidence_s": [
+    360,
+    411
+   ],
+   "q": "After the GParted window is closed, which window is the next to open?",
+   "options": [
+    "A terminal",
+    "GParted again",
+    "The Software Center",
+    "The file manager"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gl32",
+   "temporal": true,
+   "evidence_s": [
+    432,
+    471
+   ],
+   "q": "For roughly how long is TestDisk's log-file prompt (Create / Append / No Log) left on screen before the media list appears?",
+   "options": [
+    "About 2 minutes",
+    "About 40 seconds",
+    "About 3 seconds",
+    "About 15 seconds"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gl35",
+   "temporal": true,
+   "evidence_s": [
+    408,
+    414
+   ],
+   "q": "At about what time does the terminal window first appear?",
+   "options": [
+    "About 1:30",
+    "About 4:20",
+    "About 6:50",
+    "About 9:15"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gl39",
+   "temporal": true,
+   "evidence_s": [
+    363,
+    408
+   ],
+   "q": "Roughly how long is the bare desktop shown between GParted closing and the terminal opening?",
+   "options": [
+    "About 3 minutes",
+    "About 2 seconds",
+    "About 10 seconds",
+    "About 45 seconds"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gl41",
+   "temporal": true,
+   "evidence_s": [
+    177,
+    213
+   ],
+   "q": "By how much does the desktop's clock advance between the end of the installation (about 2:57) and the file manager scene (about 3:30)?",
+   "options": [
+    "About 50 minutes",
+    "It does not change",
+    "About 5 minutes",
+    "About 3 hours"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn01",
+   "temporal": false,
+   "evidence_s": [
+    3,
+    90
+   ],
+   "q": "What is the background of the title slides?",
+   "options": [
+    "Black with stars",
+    "A blue gradient",
+    "Plain white",
+    "A photo of a city"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gn02",
+   "temporal": false,
+   "evidence_s": [
+    39,
+    54
+   ],
+   "q": "What are the two column headings on the 'What We Used' slide?",
+   "options": [
+    "Before and After",
+    "Tools and Steps",
+    "Computer and Software",
+    "Hardware and Software"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gn03",
+   "temporal": false,
+   "evidence_s": [
+    57,
+    81
+   ],
+   "q": "How many operating systems are listed under 'Open source & cross-platform' on the TestDisk slide?",
+   "options": [
+    "Three",
+    "Seven",
+    "Two",
+    "Five"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gn04",
+   "temporal": false,
+   "evidence_s": [
+    57,
+    81
+   ],
+   "q": "Which of these is NOT listed under 'Open source & cross-platform' on the TestDisk slide?",
+   "options": [
+    "Solaris",
+    "BSD",
+    "OSX",
+    "DOS"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn05",
+   "temporal": false,
+   "evidence_s": [
+    57,
+    81
+   ],
+   "q": "How many bullet points are in the left column of the TestDisk slide?",
+   "options": [
+    "Seven",
+    "Three",
+    "One",
+    "Five"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gn06",
+   "temporal": false,
+   "evidence_s": [
+    93,
+    720
+   ],
+   "q": "What blue shapes are part of the logo on the desktop wallpaper?",
+   "options": [
+    "Three squares",
+    "A crescent moon",
+    "Two filled circles",
+    "A five-pointed star"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gn07",
+   "temporal": false,
+   "evidence_s": [
+    93,
+    720
+   ],
+   "q": "What colour is the home-folder icon on the desktop?",
+   "options": [
+    "Blue",
+    "Red",
+    "Yellow",
+    "Green"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gn09",
+   "temporal": false,
+   "evidence_s": [
+    120,
+    123
+   ],
+   "q": "What colour does the testdisk row turn when it is selected in the Software Center's results?",
+   "options": [
+    "Green",
+    "Blue",
+    "Orange",
+    "Pink"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn11",
+   "temporal": false,
+   "evidence_s": [
+    162,
+    165
+   ],
+   "q": "What colour is the progress bar while testdisk installs?",
+   "options": [
+    "Purple",
+    "Green",
+    "Red",
+    "Blue"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gn12",
+   "temporal": false,
+   "evidence_s": [
+    210,
+    243
+   ],
+   "q": "What is the title of the file manager window that shows the 160 GB volume?",
+   "options": [
+    "lebushey",
+    "Home Folder",
+    "A long code beginning c1c3bbf5-93ef",
+    "160 GB Volume"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gn14",
+   "temporal": false,
+   "evidence_s": [
+    645,
+    651
+   ],
+   "q": "Which of these folders is in lebushey's home folder?",
+   "options": [
+    "Steam",
+    "Projects",
+    "Games",
+    "Dropbox"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gn15",
+   "temporal": false,
+   "evidence_s": [
+    645,
+    651
+   ],
+   "q": "How does the file manager show the home folder?",
+   "options": [
+    "As large icons",
+    "As a list with columns",
+    "As a terminal listing",
+    "As a slideshow"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn16",
+   "temporal": false,
+   "evidence_s": [
+    288,
+    330
+   ],
+   "q": "In GParted, what colour fills the used part of the /dev/sdb1 bar?",
+   "options": [
+    "Purple",
+    "Pale yellow",
+    "Dark blue",
+    "Red"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gn17",
+   "temporal": false,
+   "evidence_s": [
+    333,
+    360
+   ],
+   "q": "After the partition is deleted, what colour is the GParted bar for /dev/sdb?",
+   "options": [
+    "Red",
+    "Blue",
+    "Grey",
+    "Green"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gn20",
+   "temporal": false,
+   "evidence_s": [
+    564,
+    597
+   ],
+   "q": "What colour highlights the partition that TestDisk finds after its Quick Search?",
+   "options": [
+    "Red",
+    "Blue",
+    "Yellow",
+    "Green"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gn21",
+   "temporal": false,
+   "evidence_s": [
+    432,
+    630
+   ],
+   "q": "Which month and year appear in TestDisk's header line?",
+   "options": [
+    "July 2013",
+    "March 2015",
+    "January 2010",
+    "October 2012"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn23",
+   "temporal": false,
+   "evidence_s": [
+    687,
+    711
+   ],
+   "q": "Which three words are on the closing card?",
+   "options": [
+    "Read · Think · Do",
+    "Watch · Share · Enjoy",
+    "Learn · Share · Grow",
+    "Download · Install · Run"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gn24",
+   "temporal": false,
+   "evidence_s": [
+    3,
+    9
+   ],
+   "q": "What number does the screencast have on its title slide?",
+   "options": [
+    "#012",
+    "#100",
+    "#009",
+    "#001"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gn27",
+   "temporal": false,
+   "evidence_s": [
+    258
+   ],
+   "q": "In the Administration menu at about 4:18, which entry is at the top of the submenu?",
+   "options": [
+    "Network",
+    "Printers",
+    "Users and Groups",
+    "GParted"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gn30",
+   "temporal": true,
+   "evidence_s": [
+    12,
+    27,
+    183,
+    186
+   ],
+   "q": "How many times does a 'Using TestDisk' title slide appear?",
+   "options": [
+    "Twice",
+    "Once",
+    "Three times",
+    "Never"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn31",
+   "temporal": true,
+   "evidence_s": [
+    39,
+    54
+   ],
+   "q": "For roughly how long is the 'What We Used' slide on screen?",
+   "options": [
+    "About 3 minutes",
+    "About 15 seconds",
+    "About 2 seconds",
+    "About 1 minute"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": "gn32",
+   "temporal": true,
+   "evidence_s": [
+    147,
+    168
+   ],
+   "q": "Roughly how long does it take from clicking Install to the Software Center showing 'Installed'?",
+   "options": [
+    "About 3 minutes",
+    "About 10 minutes",
+    "About 20 seconds",
+    "About 2 seconds"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": "gn33",
+   "temporal": true,
+   "evidence_s": [
+    261,
+    267,
+    666,
+    672
+   ],
+   "q": "How many times is the GParted authentication dialog shown?",
+   "options": [
+    "Once",
+    "Three times",
+    "Never",
+    "Twice"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": "gn34",
+   "temporal": true,
+   "evidence_s": [
+    345,
+    348
+   ],
+   "q": "At about what time does GParted report 'All operations successfully completed'?",
+   "options": [
+    "About 5:48",
+    "About 2:45",
+    "About 8:30",
+    "About 11:20"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": "gn38",
+   "temporal": true,
+   "evidence_s": [
+    93,
+    96
+   ],
+   "q": "At about what time does the desktop first appear?",
+   "options": [
+    "About 7:00",
+    "About 1:33",
+    "About 0:10",
+    "About 4:20"
+   ],
+   "answer": "B"
+  }
+ ]
+}
