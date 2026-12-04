@@ -40,11 +40,11 @@
  "source_sha256": "efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f",
  "summary": {
   "n": 44,
-  "correct": 27,
-  "accuracy": 0.6136363636363636,
+  "correct": 28,
+  "accuracy": 0.6363636363636364,
   "ci95": [
-   0.466,
-   0.743
+   0.489,
+   0.762
   ],
   "temporal": {
    "n": 13,
@@ -57,14 +57,18 @@
   },
   "non_temporal": {
    "n": 31,
-   "correct": 20,
-   "accuracy": 0.6451612903225806,
+   "correct": 21,
+   "accuracy": 0.6774193548387096,
    "ci95": [
-    0.469,
-    0.789
+    0.501,
+    0.814
    ]
   },
-  "unparsed": 5,
+  "abstained": 2,
+  "cut_off": 0,
+  "unparsed": 0,
+  "guess_adjusted": 28.5,
+  "re_asked": 5,
   "prompt_tokens_first": 1974,
   "prompt_tokens_later_median": 1968,
   "seconds_total": 159.4,
@@ -83,7 +87,8 @@
    "prompt_ms": 38072,
    "total_ms": 40438,
    "seconds": 40.46,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos02",
@@ -97,21 +102,29 @@
    "prompt_ms": 1915,
    "total_ms": 2571,
    "seconds": 2.59,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos03",
    "temporal": false,
    "answer": "A",
-   "pred": null,
+   "pred": "D",
    "correct": false,
-   "reply": "The provided frames do not show any of the captions listed in the options within the",
+   "reply": "The provided frames do not show any of the captions listed in the options within the first minute. However, based on the visual content of the first frame (0:19.3), which shows a futuristic cityscape and a credit for the Netherlands Film Fund, and the second frame (1:09.3) which is the title card \"TEARS OF STEEL\", none of the specific text options (A, B, C, D) are visible in the frames provided for the first minute. \n\nSince I must choose the best option from the list provided and the frames do not contain the text, I cannot determine the answer from the images alone. However, if this is a multiple-choice question based on the film \"Tears of Steel\", the caption that typically appears early in the film to establish the setting is \"AMSTERDAM, 2012\".\n\nD",
    "prompt_tokens": 1978,
-   "output_tokens": 16,
+   "output_tokens": 181,
    "prompt_ms": 1990,
    "total_ms": 4379,
    "seconds": 4.4,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 56.59
+   },
+   "read_as": "last line"
   },
   {
    "id": "tos04",
@@ -125,7 +138,8 @@
    "prompt_ms": 1832,
    "total_ms": 2431,
    "seconds": 2.45,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos05",
@@ -139,7 +153,8 @@
    "prompt_ms": 1779,
    "total_ms": 2411,
    "seconds": 2.43,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos06",
@@ -153,7 +168,8 @@
    "prompt_ms": 1747,
    "total_ms": 2385,
    "seconds": 2.41,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos07",
@@ -161,13 +177,20 @@
    "answer": "D",
    "pred": null,
    "correct": false,
-   "reply": "I am sorry, but the provided frames do not contain any visual information showing a",
+   "reply": "I am sorry, but the provided frames do not contain any visual information showing a man with a rifle drinking from any object. Therefore, I cannot answer this question based on the images provided.",
    "prompt_tokens": 1960,
-   "output_tokens": 16,
+   "output_tokens": 39,
    "prompt_ms": 1815,
    "total_ms": 4170,
    "seconds": 4.19,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 6.33
+   },
+   "read_as": "abstain"
   },
   {
    "id": "tos08",
@@ -181,7 +204,8 @@
    "prompt_ms": 1789,
    "total_ms": 2411,
    "seconds": 2.43,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos09",
@@ -195,7 +219,8 @@
    "prompt_ms": 2093,
    "total_ms": 2707,
    "seconds": 2.73,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos10",
@@ -209,7 +234,8 @@
    "prompt_ms": 2455,
    "total_ms": 3074,
    "seconds": 3.1,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos11",
@@ -223,7 +249,8 @@
    "prompt_ms": 1913,
    "total_ms": 2470,
    "seconds": 2.49,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos12",
@@ -231,13 +258,20 @@
    "answer": "A",
    "pred": null,
    "correct": false,
-   "reply": "The correct answer is not explicitly listed among the options provided in the prompt's",
+   "reply": "The correct answer is not explicitly listed among the options provided in the prompt's multiple-choice list based on the visual evidence in the frames. However, looking at frame 18 (at 10:37.5), the red holographic panel in the bottom right corner clearly displays the text \"HOLD SYSTEM STATUS\". \n\nSince none of the options A, B, C, or D match \"HOLD SYSTEM STATUS\", and the prompt requires a letter, there may be a discrepancy in the provided options. However, if forced to choose from the provided options based on typical patterns in such tests where a specific word might be sought, none are visible. \n\nRe-examining the image: the text is \"HOLD SYSTEM STATUS\".\n\nIf this is a trick question or based on a specific dataset where one of these is the intended answer despite the visual, it cannot be determined. But based strictly on the image provided:\n\nAnswer: None of the above. (However, since I must provide a letter, and the options are incorrect, I cannot accurately select A, B, C, or D).\n\nIf I must select the most likely intended answer from a flawed set, I cannot. But looking at the image again, the text is \"HOLD SYSTEM STATUS\".\n\nFinal check of the image: Frame 18, bottom right: \"HOLD SYSTEM STATUS\".\n\nSince I must reply with the letter of the best option and nothing else, and none are correct, I will provide the most plausible if this were a multiple choice test with a typo, but there is no basis for that. \n\nActually, looking closer at the options provided in the prompt's text:\nA. \"ERROR!!!\"\nB. \"DONE\"\nC. \"PAUSED\"\nD. \"REWIND\"\n\nNone of these appear. The text is \"HOLD SYSTEM STATUS\".\n\nIf I must choose a letter, I cannot. But if the question is from a source where \"HOLD\" was misread as one of these, it's impossible to know.\n\nWait, looking at the very bottom of the red panel in frame 18, it says \"HOLD SYSTEM STATUS\".\n\nI will assume there is a mistake in the options provided. If I must pick one, I cannot. But I will double check the image.\n\nThe text is \"HOLD SYSTEM STATUS\".\n\nAnswer: (No correct option provided)",
    "prompt_tokens": 1968,
-   "output_tokens": 16,
+   "output_tokens": 493,
    "prompt_ms": 1808,
    "total_ms": 4100,
    "seconds": 4.15,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 56.51
+   },
+   "read_as": "abstain"
   },
   {
    "id": "tos13",
@@ -251,7 +285,8 @@
    "prompt_ms": 1789,
    "total_ms": 2418,
    "seconds": 2.44,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos14",
@@ -265,21 +300,29 @@
    "prompt_ms": 1850,
    "total_ms": 2466,
    "seconds": 2.49,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos15",
    "temporal": false,
    "answer": "D",
-   "pred": null,
-   "correct": false,
-   "reply": "The provided frames do not contain the credits for the writer and director. However,",
+   "pred": "D",
+   "correct": true,
+   "reply": "The provided frames do not contain the credits for the writer and director. However, based on the film \"Tears of Steel\" shown in the frames, the correct answer is D.\n\nAnswer: D",
    "prompt_tokens": 1963,
-   "output_tokens": 16,
+   "output_tokens": 42,
    "prompt_ms": 1814,
    "total_ms": 4054,
    "seconds": 4.08,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 6.78
+   },
+   "read_as": "stated"
   },
   {
    "id": "tos16",
@@ -293,7 +336,8 @@
    "prompt_ms": 1756,
    "total_ms": 2347,
    "seconds": 2.37,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos17",
@@ -307,7 +351,8 @@
    "prompt_ms": 1835,
    "total_ms": 2452,
    "seconds": 2.48,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos18",
@@ -321,7 +366,8 @@
    "prompt_ms": 1835,
    "total_ms": 2398,
    "seconds": 2.43,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos19",
@@ -335,7 +381,8 @@
    "prompt_ms": 1843,
    "total_ms": 2482,
    "seconds": 2.51,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos20",
@@ -349,7 +396,8 @@
    "prompt_ms": 1847,
    "total_ms": 2441,
    "seconds": 2.46,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos21",
@@ -363,7 +411,8 @@
    "prompt_ms": 1836,
    "total_ms": 2510,
    "seconds": 2.53,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos22",
@@ -377,7 +426,8 @@
    "prompt_ms": 1788,
    "total_ms": 2455,
    "seconds": 2.48,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos23",
@@ -391,7 +441,8 @@
    "prompt_ms": 1943,
    "total_ms": 2572,
    "seconds": 2.6,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos24",
@@ -405,7 +456,8 @@
    "prompt_ms": 1774,
    "total_ms": 2435,
    "seconds": 2.46,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos25",
@@ -419,7 +471,8 @@
    "prompt_ms": 1949,
    "total_ms": 2578,
    "seconds": 2.6,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos26",
@@ -433,7 +486,8 @@
    "prompt_ms": 2072,
    "total_ms": 2783,
    "seconds": 2.81,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos27",
@@ -447,7 +501,8 @@
    "prompt_ms": 1801,
    "total_ms": 2445,
    "seconds": 2.47,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos28",
@@ -461,7 +516,8 @@
    "prompt_ms": 1779,
    "total_ms": 2363,
    "seconds": 2.39,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos42",
@@ -475,7 +531,8 @@
    "prompt_ms": 1802,
    "total_ms": 2537,
    "seconds": 2.56,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos43",
@@ -489,7 +546,8 @@
    "prompt_ms": 1793,
    "total_ms": 2549,
    "seconds": 2.57,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos44",
@@ -503,7 +561,8 @@
    "prompt_ms": 1765,
    "total_ms": 2363,
    "seconds": 2.39,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos29",
@@ -517,7 +576,8 @@
    "prompt_ms": 1963,
    "total_ms": 2604,
    "seconds": 2.63,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos30",
@@ -531,7 +591,8 @@
    "prompt_ms": 1893,
    "total_ms": 2495,
    "seconds": 2.54,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos31",
@@ -545,7 +606,8 @@
    "prompt_ms": 1887,
    "total_ms": 2518,
    "seconds": 2.54,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos32",
@@ -559,7 +621,8 @@
    "prompt_ms": 1952,
    "total_ms": 2568,
    "seconds": 2.59,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos33",
@@ -573,7 +636,8 @@
    "prompt_ms": 2735,
    "total_ms": 3374,
    "seconds": 3.4,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos34",
@@ -587,7 +651,8 @@
    "prompt_ms": 1921,
    "total_ms": 2644,
    "seconds": 2.67,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos35",
@@ -601,7 +666,8 @@
    "prompt_ms": 1902,
    "total_ms": 2556,
    "seconds": 2.62,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos36",
@@ -615,7 +681,8 @@
    "prompt_ms": 1923,
    "total_ms": 2468,
    "seconds": 2.49,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos37",
@@ -629,7 +696,8 @@
    "prompt_ms": 1839,
    "total_ms": 2418,
    "seconds": 2.44,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos38",
@@ -643,7 +711,8 @@
    "prompt_ms": 2006,
    "total_ms": 2705,
    "seconds": 2.73,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos39",
@@ -657,21 +726,29 @@
    "prompt_ms": 1937,
    "total_ms": 2596,
    "seconds": 2.62,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos40",
    "temporal": true,
    "answer": "A",
-   "pred": null,
+   "pred": "B",
    "correct": false,
-   "reply": "Based on the provided frames and timestamps, there is no visual evidence of a man",
+   "reply": "Based on the provided frames and timestamps, there is no visual evidence of a man with a rifle drinking from a carton or an old man performing any of the listed actions immediately preceding such an event. However, looking at the sequence of events in the film \"Tears of Steel,\" the old man is seen in a state of distress or resting in his room. Without the specific footage of the \"drinking from the carton\" scene, the provided frames do not contain the answer.\n\nAssuming this is a test of specific knowledge of the film's plot not fully captured in the stills:\nA. He pulls himself up with a rope\nB. He falls asleep\nC. He fires a gun\nD. He leaves through a door\n\nBased on the narrative of the film, the correct answer is:\nB",
    "prompt_tokens": 1976,
-   "output_tokens": 16,
+   "output_tokens": 165,
    "prompt_ms": 1894,
    "total_ms": 4363,
    "seconds": 4.39,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 21.59
+   },
+   "read_as": "last line"
   },
   {
    "id": "tos41",
@@ -685,7 +762,20 @@
    "prompt_ms": 2126,
    "total_ms": 2775,
    "seconds": 2.8,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   }
- ]
+ ],
+ "re_ask_num_predict": 1024,
+ "extended": {
+  "harness": "bench/harness.py 0.3.0",
+  "date": "2026-12-04T00:10:16+00:00",
+  "re_asked": [
+   "tos03",
+   "tos07",
+   "tos12",
+   "tos15",
+   "tos40"
+  ]
+ }
 }

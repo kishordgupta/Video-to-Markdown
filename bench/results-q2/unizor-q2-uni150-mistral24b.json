@@ -39,31 +39,35 @@
  "source_sha256": "b63098e9ece13873ee4300c6d9426f289db377b033f3938a3b140a8eccea6546",
  "summary": {
   "n": 34,
-  "correct": 16,
-  "accuracy": 0.47058823529411764,
+  "correct": 20,
+  "accuracy": 0.5882352941176471,
   "ci95": [
-   0.315,
-   0.633
+   0.422,
+   0.736
   ],
   "temporal": {
    "n": 11,
-   "correct": 2,
-   "accuracy": 0.18181818181818182,
+   "correct": 3,
+   "accuracy": 0.2727272727272727,
    "ci95": [
-    0.051,
-    0.477
+    0.097,
+    0.566
    ]
   },
   "non_temporal": {
    "n": 23,
-   "correct": 14,
-   "accuracy": 0.6086956521739131,
+   "correct": 17,
+   "accuracy": 0.7391304347826086,
    "ci95": [
-    0.408,
-    0.778
+    0.535,
+    0.875
    ]
   },
-  "unparsed": 7,
+  "abstained": 0,
+  "cut_off": 0,
+  "unparsed": 0,
+  "guess_adjusted": 20.0,
+  "re_asked": 7,
   "prompt_tokens_first": 67415,
   "prompt_tokens_later_median": 67407,
   "seconds_total": 1976.0,
@@ -74,15 +78,22 @@
    "id": "uz02",
    "temporal": false,
    "answer": "A",
-   "pred": null,
-   "correct": false,
-   "reply": "The title written at the top right of the whiteboard is \"INDUCTION",
+   "pred": "A",
+   "correct": true,
+   "reply": "The title written at the top right of the whiteboard is \"INDUCTION PROBLEM 1\".\n\nSo, the correct option is:\n\nA. \"INDUCTION PROBLEM 1\"",
    "prompt_tokens": 67415,
-   "output_tokens": 16,
+   "output_tokens": 42,
    "prompt_ms": 1382401,
    "total_ms": 1391393,
    "seconds": 1391.67,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 1499.06
+   },
+   "read_as": "stated"
   },
   {
    "id": "uz03",
@@ -96,7 +107,8 @@
    "prompt_ms": 6098,
    "total_ms": 13233,
    "seconds": 13.52,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz04",
@@ -110,7 +122,8 @@
    "prompt_ms": 6355,
    "total_ms": 11759,
    "seconds": 12.04,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz05",
@@ -124,7 +137,8 @@
    "prompt_ms": 4697,
    "total_ms": 10562,
    "seconds": 10.85,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz06",
@@ -138,7 +152,8 @@
    "prompt_ms": 13547,
    "total_ms": 19007,
    "seconds": 19.29,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz07",
@@ -152,7 +167,8 @@
    "prompt_ms": 7986,
    "total_ms": 13217,
    "seconds": 13.5,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz08",
@@ -166,7 +182,8 @@
    "prompt_ms": 12486,
    "total_ms": 17789,
    "seconds": 18.08,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz09",
@@ -180,7 +197,8 @@
    "prompt_ms": 13593,
    "total_ms": 22512,
    "seconds": 22.8,
-   "done_reason": "length"
+   "done_reason": "length",
+   "read_as": "letter"
   },
   {
    "id": "uz10",
@@ -194,7 +212,8 @@
    "prompt_ms": 6504,
    "total_ms": 12595,
    "seconds": 12.88,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz11",
@@ -208,7 +227,8 @@
    "prompt_ms": 25644,
    "total_ms": 31111,
    "seconds": 31.4,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz13",
@@ -222,7 +242,8 @@
    "prompt_ms": 13480,
    "total_ms": 21046,
    "seconds": 21.33,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz15",
@@ -236,7 +257,8 @@
    "prompt_ms": 4296,
    "total_ms": 10198,
    "seconds": 10.48,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz16",
@@ -250,21 +272,29 @@
    "prompt_ms": 8630,
    "total_ms": 15097,
    "seconds": 15.38,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz18",
    "temporal": false,
    "answer": "B",
-   "pred": null,
+   "pred": "A",
    "correct": false,
-   "reply": "The question asks what is written directly under the term (2n-1)",
+   "reply": "The question asks what is written directly under the term (2n-1) in the sum. Let's examine the relevant frames to find the answer.\n\nIn frame 102 at 7:00.8, the term (2n-1) is written, and directly under it, the term n² is written.\n\nTherefore, the correct answer is:\n\nA. n²",
    "prompt_tokens": 67397,
-   "output_tokens": 16,
+   "output_tokens": 81,
    "prompt_ms": 34479,
    "total_ms": 43361,
    "seconds": 43.65,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 42.48
+   },
+   "read_as": "stated"
   },
   {
    "id": "uz21",
@@ -278,7 +308,8 @@
    "prompt_ms": 40091,
    "total_ms": 45642,
    "seconds": 45.93,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz22",
@@ -292,21 +323,29 @@
    "prompt_ms": 6169,
    "total_ms": 12326,
    "seconds": 12.61,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz23",
    "temporal": true,
    "answer": "A",
-   "pred": null,
+   "pred": "B",
    "correct": false,
-   "reply": "The question asks about the time at which the expression \"2n-1\"",
+   "reply": "The question asks about the time at which the expression \"2n-1\" is boxed on the board.\n\nTo determine the correct answer, we need to identify the frame where \"2n-1\" is boxed and note its corresponding time.\n\nUpon reviewing the frames, we find that \"2n-1\" is boxed in frame 30 at 2:06.3.\n\nTherefore, the correct answer is:\n\nB. About 6:00",
    "prompt_tokens": 67413,
-   "output_tokens": 16,
+   "output_tokens": 98,
    "prompt_ms": 8828,
    "total_ms": 17313,
    "seconds": 17.61,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 57.22
+   },
+   "read_as": "stated"
   },
   {
    "id": "uz24",
@@ -320,7 +359,8 @@
    "prompt_ms": 12804,
    "total_ms": 19249,
    "seconds": 19.53,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz26",
@@ -334,7 +374,8 @@
    "prompt_ms": 11231,
    "total_ms": 16414,
    "seconds": 16.69,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz28",
@@ -348,7 +389,8 @@
    "prompt_ms": 8683,
    "total_ms": 14883,
    "seconds": 15.16,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz29",
@@ -362,7 +404,8 @@
    "prompt_ms": 11475,
    "total_ms": 18949,
    "seconds": 19.23,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz30",
@@ -376,7 +419,8 @@
    "prompt_ms": 8134,
    "total_ms": 14794,
    "seconds": 15.07,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un01",
@@ -390,7 +434,8 @@
    "prompt_ms": 6306,
    "total_ms": 13141,
    "seconds": 13.42,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un04",
@@ -404,7 +449,8 @@
    "prompt_ms": 6494,
    "total_ms": 12624,
    "seconds": 12.9,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un05",
@@ -418,21 +464,29 @@
    "prompt_ms": 6390,
    "total_ms": 11861,
    "seconds": 12.14,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un06",
    "temporal": false,
    "answer": "B",
-   "pred": null,
+   "pred": "C",
    "correct": false,
-   "reply": "The word \"NUMBER\" is written after \"n th ODD\" as",
+   "reply": "The word \"NUMBER\" is written after \"n th ODD\" as 'NUMBER' on one line.\n\nThe correct answer is:\n\nC. As 'NUMBER' on one line",
    "prompt_tokens": 67413,
-   "output_tokens": 16,
+   "output_tokens": 40,
    "prompt_ms": 8748,
    "total_ms": 17541,
    "seconds": 17.82,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 36.02
+   },
+   "read_as": "stated"
   },
   {
    "id": "un08",
@@ -446,35 +500,50 @@
    "prompt_ms": 6119,
    "total_ms": 11617,
    "seconds": 11.9,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un10",
    "temporal": false,
    "answer": "D",
-   "pred": null,
-   "correct": false,
-   "reply": "The question asks how many odd numbers are written out before the dots in the expression",
+   "pred": "D",
+   "correct": true,
+   "reply": "The question asks how many odd numbers are written out before the dots in the expression '1+3+5+7...'.\n\nTo determine the answer, let's analyze the sequence of odd numbers written before the dots:\n\n1. The first odd number is 1.\n2. The second odd number is 3.\n3. The third odd number is 5.\n4. The fourth odd number is 7.\n\nThe dots (...) indicate that the sequence continues indefinitely with the next odd numbers in the sequence.\n\nTherefore, there are four odd numbers written out before the dots.\n\nThe correct answer is:\n\nD. Four",
    "prompt_tokens": 67399,
-   "output_tokens": 16,
+   "output_tokens": 124,
    "prompt_ms": 6627,
    "total_ms": 15571,
    "seconds": 15.86,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 42.23
+   },
+   "read_as": "stated"
   },
   {
    "id": "un12",
    "temporal": false,
    "answer": "A",
-   "pred": null,
-   "correct": false,
-   "reply": "The question asks what is written between the two equals signs in the last line of",
+   "pred": "A",
+   "correct": true,
+   "reply": "The question asks what is written between the two equals signs in the last line of the proof. Let's analyze the last line of the proof in the provided frames.\n\nIn frame 150, the last line of the proof is clearly visible. The line reads:\n\n1+2+...+(2.K-1)+(2.K+1) = K²+2K+1 = (K+1)²\n\nBetween the two equals signs, the expression is:\n\nK²+2K+1\n\nTherefore, the correct answer is:\n\nA. K²+2K+1",
    "prompt_tokens": 67414,
-   "output_tokens": 16,
+   "output_tokens": 121,
    "prompt_ms": 9503,
    "total_ms": 18337,
    "seconds": 18.66,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 51.12
+   },
+   "read_as": "stated"
   },
   {
    "id": "un13",
@@ -488,7 +557,8 @@
    "prompt_ms": 6537,
    "total_ms": 11879,
    "seconds": 12.17,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un14",
@@ -502,7 +572,8 @@
    "prompt_ms": 5154,
    "total_ms": 10590,
    "seconds": 10.87,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un16",
@@ -516,7 +587,8 @@
    "prompt_ms": 9268,
    "total_ms": 14745,
    "seconds": 15.04,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un18",
@@ -530,21 +602,43 @@
    "prompt_ms": 10386,
    "total_ms": 17349,
    "seconds": 17.64,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un23",
    "temporal": true,
    "answer": "B",
-   "pred": null,
-   "correct": false,
-   "reply": "The question asks at about what time the person finishes writing '= (K+",
+   "pred": "B",
+   "correct": true,
+   "reply": "The question asks at about what time the person finishes writing '= (K+1)²'.\n\nLooking at the frames, the person finishes writing '= (K+1)²' at frame 130, which is at 8:56.8.\n\nTherefore, the correct answer is:\n\nB. About 8:06",
    "prompt_tokens": 67416,
-   "output_tokens": 16,
+   "output_tokens": 72,
    "prompt_ms": 9849,
    "total_ms": 18550,
    "seconds": 18.84,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 32.96
+   },
+   "read_as": "stated"
   }
- ]
+ ],
+ "re_ask_num_predict": 1024,
+ "extended": {
+  "harness": "bench/harness.py 0.3.0",
+  "date": "2026-12-04T05:15:52+00:00",
+  "re_asked": [
+   "uz02",
+   "uz18",
+   "uz23",
+   "un06",
+   "un10",
+   "un12",
+   "un23"
+  ]
+ }
 }

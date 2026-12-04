@@ -64,7 +64,11 @@
     0.929
    ]
   },
-  "unparsed": 1,
+  "abstained": 1,
+  "cut_off": 0,
+  "unparsed": 0,
+  "guess_adjusted": 35.25,
+  "re_asked": 1,
   "prompt_tokens_first": 5701,
   "prompt_tokens_later_median": 5695,
   "seconds_total": 299.1,
@@ -83,7 +87,8 @@
    "prompt_ms": 120243,
    "total_ms": 123780,
    "seconds": 123.85,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos02",
@@ -97,7 +102,8 @@
    "prompt_ms": 2045,
    "total_ms": 3747,
    "seconds": 3.89,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos03",
@@ -111,7 +117,8 @@
    "prompt_ms": 2209,
    "total_ms": 3814,
    "seconds": 3.89,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos04",
@@ -125,7 +132,8 @@
    "prompt_ms": 2079,
    "total_ms": 3753,
    "seconds": 3.83,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos05",
@@ -139,7 +147,8 @@
    "prompt_ms": 2002,
    "total_ms": 3599,
    "seconds": 3.67,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos06",
@@ -147,13 +156,20 @@
    "answer": "C",
    "pred": null,
    "correct": false,
-   "reply": "I am sorry, but the provided frames do not contain any visible newspaper headlines.",
+   "reply": "I am sorry, but the provided frames do not contain any visible newspaper headlines. Therefore, I cannot answer the question based on the images.",
    "prompt_tokens": 5682,
-   "output_tokens": 16,
+   "output_tokens": 29,
    "prompt_ms": 1879,
    "total_ms": 5844,
    "seconds": 5.92,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 128.37
+   },
+   "read_as": "abstain"
   },
   {
    "id": "tos07",
@@ -167,7 +183,8 @@
    "prompt_ms": 1974,
    "total_ms": 3642,
    "seconds": 3.75,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos08",
@@ -181,7 +198,8 @@
    "prompt_ms": 2058,
    "total_ms": 3778,
    "seconds": 3.85,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos09",
@@ -195,7 +213,8 @@
    "prompt_ms": 1999,
    "total_ms": 3609,
    "seconds": 3.68,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos10",
@@ -209,7 +228,8 @@
    "prompt_ms": 3297,
    "total_ms": 4961,
    "seconds": 5.04,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos11",
@@ -223,7 +243,8 @@
    "prompt_ms": 2017,
    "total_ms": 3615,
    "seconds": 3.69,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos12",
@@ -237,7 +258,8 @@
    "prompt_ms": 2097,
    "total_ms": 3809,
    "seconds": 3.88,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos13",
@@ -251,7 +273,8 @@
    "prompt_ms": 1998,
    "total_ms": 3677,
    "seconds": 3.75,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos14",
@@ -265,7 +288,8 @@
    "prompt_ms": 2056,
    "total_ms": 3631,
    "seconds": 3.71,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos15",
@@ -279,7 +303,8 @@
    "prompt_ms": 2029,
    "total_ms": 3742,
    "seconds": 3.82,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos16",
@@ -293,7 +318,8 @@
    "prompt_ms": 1938,
    "total_ms": 3670,
    "seconds": 3.74,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos17",
@@ -307,7 +333,8 @@
    "prompt_ms": 2067,
    "total_ms": 3713,
    "seconds": 3.79,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos18",
@@ -321,7 +348,8 @@
    "prompt_ms": 2699,
    "total_ms": 4420,
    "seconds": 4.49,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos19",
@@ -335,7 +363,8 @@
    "prompt_ms": 2242,
    "total_ms": 3981,
    "seconds": 4.06,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos20",
@@ -349,7 +378,8 @@
    "prompt_ms": 2054,
    "total_ms": 3896,
    "seconds": 3.97,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos21",
@@ -363,7 +393,8 @@
    "prompt_ms": 2102,
    "total_ms": 3771,
    "seconds": 3.85,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos22",
@@ -377,7 +408,8 @@
    "prompt_ms": 1928,
    "total_ms": 3682,
    "seconds": 3.76,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos23",
@@ -391,7 +423,8 @@
    "prompt_ms": 2084,
    "total_ms": 3799,
    "seconds": 3.87,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos24",
@@ -405,7 +438,8 @@
    "prompt_ms": 3133,
    "total_ms": 4854,
    "seconds": 4.93,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos25",
@@ -419,7 +453,8 @@
    "prompt_ms": 2044,
    "total_ms": 3743,
    "seconds": 3.81,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos26",
@@ -433,7 +468,8 @@
    "prompt_ms": 2027,
    "total_ms": 3699,
    "seconds": 3.77,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos27",
@@ -447,7 +483,8 @@
    "prompt_ms": 2032,
    "total_ms": 3593,
    "seconds": 3.67,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos28",
@@ -461,7 +498,8 @@
    "prompt_ms": 3386,
    "total_ms": 5014,
    "seconds": 5.11,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos42",
@@ -475,7 +513,8 @@
    "prompt_ms": 1904,
    "total_ms": 3565,
    "seconds": 3.64,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos43",
@@ -489,7 +528,8 @@
    "prompt_ms": 1936,
    "total_ms": 3551,
    "seconds": 3.63,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos44",
@@ -503,7 +543,8 @@
    "prompt_ms": 2122,
    "total_ms": 3784,
    "seconds": 3.86,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos29",
@@ -517,7 +558,8 @@
    "prompt_ms": 2285,
    "total_ms": 3989,
    "seconds": 4.06,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos30",
@@ -531,7 +573,8 @@
    "prompt_ms": 2948,
    "total_ms": 4678,
    "seconds": 4.75,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos31",
@@ -545,7 +588,8 @@
    "prompt_ms": 2297,
    "total_ms": 3958,
    "seconds": 4.03,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos32",
@@ -559,7 +603,8 @@
    "prompt_ms": 2152,
    "total_ms": 3839,
    "seconds": 3.91,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos33",
@@ -573,7 +618,8 @@
    "prompt_ms": 4044,
    "total_ms": 5782,
    "seconds": 5.86,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos34",
@@ -587,7 +633,8 @@
    "prompt_ms": 2357,
    "total_ms": 4032,
    "seconds": 4.11,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos35",
@@ -601,7 +648,8 @@
    "prompt_ms": 2109,
    "total_ms": 3793,
    "seconds": 3.87,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos36",
@@ -615,7 +663,8 @@
    "prompt_ms": 2134,
    "total_ms": 3873,
    "seconds": 3.95,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos37",
@@ -629,7 +678,8 @@
    "prompt_ms": 2566,
    "total_ms": 4222,
    "seconds": 4.3,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos38",
@@ -643,7 +693,8 @@
    "prompt_ms": 2169,
    "total_ms": 3798,
    "seconds": 3.87,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos39",
@@ -657,7 +708,8 @@
    "prompt_ms": 2537,
    "total_ms": 4143,
    "seconds": 4.22,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos40",
@@ -671,7 +723,8 @@
    "prompt_ms": 2180,
    "total_ms": 3870,
    "seconds": 3.95,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos41",
@@ -685,7 +738,16 @@
    "prompt_ms": 2217,
    "total_ms": 3986,
    "seconds": 4.06,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   }
- ]
+ ],
+ "re_ask_num_predict": 1024,
+ "extended": {
+  "harness": "bench/harness.py 0.3.0",
+  "date": "2026-12-04T00:48:00+00:00",
+  "re_asked": [
+   "tos06"
+  ]
+ }
 }

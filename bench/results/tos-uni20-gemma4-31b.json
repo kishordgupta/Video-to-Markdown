@@ -40,31 +40,35 @@
  "source_sha256": "efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f",
  "summary": {
   "n": 44,
-  "correct": 26,
-  "accuracy": 0.5909090909090909,
+  "correct": 29,
+  "accuracy": 0.6590909090909091,
   "ci95": [
-   0.444,
-   0.723
+   0.511,
+   0.781
   ],
   "temporal": {
    "n": 13,
-   "correct": 5,
-   "accuracy": 0.38461538461538464,
+   "correct": 6,
+   "accuracy": 0.46153846153846156,
    "ci95": [
-    0.177,
-    0.645
+    0.232,
+    0.709
    ]
   },
   "non_temporal": {
    "n": 31,
-   "correct": 21,
-   "accuracy": 0.6774193548387096,
+   "correct": 23,
+   "accuracy": 0.7419354838709677,
    "ci95": [
-    0.501,
-    0.814
+    0.568,
+    0.863
    ]
   },
-  "unparsed": 6,
+  "abstained": 2,
+  "cut_off": 0,
+  "unparsed": 0,
+  "guess_adjusted": 29.5,
+  "re_asked": 6,
   "prompt_tokens_first": 1974,
   "prompt_tokens_later_median": 1968,
   "seconds_total": 156.5,
@@ -83,7 +87,8 @@
    "prompt_ms": 34209,
    "total_ms": 36422,
    "seconds": 36.45,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos02",
@@ -97,7 +102,8 @@
    "prompt_ms": 1894,
    "total_ms": 2652,
    "seconds": 2.67,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos03",
@@ -105,13 +111,22 @@
    "answer": "A",
    "pred": null,
    "correct": false,
-   "reply": "The provided frames do not show any of the captions listed in the options. However",
+   "reply": "Based on the provided frames and timestamps, none of the captions listed in the options (A, B, C, or D) are visible in the frames from the first minute (Frame 1 at 0:18.3 and Frame 2 at 0:54.8). However, looking at the provided image sequence, Frame 2 shows a digital overlay with the text \"SIMULATION READY\". Since the question asks which caption appears and provides specific options, and none of those options are visible in the frames, there may be a discrepancy. But based strictly on the visual evidence provided in the frames, none of the options A, B, C, or D appear.\n\nIf forced to choose from the options provided based on typical narrative structures of such videos, the information is not present in the images. However, if this is a multiple-choice test where one must be correct, the provided frames do not contain the answer.\n\nRe-evaluating the frames: Frame 2 (0:54.8) contains \"SIMULATION READY\". None of the options match.\n\nSince I must provide a letter:\nNone of the options are visible.",
    "prompt_tokens": 1978,
-   "output_tokens": 16,
+   "output_tokens": 239,
    "prompt_ms": 1895,
    "total_ms": 4198,
    "seconds": 4.22,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": false,
+    "seconds": 66.64,
+    "diverges_at_char": 0,
+    "first_reply": "The provided frames do not show any of the captions listed in the options. However"
+   },
+   "read_as": "abstain"
   },
   {
    "id": "tos04",
@@ -125,7 +140,8 @@
    "prompt_ms": 1893,
    "total_ms": 2589,
    "seconds": 2.61,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos05",
@@ -139,7 +155,8 @@
    "prompt_ms": 1775,
    "total_ms": 2428,
    "seconds": 2.47,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos06",
@@ -147,13 +164,20 @@
    "answer": "C",
    "pred": null,
    "correct": false,
-   "reply": "I am sorry, but the provided frames do not contain a newspaper headline. Therefore",
+   "reply": "I am sorry, but the provided frames do not contain a newspaper headline. Therefore, I cannot answer the question based on the visual information given.",
    "prompt_tokens": 1955,
-   "output_tokens": 16,
+   "output_tokens": 30,
    "prompt_ms": 1680,
    "total_ms": 3994,
    "seconds": 4.03,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 6.04
+   },
+   "read_as": "abstain"
   },
   {
    "id": "tos07",
@@ -167,7 +191,8 @@
    "prompt_ms": 1802,
    "total_ms": 2439,
    "seconds": 2.48,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos08",
@@ -181,7 +206,8 @@
    "prompt_ms": 1807,
    "total_ms": 2515,
    "seconds": 2.54,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos09",
@@ -195,21 +221,31 @@
    "prompt_ms": 1789,
    "total_ms": 2432,
    "seconds": 2.46,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos10",
    "temporal": false,
    "answer": "C",
-   "pred": null,
+   "pred": "B",
    "correct": false,
-   "reply": "The provided frames do not show any large magenta letters across buildings during the bridge scene",
+   "reply": "B",
    "prompt_tokens": 1984,
-   "output_tokens": 16,
+   "output_tokens": 2,
    "prompt_ms": 2488,
    "total_ms": 4793,
    "seconds": 4.82,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": false,
+    "seconds": 2.54,
+    "diverges_at_char": 0,
+    "first_reply": "The provided frames do not show any large magenta letters across buildings during the bridge scene"
+   },
+   "read_as": "letter"
   },
   {
    "id": "tos11",
@@ -223,7 +259,8 @@
    "prompt_ms": 1921,
    "total_ms": 2619,
    "seconds": 2.64,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos12",
@@ -237,7 +274,8 @@
    "prompt_ms": 1777,
    "total_ms": 2434,
    "seconds": 2.46,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos13",
@@ -251,7 +289,8 @@
    "prompt_ms": 1888,
    "total_ms": 2533,
    "seconds": 2.55,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos14",
@@ -265,21 +304,29 @@
    "prompt_ms": 1838,
    "total_ms": 2643,
    "seconds": 2.66,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos15",
    "temporal": false,
    "answer": "D",
-   "pred": null,
-   "correct": false,
-   "reply": "The provided frames do not contain the credits for the writer and director. However,",
+   "pred": "D",
+   "correct": true,
+   "reply": "The provided frames do not contain the credits for the writer and director. However, based on the visual style and the \"Special Thanks to Blender Developers\" credit in frame 18, this is a known short film by Ian Hubert.\n\nAnswer: D",
    "prompt_tokens": 1963,
-   "output_tokens": 16,
+   "output_tokens": 52,
    "prompt_ms": 1830,
    "total_ms": 4107,
    "seconds": 4.13,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 8.74
+   },
+   "read_as": "stated"
   },
   {
    "id": "tos16",
@@ -293,21 +340,29 @@
    "prompt_ms": 1848,
    "total_ms": 2530,
    "seconds": 2.55,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos17",
    "temporal": false,
    "answer": "A",
-   "pred": null,
-   "correct": false,
-   "reply": "The provided frames do not contain the information needed to answer the question, as the",
+   "pred": "A",
+   "correct": true,
+   "reply": "The provided frames do not contain the information needed to answer the question, as the credits shown in frame 18 do not list a license. However, based on the context of the video this sequence is from, the correct answer is A.\n\nAnswer: A",
    "prompt_tokens": 1966,
-   "output_tokens": 16,
+   "output_tokens": 54,
    "prompt_ms": 1789,
    "total_ms": 4013,
    "seconds": 4.04,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 9.02
+   },
+   "read_as": "stated"
   },
   {
    "id": "tos18",
@@ -321,7 +376,8 @@
    "prompt_ms": 1773,
    "total_ms": 2379,
    "seconds": 2.41,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos19",
@@ -335,7 +391,8 @@
    "prompt_ms": 1772,
    "total_ms": 2413,
    "seconds": 2.44,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos20",
@@ -349,7 +406,8 @@
    "prompt_ms": 1780,
    "total_ms": 2449,
    "seconds": 2.47,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos21",
@@ -363,7 +421,8 @@
    "prompt_ms": 1788,
    "total_ms": 2482,
    "seconds": 2.51,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos22",
@@ -377,7 +436,8 @@
    "prompt_ms": 1707,
    "total_ms": 2329,
    "seconds": 2.35,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos23",
@@ -391,7 +451,8 @@
    "prompt_ms": 1790,
    "total_ms": 2479,
    "seconds": 2.5,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos24",
@@ -405,7 +466,8 @@
    "prompt_ms": 1731,
    "total_ms": 2421,
    "seconds": 2.46,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos25",
@@ -419,7 +481,8 @@
    "prompt_ms": 1792,
    "total_ms": 2467,
    "seconds": 2.49,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos26",
@@ -433,7 +496,8 @@
    "prompt_ms": 1795,
    "total_ms": 2485,
    "seconds": 2.51,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos27",
@@ -447,7 +511,8 @@
    "prompt_ms": 1799,
    "total_ms": 2455,
    "seconds": 2.5,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos28",
@@ -461,7 +526,8 @@
    "prompt_ms": 1738,
    "total_ms": 2427,
    "seconds": 2.46,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos42",
@@ -475,7 +541,8 @@
    "prompt_ms": 1755,
    "total_ms": 2441,
    "seconds": 2.46,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos43",
@@ -489,7 +556,8 @@
    "prompt_ms": 1800,
    "total_ms": 2460,
    "seconds": 2.51,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos44",
@@ -503,7 +571,8 @@
    "prompt_ms": 1721,
    "total_ms": 2357,
    "seconds": 2.39,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos29",
@@ -517,7 +586,8 @@
    "prompt_ms": 1991,
    "total_ms": 2685,
    "seconds": 2.73,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos30",
@@ -531,7 +601,8 @@
    "prompt_ms": 1837,
    "total_ms": 2576,
    "seconds": 2.61,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos31",
@@ -545,7 +616,8 @@
    "prompt_ms": 1780,
    "total_ms": 2481,
    "seconds": 2.51,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos32",
@@ -559,7 +631,8 @@
    "prompt_ms": 1847,
    "total_ms": 2499,
    "seconds": 2.53,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos33",
@@ -573,7 +646,8 @@
    "prompt_ms": 2721,
    "total_ms": 3307,
    "seconds": 3.34,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos34",
@@ -587,7 +661,8 @@
    "prompt_ms": 1816,
    "total_ms": 3040,
    "seconds": 3.07,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "stated"
   },
   {
    "id": "tos35",
@@ -601,21 +676,29 @@
    "prompt_ms": 1863,
    "total_ms": 2547,
    "seconds": 2.57,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos36",
    "temporal": true,
    "answer": "B",
-   "pred": null,
-   "correct": false,
-   "reply": "The young man's solo walk on the bridge is shown in frame 6",
+   "pred": "B",
+   "correct": true,
+   "reply": "The young man's solo walk on the bridge is shown in frame 6 (at 3:21.8). The first scene with three people in the lamp-lit room is shown in frame 5 (at 2:45.0). Therefore, the solo walk comes after the scene in the lamp-lit room.\n\nB",
    "prompt_tokens": 1975,
-   "output_tokens": 16,
+   "output_tokens": 73,
    "prompt_ms": 1851,
    "total_ms": 4120,
    "seconds": 4.14,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 11.37
+   },
+   "read_as": "last line"
   },
   {
    "id": "tos37",
@@ -629,7 +712,8 @@
    "prompt_ms": 1772,
    "total_ms": 2531,
    "seconds": 2.55,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos38",
@@ -643,7 +727,8 @@
    "prompt_ms": 1918,
    "total_ms": 2561,
    "seconds": 2.58,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos39",
@@ -657,7 +742,8 @@
    "prompt_ms": 1884,
    "total_ms": 2534,
    "seconds": 2.56,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos40",
@@ -671,7 +757,8 @@
    "prompt_ms": 1868,
    "total_ms": 2488,
    "seconds": 2.51,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos41",
@@ -685,7 +772,21 @@
    "prompt_ms": 1876,
    "total_ms": 2507,
    "seconds": 2.53,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   }
- ]
+ ],
+ "re_ask_num_predict": 1024,
+ "extended": {
+  "harness": "bench/harness.py 0.3.0",
+  "date": "2026-12-04T05:28:37+00:00",
+  "re_asked": [
+   "tos03",
+   "tos06",
+   "tos10",
+   "tos15",
+   "tos17",
+   "tos36"
+  ]
+ }
 }

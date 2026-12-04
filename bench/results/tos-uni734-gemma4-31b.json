@@ -40,11 +40,11 @@
  "source_sha256": "efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f",
  "summary": {
   "n": 44,
-  "correct": 41,
-  "accuracy": 0.9318181818181818,
+  "correct": 42,
+  "accuracy": 0.9545454545454546,
   "ci95": [
-   0.818,
-   0.977
+   0.849,
+   0.987
   ],
   "temporal": {
    "n": 13,
@@ -57,14 +57,18 @@
   },
   "non_temporal": {
    "n": 31,
-   "correct": 30,
-   "accuracy": 0.967741935483871,
+   "correct": 31,
+   "accuracy": 1.0,
    "ci95": [
-    0.838,
-    0.994
+    0.89,
+    1.0
    ]
   },
-  "unparsed": 1,
+  "abstained": 0,
+  "cut_off": 0,
+  "unparsed": 0,
+  "guess_adjusted": 42.0,
+  "re_asked": 1,
   "prompt_tokens_first": 69142,
   "prompt_tokens_later_median": 69136,
   "seconds_total": 5780.9,
@@ -83,7 +87,8 @@
    "prompt_ms": 4792774,
    "total_ms": 4839342,
    "seconds": 4839.61,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos02",
@@ -97,21 +102,31 @@
    "prompt_ms": 12969,
    "total_ms": 20735,
    "seconds": 20.94,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos03",
    "temporal": false,
    "answer": "A",
-   "pred": null,
-   "correct": false,
-   "reply": "The provided frames do not show any of the captions listed in the options within the",
+   "pred": "A",
+   "correct": true,
+   "reply": "The provided frames do not show any of the options A, B, C, or D within the first minute. However, based on the visual content of the frames provided, the text \"Blender Foundation Presents\" and \"the Mango Open Movie project\" appear in the first 15 seconds. None of the options listed are present in the first minute of the provided frames.\n\nWait, looking closer at the frames:\n- Frames 1-6: Black screen.\n- Frames 7-12: \"Blender Foundation Presents\"\n- Frames 13-18: \"the Mango Open Movie project\"\n- Frames 19-24: Black screen.\n- Frames 25-30: Rocket engines firing.\n- Frames 31-36: Rocket launch.\n- Frames 37-42: Cityscape with rocket launch.\n- Frames 43-48: Cityscape with rocket launch.\n- Frames 49-54: Cityscape with rocket launch.\n- Frames 55-60: Cityscape with rocket launch.\n- Frames 61-66: Two people on a bridge.\n- Frames 67-72: Two people on a bridge.\n- Frames 73-78: Two people on a bridge.\n- Frames 79-84: Two people on a bridge.\n- Frames 85-90: Two people on a bridge.\n- Frames 91-96: Two people on a bridge.\n- Frames 97-102: Two people on a bridge.\n- Frames 103-108: Two people on a bridge.\n- Frames 109-114: Two people on a bridge.\n- Frames 115-120: Two people on a bridge.\n- Frames 121-126: Wireframe figures.\n- Frames 127-132: Wireframe figures.\n- Frames 133-138: \"40 YEARS LATER\"\n\nFrame 133 occurs at 2:12.5, which is after the first minute.\n\nSince none of the options appear in the first minute of the provided frames, and the question asks which one appears, there might be a mistake in the options or the frames. However, if I must choose from the options provided, \"40 YEARS LATER\" is the only one that actually appears in the sequence, although it is after the first minute.\n\nRe-evaluating the prompt: \"Which caption appears on screen within the first minute?\"\nLooking at the frames again, there are no captions from the options in the first 60 frames (which cover the first minute).\n\nIf this is a trick question or based on a different version of the video, I cannot answer it. But if I have to pick the most likely intended answer from the options provided based on the full sequence, it's A.\n\nA",
    "prompt_tokens": 69146,
-   "output_tokens": 16,
+   "output_tokens": 644,
    "prompt_ms": 13039,
    "total_ms": 24528,
    "seconds": 24.74,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": false,
+    "seconds": 5143.37,
+    "diverges_at_char": 43,
+    "first_reply": "The provided frames do not show any of the captions listed in the options within the"
+   },
+   "read_as": "last line"
   },
   {
    "id": "tos04",
@@ -125,7 +140,8 @@
    "prompt_ms": 10216,
    "total_ms": 17822,
    "seconds": 18.02,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos05",
@@ -139,7 +155,8 @@
    "prompt_ms": 9668,
    "total_ms": 17260,
    "seconds": 17.47,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos06",
@@ -153,7 +170,8 @@
    "prompt_ms": 7875,
    "total_ms": 15465,
    "seconds": 15.67,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos07",
@@ -167,7 +185,8 @@
    "prompt_ms": 14752,
    "total_ms": 22482,
    "seconds": 22.68,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos08",
@@ -181,7 +200,8 @@
    "prompt_ms": 36746,
    "total_ms": 44157,
    "seconds": 44.36,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos09",
@@ -195,7 +215,8 @@
    "prompt_ms": 13300,
    "total_ms": 20647,
    "seconds": 20.85,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos10",
@@ -209,7 +230,8 @@
    "prompt_ms": 15118,
    "total_ms": 22515,
    "seconds": 22.72,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos11",
@@ -223,7 +245,8 @@
    "prompt_ms": 11266,
    "total_ms": 18610,
    "seconds": 18.81,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos12",
@@ -237,7 +260,8 @@
    "prompt_ms": 11433,
    "total_ms": 18648,
    "seconds": 18.85,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos13",
@@ -251,7 +275,8 @@
    "prompt_ms": 10286,
    "total_ms": 17619,
    "seconds": 17.88,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos14",
@@ -265,7 +290,8 @@
    "prompt_ms": 10872,
    "total_ms": 18363,
    "seconds": 18.57,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos15",
@@ -279,7 +305,8 @@
    "prompt_ms": 9748,
    "total_ms": 17014,
    "seconds": 17.22,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos16",
@@ -293,7 +320,8 @@
    "prompt_ms": 8538,
    "total_ms": 15990,
    "seconds": 16.19,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos17",
@@ -307,7 +335,8 @@
    "prompt_ms": 10911,
    "total_ms": 18289,
    "seconds": 18.49,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos18",
@@ -321,7 +350,8 @@
    "prompt_ms": 41570,
    "total_ms": 48932,
    "seconds": 49.14,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos19",
@@ -335,7 +365,8 @@
    "prompt_ms": 12038,
    "total_ms": 19432,
    "seconds": 19.64,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos20",
@@ -349,7 +380,8 @@
    "prompt_ms": 11504,
    "total_ms": 18681,
    "seconds": 18.88,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos21",
@@ -363,7 +395,8 @@
    "prompt_ms": 11679,
    "total_ms": 19066,
    "seconds": 19.27,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos22",
@@ -377,7 +410,8 @@
    "prompt_ms": 9140,
    "total_ms": 16104,
    "seconds": 16.32,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos23",
@@ -391,7 +425,8 @@
    "prompt_ms": 11222,
    "total_ms": 18177,
    "seconds": 18.38,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos24",
@@ -405,7 +440,8 @@
    "prompt_ms": 9384,
    "total_ms": 16603,
    "seconds": 16.81,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos25",
@@ -419,7 +455,8 @@
    "prompt_ms": 10294,
    "total_ms": 17520,
    "seconds": 17.72,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos26",
@@ -433,7 +470,8 @@
    "prompt_ms": 15958,
    "total_ms": 23163,
    "seconds": 23.37,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos27",
@@ -447,7 +485,8 @@
    "prompt_ms": 36052,
    "total_ms": 43105,
    "seconds": 43.31,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos28",
@@ -461,7 +500,8 @@
    "prompt_ms": 10453,
    "total_ms": 18180,
    "seconds": 18.39,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos42",
@@ -475,7 +515,8 @@
    "prompt_ms": 9969,
    "total_ms": 17317,
    "seconds": 17.52,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos43",
@@ -489,7 +530,8 @@
    "prompt_ms": 9700,
    "total_ms": 16931,
    "seconds": 17.13,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos44",
@@ -503,7 +545,8 @@
    "prompt_ms": 8977,
    "total_ms": 16439,
    "seconds": 16.63,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos29",
@@ -517,7 +560,8 @@
    "prompt_ms": 12439,
    "total_ms": 19691,
    "seconds": 19.89,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos30",
@@ -531,7 +575,8 @@
    "prompt_ms": 10297,
    "total_ms": 17525,
    "seconds": 17.72,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos31",
@@ -545,7 +590,8 @@
    "prompt_ms": 10895,
    "total_ms": 18484,
    "seconds": 18.69,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos32",
@@ -559,7 +605,8 @@
    "prompt_ms": 11413,
    "total_ms": 18739,
    "seconds": 18.94,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos33",
@@ -573,7 +620,8 @@
    "prompt_ms": 29899,
    "total_ms": 37464,
    "seconds": 37.67,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos34",
@@ -587,7 +635,8 @@
    "prompt_ms": 35287,
    "total_ms": 42736,
    "seconds": 42.94,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos35",
@@ -601,7 +650,8 @@
    "prompt_ms": 13369,
    "total_ms": 20827,
    "seconds": 21.03,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos36",
@@ -615,7 +665,8 @@
    "prompt_ms": 12524,
    "total_ms": 19722,
    "seconds": 19.92,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos37",
@@ -629,7 +680,8 @@
    "prompt_ms": 10016,
    "total_ms": 17221,
    "seconds": 17.42,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos38",
@@ -643,7 +695,8 @@
    "prompt_ms": 13141,
    "total_ms": 20519,
    "seconds": 20.72,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos39",
@@ -657,7 +710,8 @@
    "prompt_ms": 13014,
    "total_ms": 20134,
    "seconds": 20.34,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos40",
@@ -671,7 +725,8 @@
    "prompt_ms": 12307,
    "total_ms": 19390,
    "seconds": 19.59,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos41",
@@ -685,7 +740,16 @@
    "prompt_ms": 12994,
    "total_ms": 20195,
    "seconds": 20.4,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   }
- ]
+ ],
+ "re_ask_num_predict": 1024,
+ "extended": {
+  "harness": "bench/harness.py 0.3.0",
+  "date": "2026-12-04T07:22:59+00:00",
+  "re_asked": [
+   "tos03"
+  ]
+ }
 }

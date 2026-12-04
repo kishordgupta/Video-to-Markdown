@@ -40,11 +40,11 @@
  "source_sha256": "efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f",
  "summary": {
   "n": 44,
-  "correct": 23,
-  "accuracy": 0.5227272727272727,
+  "correct": 28,
+  "accuracy": 0.6363636363636364,
   "ci95": [
-   0.379,
-   0.662
+   0.489,
+   0.762
   ],
   "temporal": {
    "n": 13,
@@ -57,14 +57,18 @@
   },
   "non_temporal": {
    "n": 31,
-   "correct": 17,
-   "accuracy": 0.5483870967741935,
+   "correct": 22,
+   "accuracy": 0.7096774193548387,
    "ci95": [
-    0.378,
-    0.708
+    0.534,
+    0.839
    ]
   },
-  "unparsed": 8,
+  "abstained": 2,
+  "cut_off": 0,
+  "unparsed": 0,
+  "guess_adjusted": 28.5,
+  "re_asked": 8,
   "prompt_tokens_first": 1972,
   "prompt_tokens_later_median": 1966,
   "seconds_total": 162.9,
@@ -83,7 +87,8 @@
    "prompt_ms": 36864,
    "total_ms": 39052,
    "seconds": 39.07,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos02",
@@ -97,7 +102,8 @@
    "prompt_ms": 1830,
    "total_ms": 2436,
    "seconds": 2.46,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos03",
@@ -111,7 +117,8 @@
    "prompt_ms": 1888,
    "total_ms": 2492,
    "seconds": 2.51,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos04",
@@ -125,7 +132,8 @@
    "prompt_ms": 1821,
    "total_ms": 2554,
    "seconds": 2.59,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos05",
@@ -139,7 +147,8 @@
    "prompt_ms": 1767,
    "total_ms": 2411,
    "seconds": 2.45,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos06",
@@ -153,7 +162,8 @@
    "prompt_ms": 1722,
    "total_ms": 2359,
    "seconds": 2.38,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos07",
@@ -167,7 +177,8 @@
    "prompt_ms": 1819,
    "total_ms": 2427,
    "seconds": 2.45,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos08",
@@ -181,7 +192,8 @@
    "prompt_ms": 1816,
    "total_ms": 2338,
    "seconds": 2.36,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos09",
@@ -195,21 +207,29 @@
    "prompt_ms": 1824,
    "total_ms": 2457,
    "seconds": 2.48,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos10",
    "temporal": false,
    "answer": "C",
-   "pred": null,
-   "correct": false,
-   "reply": "The provided frames do not show a bridge scene with large magenta letters across buildings.",
+   "pred": "C",
+   "correct": true,
+   "reply": "The provided frames do not show a bridge scene with large magenta letters across buildings. However, based on the options provided and the context of the film \"Tears of Steel\" (which these frames are from), the correct answer is not visible in the provided images. But looking at the options and the frames, frame 4 shows \"40 YEARS LATER\" in white/light blue, not magenta. Since the question asks for what is written in large magenta letters during the bridge scene (a scene not explicitly captured in these stills but part of the movie), the correct answer is:\n\nC",
    "prompt_tokens": 1982,
-   "output_tokens": 16,
+   "output_tokens": 121,
    "prompt_ms": 2459,
    "total_ms": 4737,
    "seconds": 4.76,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 50.61
+   },
+   "read_as": "last line"
   },
   {
    "id": "tos11",
@@ -223,21 +243,29 @@
    "prompt_ms": 1824,
    "total_ms": 2455,
    "seconds": 2.48,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos12",
    "temporal": false,
    "answer": "A",
-   "pred": null,
-   "correct": false,
-   "reply": "The provided frames do not show a red holographic panel with any of the listed words",
+   "pred": "A",
+   "correct": true,
+   "reply": "The provided frames do not show a red holographic panel with any of the listed words. However, based on the visual context of the \"Tears of Steel\" short film, the word that appears on the red holographic panel in the control-room scenes is \"ERROR!!!\".\n\nA",
    "prompt_tokens": 1966,
-   "output_tokens": 16,
+   "output_tokens": 58,
    "prompt_ms": 1837,
    "total_ms": 4050,
    "seconds": 4.07,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 9.01
+   },
+   "read_as": "last line"
   },
   {
    "id": "tos13",
@@ -251,7 +279,8 @@
    "prompt_ms": 1822,
    "total_ms": 2390,
    "seconds": 2.41,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos14",
@@ -265,49 +294,71 @@
    "prompt_ms": 1878,
    "total_ms": 2439,
    "seconds": 2.46,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos15",
    "temporal": false,
    "answer": "D",
-   "pred": null,
-   "correct": false,
-   "reply": "The provided frames do not contain the credits for the writer and director. However,",
+   "pred": "D",
+   "correct": true,
+   "reply": "The provided frames do not contain the credits for the writer and director. However, based on the context of the film \"Tears of Steel\" shown in the frames, the correct answer is D.\n\nAnswer: D",
    "prompt_tokens": 1961,
-   "output_tokens": 16,
+   "output_tokens": 45,
    "prompt_ms": 1900,
    "total_ms": 4291,
    "seconds": 4.31,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 7.41
+   },
+   "read_as": "stated"
   },
   {
    "id": "tos16",
    "temporal": false,
    "answer": "B",
-   "pred": null,
-   "correct": false,
-   "reply": "Based on the provided frames, the credits are not visible in the images. However",
+   "pred": "B",
+   "correct": true,
+   "reply": "Based on the provided frames, the credits are not visible in the images. However, the \"Tears of Steel\" project is famously known as the first open-movie project created entirely using **Blender**.\n\nB",
    "prompt_tokens": 1954,
-   "output_tokens": 16,
+   "output_tokens": 45,
    "prompt_ms": 1788,
    "total_ms": 4103,
    "seconds": 4.13,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 7.17
+   },
+   "read_as": "last line"
   },
   {
    "id": "tos17",
    "temporal": false,
    "answer": "A",
-   "pred": null,
-   "correct": false,
-   "reply": "The provided frames do not show the end of the credits where a license would be",
+   "pred": "A",
+   "correct": true,
+   "reply": "The provided frames do not show the end of the credits where a license would be named. However, based on the context of \"the Mango Open Movie project\" (Tears of Steel), the film was released under a Creative Commons license.\n\nA",
    "prompt_tokens": 1964,
-   "output_tokens": 16,
+   "output_tokens": 51,
    "prompt_ms": 1829,
    "total_ms": 4131,
    "seconds": 4.15,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 8.35
+   },
+   "read_as": "last line"
   },
   {
    "id": "tos18",
@@ -321,7 +372,8 @@
    "prompt_ms": 1874,
    "total_ms": 2450,
    "seconds": 2.47,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos19",
@@ -335,7 +387,8 @@
    "prompt_ms": 1822,
    "total_ms": 2441,
    "seconds": 2.46,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos20",
@@ -349,7 +402,8 @@
    "prompt_ms": 1803,
    "total_ms": 2420,
    "seconds": 2.44,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos21",
@@ -363,7 +417,8 @@
    "prompt_ms": 1824,
    "total_ms": 2498,
    "seconds": 2.52,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos22",
@@ -371,13 +426,20 @@
    "answer": "A",
    "pred": null,
    "correct": false,
-   "reply": "The provided frames do not show a car parked in the street behind the young man",
+   "reply": "The provided frames do not show a car parked in the street behind the young man on the bridge. Therefore, the question cannot be answered based on the visual information provided. However, since a choice must be made from the options provided and no car is visible in the relevant frame (Frame 18), this question is unanswerable.\n\nIf forced to choose based on the provided options without visual evidence, there is no correct answer. But since the prompt requires a letter:\n\nNone of the options are supported by the images.",
    "prompt_tokens": 1958,
-   "output_tokens": 16,
+   "output_tokens": 108,
    "prompt_ms": 1772,
    "total_ms": 4063,
    "seconds": 4.08,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 15.11
+   },
+   "read_as": "abstain"
   },
   {
    "id": "tos23",
@@ -391,7 +453,8 @@
    "prompt_ms": 1812,
    "total_ms": 2363,
    "seconds": 2.39,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos24",
@@ -405,7 +468,8 @@
    "prompt_ms": 1776,
    "total_ms": 2388,
    "seconds": 2.41,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos25",
@@ -419,7 +483,8 @@
    "prompt_ms": 1838,
    "total_ms": 2459,
    "seconds": 2.48,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos26",
@@ -433,7 +498,8 @@
    "prompt_ms": 1830,
    "total_ms": 2410,
    "seconds": 2.43,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos27",
@@ -447,7 +513,8 @@
    "prompt_ms": 1802,
    "total_ms": 2391,
    "seconds": 2.41,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos28",
@@ -461,7 +528,8 @@
    "prompt_ms": 1742,
    "total_ms": 2352,
    "seconds": 2.37,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos42",
@@ -475,7 +543,8 @@
    "prompt_ms": 1753,
    "total_ms": 2470,
    "seconds": 2.49,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos43",
@@ -489,7 +558,8 @@
    "prompt_ms": 1767,
    "total_ms": 2362,
    "seconds": 2.38,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos44",
@@ -503,7 +573,8 @@
    "prompt_ms": 1704,
    "total_ms": 2293,
    "seconds": 2.32,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos29",
@@ -517,7 +588,8 @@
    "prompt_ms": 1947,
    "total_ms": 2578,
    "seconds": 2.6,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos30",
@@ -531,7 +603,8 @@
    "prompt_ms": 1805,
    "total_ms": 2382,
    "seconds": 2.4,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos31",
@@ -545,7 +618,8 @@
    "prompt_ms": 1765,
    "total_ms": 2366,
    "seconds": 2.39,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos32",
@@ -559,21 +633,29 @@
    "prompt_ms": 1878,
    "total_ms": 2511,
    "seconds": 2.53,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos33",
    "temporal": true,
    "answer": "C",
-   "pred": null,
+   "pred": "D",
    "correct": false,
-   "reply": "The provided frames do not contain a \"MEMORY OVERWRITE\" readout. However,",
+   "reply": "The provided frames do not contain a \"MEMORY OVERWRITE\" readout. However, based on the context of the film *Tears of Steel* (which these frames are from), the second memory overwrite readout typically reaches completion.\n\nD",
    "prompt_tokens": 1986,
-   "output_tokens": 16,
+   "output_tokens": 48,
    "prompt_ms": 2787,
    "total_ms": 5164,
    "seconds": 5.19,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 8.82
+   },
+   "read_as": "last line"
   },
   {
    "id": "tos34",
@@ -587,7 +669,8 @@
    "prompt_ms": 1856,
    "total_ms": 2484,
    "seconds": 2.51,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos35",
@@ -601,7 +684,8 @@
    "prompt_ms": 1892,
    "total_ms": 2503,
    "seconds": 2.52,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos36",
@@ -615,7 +699,8 @@
    "prompt_ms": 1881,
    "total_ms": 2427,
    "seconds": 2.45,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos37",
@@ -629,7 +714,8 @@
    "prompt_ms": 1824,
    "total_ms": 2446,
    "seconds": 2.47,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos38",
@@ -643,7 +729,8 @@
    "prompt_ms": 1936,
    "total_ms": 2574,
    "seconds": 2.61,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos39",
@@ -651,13 +738,20 @@
    "answer": "D",
    "pred": null,
    "correct": false,
-   "reply": "The provided frames do not show a newspaper or a pipe organ. However, based",
+   "reply": "The provided frames do not show a newspaper or a pipe organ. However, based on the visual evidence:\n- The brain on a plate appears in frame 5 (0:45.3).\n- The other items mentioned are not present in the provided frames.\n\nSince the question asks for the order they first appear and only the brain is visible in the sequence, and typically these items appear in the full film \"Tears of Steel\" in a specific order, but based *strictly* on the provided frames, the question cannot be answered. However, if forced to choose from the options based on the sequence of the film these frames are from: the brain appears early, followed by other sci-fi elements.\n\nLooking at the options and the frames:\nFrame 5: Brain on a plate.\nThe other items are not in the frames.\n\nIf we assume the question refers to the full video from which these frames were taken:\nThe brain appears at 0:45.3.\nThe newspaper and pipe organ appear later in the narrative.\n\nBased on the options provided and the sequence of the movie \"Tears of Steel\":\nThe brain appears first.\n\nD. Brain, newspaper, organ",
    "prompt_tokens": 1979,
-   "output_tokens": 16,
+   "output_tokens": 251,
    "prompt_ms": 1933,
    "total_ms": 4141,
    "seconds": 4.17,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 32.28
+   },
+   "read_as": "abstain"
   },
   {
    "id": "tos40",
@@ -671,7 +765,8 @@
    "prompt_ms": 4778,
    "total_ms": 5406,
    "seconds": 5.43,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos41",
@@ -685,7 +780,23 @@
    "prompt_ms": 1907,
    "total_ms": 2451,
    "seconds": 2.47,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   }
- ]
+ ],
+ "re_ask_num_predict": 1024,
+ "extended": {
+  "harness": "bench/harness.py 0.3.0",
+  "date": "2026-12-04T00:12:35+00:00",
+  "re_asked": [
+   "tos10",
+   "tos12",
+   "tos15",
+   "tos16",
+   "tos17",
+   "tos22",
+   "tos33",
+   "tos39"
+  ]
+ }
 }

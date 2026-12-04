@@ -40,11 +40,11 @@
  "source_sha256": "efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f",
  "summary": {
   "n": 44,
-  "correct": 37,
-  "accuracy": 0.8409090909090909,
+  "correct": 38,
+  "accuracy": 0.8636363636363636,
   "ci95": [
-   0.706,
-   0.921
+   0.733,
+   0.936
   ],
   "temporal": {
    "n": 13,
@@ -57,14 +57,18 @@
   },
   "non_temporal": {
    "n": 31,
-   "correct": 29,
-   "accuracy": 0.9354838709677419,
+   "correct": 30,
+   "accuracy": 0.967741935483871,
    "ci95": [
-    0.793,
-    0.982
+    0.838,
+    0.994
    ]
   },
-  "unparsed": 1,
+  "abstained": 0,
+  "cut_off": 0,
+  "unparsed": 0,
+  "guess_adjusted": 38.0,
+  "re_asked": 1,
   "prompt_tokens_first": 14119,
   "prompt_tokens_later_median": 14113,
   "seconds_total": 720.5,
@@ -83,7 +87,8 @@
    "prompt_ms": 397329,
    "total_ms": 402894,
    "seconds": 403.06,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos02",
@@ -97,7 +102,8 @@
    "prompt_ms": 3211,
    "total_ms": 6996,
    "seconds": 7.18,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos03",
@@ -111,7 +117,8 @@
    "prompt_ms": 3358,
    "total_ms": 6913,
    "seconds": 7.15,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos04",
@@ -125,7 +132,8 @@
    "prompt_ms": 3020,
    "total_ms": 6692,
    "seconds": 6.89,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos05",
@@ -139,7 +147,8 @@
    "prompt_ms": 2960,
    "total_ms": 6392,
    "seconds": 6.57,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos06",
@@ -153,7 +162,8 @@
    "prompt_ms": 2636,
    "total_ms": 5966,
    "seconds": 6.15,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos07",
@@ -167,7 +177,8 @@
    "prompt_ms": 2797,
    "total_ms": 6266,
    "seconds": 6.45,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos08",
@@ -181,7 +192,8 @@
    "prompt_ms": 2982,
    "total_ms": 6372,
    "seconds": 6.55,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos09",
@@ -195,7 +207,8 @@
    "prompt_ms": 3009,
    "total_ms": 6379,
    "seconds": 6.61,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos10",
@@ -209,7 +222,8 @@
    "prompt_ms": 4691,
    "total_ms": 8064,
    "seconds": 8.24,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos11",
@@ -223,7 +237,8 @@
    "prompt_ms": 3025,
    "total_ms": 6629,
    "seconds": 6.81,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos12",
@@ -237,7 +252,8 @@
    "prompt_ms": 3003,
    "total_ms": 6574,
    "seconds": 6.75,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos13",
@@ -251,7 +267,8 @@
    "prompt_ms": 3004,
    "total_ms": 6376,
    "seconds": 6.62,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos14",
@@ -265,21 +282,29 @@
    "prompt_ms": 3080,
    "total_ms": 6613,
    "seconds": 6.78,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos15",
    "temporal": false,
    "answer": "D",
-   "pred": null,
-   "correct": false,
-   "reply": "The provided frames do not contain the credits for the writer and director. However,",
+   "pred": "D",
+   "correct": true,
+   "reply": "The provided frames do not contain the credits for the writer and director. However, based on the context of the film \"Tears of Steel\" (which is clearly identified in the frames), the writer and director is Ian Hubert.\n\nD",
    "prompt_tokens": 14108,
-   "output_tokens": 16,
+   "output_tokens": 49,
    "prompt_ms": 2970,
    "total_ms": 8106,
    "seconds": 8.27,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 427.24
+   },
+   "read_as": "last line"
   },
   {
    "id": "tos16",
@@ -293,7 +318,8 @@
    "prompt_ms": 2742,
    "total_ms": 6073,
    "seconds": 6.32,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos17",
@@ -307,7 +333,8 @@
    "prompt_ms": 3049,
    "total_ms": 6380,
    "seconds": 6.62,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos18",
@@ -321,7 +348,8 @@
    "prompt_ms": 3558,
    "total_ms": 8697,
    "seconds": 8.98,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos19",
@@ -335,7 +363,8 @@
    "prompt_ms": 3319,
    "total_ms": 6977,
    "seconds": 7.25,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos20",
@@ -349,7 +378,8 @@
    "prompt_ms": 2968,
    "total_ms": 6566,
    "seconds": 6.9,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos21",
@@ -363,7 +393,8 @@
    "prompt_ms": 3044,
    "total_ms": 6463,
    "seconds": 6.63,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos22",
@@ -377,7 +408,8 @@
    "prompt_ms": 2739,
    "total_ms": 6161,
    "seconds": 6.33,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos23",
@@ -391,7 +423,8 @@
    "prompt_ms": 3056,
    "total_ms": 6584,
    "seconds": 6.83,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos24",
@@ -405,7 +438,8 @@
    "prompt_ms": 3079,
    "total_ms": 6522,
    "seconds": 6.81,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos25",
@@ -419,7 +453,8 @@
    "prompt_ms": 3057,
    "total_ms": 6740,
    "seconds": 6.96,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos26",
@@ -433,7 +468,8 @@
    "prompt_ms": 3115,
    "total_ms": 6594,
    "seconds": 6.81,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos27",
@@ -447,7 +483,8 @@
    "prompt_ms": 2993,
    "total_ms": 6691,
    "seconds": 6.89,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos28",
@@ -461,7 +498,8 @@
    "prompt_ms": 2883,
    "total_ms": 6701,
    "seconds": 6.88,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos42",
@@ -475,7 +513,8 @@
    "prompt_ms": 2787,
    "total_ms": 6601,
    "seconds": 6.78,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos43",
@@ -489,7 +528,8 @@
    "prompt_ms": 4520,
    "total_ms": 8237,
    "seconds": 8.42,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos44",
@@ -503,7 +543,8 @@
    "prompt_ms": 4623,
    "total_ms": 8900,
    "seconds": 9.14,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos29",
@@ -517,7 +558,8 @@
    "prompt_ms": 9476,
    "total_ms": 14481,
    "seconds": 14.69,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos30",
@@ -531,7 +573,8 @@
    "prompt_ms": 3383,
    "total_ms": 7427,
    "seconds": 7.66,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos31",
@@ -545,7 +588,8 @@
    "prompt_ms": 5092,
    "total_ms": 8582,
    "seconds": 8.82,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos32",
@@ -559,7 +603,8 @@
    "prompt_ms": 3135,
    "total_ms": 6423,
    "seconds": 6.67,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos33",
@@ -573,7 +618,8 @@
    "prompt_ms": 7939,
    "total_ms": 11455,
    "seconds": 11.64,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos34",
@@ -587,7 +633,8 @@
    "prompt_ms": 3120,
    "total_ms": 6590,
    "seconds": 6.77,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos35",
@@ -601,7 +648,8 @@
    "prompt_ms": 3335,
    "total_ms": 6766,
    "seconds": 6.95,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos36",
@@ -615,7 +663,8 @@
    "prompt_ms": 3273,
    "total_ms": 6706,
    "seconds": 6.89,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos37",
@@ -629,7 +678,8 @@
    "prompt_ms": 3093,
    "total_ms": 6815,
    "seconds": 7.0,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos38",
@@ -643,7 +693,8 @@
    "prompt_ms": 3449,
    "total_ms": 7085,
    "seconds": 7.29,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos39",
@@ -657,7 +708,8 @@
    "prompt_ms": 3447,
    "total_ms": 7079,
    "seconds": 7.33,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos40",
@@ -671,7 +723,8 @@
    "prompt_ms": 3375,
    "total_ms": 6907,
    "seconds": 7.15,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos41",
@@ -685,7 +738,16 @@
    "prompt_ms": 3386,
    "total_ms": 6816,
    "seconds": 7.04,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   }
- ]
+ ],
+ "re_ask_num_predict": 1024,
+ "extended": {
+  "harness": "bench/harness.py 0.3.0",
+  "date": "2026-12-04T02:18:51+00:00",
+  "re_asked": [
+   "tos15"
+  ]
+ }
 }

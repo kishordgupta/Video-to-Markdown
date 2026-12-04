@@ -26,7 +26,7 @@ speech-to-text yet. `docs/handoff.md` has the numbers.
 | [`bench/harness.py`](bench/harness.py) | Question harness: asks an Ollama vision model multiple-choice questions from a bundle's frames, scores them, and compares paired runs |
 | [`bench/screen.py`](bench/screen.py) | Finds questions a model can answer without the video: asks each blind under four option rotations, then keeps only the questions no screening model answers |
 | [`bench/questions/`](bench/questions/) | The question sets: 44 for Tears of Steel, 41 for a Linux screencast, 30 for a whiteboard lecture, 15 for the synthetic clip, each marked temporal or not; and the leak-screened `*-q2` sets (67, 50, 34) with the pools they were selected from |
-| [`bench/results/`](bench/results/) | Result files from the runs reported in `docs/handoff.md`, with every model reply |
+| [`bench/results/`](bench/results/), [`bench/results-q2/`](bench/results-q2/) | Result files from the runs reported in `docs/handoff.md`, with every model reply, on the first and the leak-screened question sets |
 | [`docs/handoff.md`](docs/handoff.md) | Current state, machines, results so far and next steps |
 | [`docs/report-summary.md`](docs/report-summary.md) | Two-page summary: findings, gap, design, plan, risks |
 | [`docs/prior-work.md`](docs/prior-work.md) | Survey of prior studies and tools, with links and a gap analysis |
@@ -51,6 +51,7 @@ The question harness needs the same Ollama server as the model layer:
 ```
 bench/harness.py run out/ bench/questions/tos.json -o bench/results/my-run.json --model gemma4:e4b
 bench/harness.py run --no-frames bench/questions/tos.json -o bench/results/control.json --model gemma4:e4b
+bench/harness.py extend bench/results/my-run.json --re-ask 1024   # ask cut-off replies of a stored run again
 bench/harness.py report bench/results/*.json        # accuracy table and paired McNemar tests
 bench/screen.py run POOL.json -o SCREEN.json --model gemma4:e4b      # blind, four option rotations
 bench/screen.py select POOL.json SCREEN-*.json -o QUESTIONS.json     # drop what models answer blind
@@ -59,6 +60,12 @@ bench/screen.py select POOL.json SCREEN-*.json -o QUESTIONS.json     # drop what
 It sends every kept frame with its time, then one question at a time, so a server that
 caches the prompt prefix answers each question after the first in about a second. The
 result file records the model, its digest, every reply, and the bundle's hash.
+
+A reply gets 64 tokens. One that uses them all without a letter at its start (a model
+that explains before it answers) is asked again with 1024; `extend` does the same for a
+stored result file. The report counts the replies that name no letter as abstained
+(the model declines), cut off or unparsed, and gives a guess-adjusted score that credits
+each of them with the quarter a guess would have earned.
 
 The optional model layer needs a running [Ollama](https://ollama.com) server with a
 vision-capable model (tested with `qwen3.5:2b` and `gemma4:e4b`):

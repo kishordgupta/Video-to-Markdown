@@ -6,6 +6,7 @@ answer, not by pixels.
 
     bench/harness.py run BUNDLE QUESTIONS.json -o RESULT.json --model qwen3.5:9b
     bench/harness.py run --no-frames QUESTIONS.json -o RESULT.json --model qwen3.5:9b
+    bench/harness.py extend RESULT.json --re-ask 1024
     bench/harness.py report RESULT.json [RESULT.json ...]
 
 `run` sends every kept frame of the bundle, in time order, with each frame's time, then
@@ -18,6 +19,25 @@ without any picture: that measures what the model knows or guesses without the v
 non-temporal questions, and compares runs that answered the same questions with the same
 model by McNemar's exact test (paired, two-sided).
 
+A reply is read in this order: a letter at its start ("C", "(C)", "C. PROBLEM 2"); else
+a letter alone on its last line; else the last stated answer ("the answer is C",
+"correct option: C"); else a final "option C" at its very end. A reply with none of these
+is "cut off" when it reached the reply budget, an abstention when the model stopped by
+itself and said the frames do not show the answer ("cannot", "do not show", "none of the
+options", ...), and unparsed otherwise. All three score as wrong; the report also gives a
+guess-adjusted score that counts each of them as a quarter right.
+
+The reply budget is small (`--num-predict`, default 64), because most replies are one
+letter. A reply that reaches it without a letter at its start is asked again at once with
+`--re-ask` tokens (default 1024). Decoding is greedy, so the longer reply nearly always
+begins with the shorter one, and a reply that starts with a letter keeps that letter
+however long it would run: the run reads every reply as a single run with the larger
+budget would. Greedy decoding is not bit-exact across calls, though: a near-tie between
+two tokens can go the other way, and the result then keeps the first reply and where the
+two part. `extend` does the same afterwards for a stored result file.
+`report` reads every stored reply again with the current rules, so runs made by older
+versions are scored the same way, and says when that changes a stored answer.
+
 Standard library only. Needs an Ollama server with a vision model. Everything a model
 writes stays in the result file, with the model's name and digest; nothing here touches
 the deterministic bundle.
@@ -29,6 +49,7 @@ import base64
 import hashlib
 import json
 import math
+import os
 import re
 import statistics
 import sys
@@ -39,7 +60,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import model_layer  # noqa: E402
 
-VERSION = "0.1.0"
+VERSION = "0.3.0"
 LETTERS = "ABCD"
 
 PREAMBLE_FRAMES = (
@@ -52,7 +73,21 @@ PREAMBLE_NONE = (
     "from what you know, or guess. Reply with the letter of the best option and nothing "
     "else.\n\n")
 
-LETTER = re.compile(r"(?<![A-Za-z])([A-D])(?![A-Za-z])")
+# A letter at the very start of the reply, after any punctuation or markup.
+START = re.compile(r"^\W*([A-D])(?![A-Za-z])")
+# "... so the director of photography is Joris Kerbosch.\n\nB": a letter alone on the last line.
+LAST = re.compile(r"\n[ \t]*[(*]*([A-D])[)*.]*\s*$")
+# "the answer is C", "correct option: C", "best choice would be (C)": the last one counts.
+STATED = re.compile(r"(?i:\b(?:answer|option|choice))\s*(?:(?i:is|would be)\s*:?|:)\s*[(*]*([A-D])(?![A-Za-z])")
+# "... which matches option C." at the very end of the reply.
+FINAL = re.compile(r"(?i:\b(?:answer|option|choice))\s*[(*]*([A-D])[)*]*\s*[.!]?\s*$")
+# A reply that declines: the model says it cannot see or tell the answer.
+ABSTAIN = re.compile(
+    r"(?i)\b(?:cannot|can't|can not|unable|impossible|not possible|sorry|"
+    r"(?:do|does) not (?:have access|contain|show|include|appear)|"
+    r"not (?:visible|shown|listed|explicitly listed|enough|clear|determinable)|"
+    r"no (?:visual )?(?:evidence|information)|insufficient|"
+    r"none of the (?:provided |given |listed )?options)")
 
 
 def clock(ms: int) -> str:
@@ -64,9 +99,44 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def parse_reply(text: str) -> tuple[str | None, str]:
+    """The letter a reply chooses, and how it was read: "letter", "last line", "stated",
+    "final", "abstain" (no letter, and the reply declines) or "none"."""
+    t = text.strip()
+    m = START.match(t)
+    if m:
+        return m.group(1), "letter"
+    m = LAST.search(t)
+    if m:
+        return m.group(1), "last line"
+    found = STATED.findall(t)
+    if found:
+        return found[-1], "stated"
+    m = FINAL.search(t)
+    if m:
+        return m.group(1), "final"
+    if ABSTAIN.search(t):
+        return None, "abstain"
+    return None, "none"
+
+
 def parse_letter(text: str) -> str | None:
-    m = LETTER.search(text.strip())
-    return m.group(1) if m else None
+    return parse_reply(text)[0]
+
+
+def read_reply(text: str, done_reason: str | None) -> tuple[str | None, str]:
+    """parse_reply, except that a reply with no answer that reached the reply budget is
+    "cut off", whatever it says."""
+    pred, how = parse_reply(text)
+    if pred is None and done_reason == "length":
+        how = "cut off"
+    return pred, how
+
+
+def needs_more(text: str, done_reason: str | None) -> bool:
+    """A reply that reached the budget can still change its answer, unless it starts with
+    a letter."""
+    return done_reason == "length" and parse_reply(text)[1] != "letter"
 
 
 def question_block(q: dict) -> str:
@@ -112,6 +182,53 @@ def load_bundle(bundle: Path) -> tuple[dict, list[str], str]:
     return manifest, images, "Frame times: " + times + "."
 
 
+def prompt_parts(qset: dict, bundle: Path | None) -> tuple[str, list[str], dict]:
+    """The text before each question, the images, and what the result records about the
+    bundle."""
+    dur = clock(int(qset["duration_s"]) * 1000)
+    if bundle is None:
+        return PREAMBLE_NONE.format(dur=dur), [], {"bundle": None}
+    manifest, images, times = load_bundle(bundle)
+    est = manifest.get("token_estimate") or {}
+    info = {
+        "bundle": str(bundle),
+        "bundle_sha256": manifest["bundle_sha256"],
+        "converter": manifest["converter"],
+        "selection": manifest.get("selection", "threshold"),
+        "max_frames": manifest["settings"]["max_frames"],
+        "frames": len(images),
+        "frame_size": manifest["output_size"],
+        "image_tokens_claude": est.get("image_tokens_if_all_opened"),
+        "source_sha256": manifest["source"]["sha256"],
+    }
+    if qset.get("source_sha256") and qset["source_sha256"] != manifest["source"]["sha256"]:
+        print("warning: the questions were written for a different video file "
+              f"({qset['source_sha256'][:12]} vs {manifest['source']['sha256'][:12]})",
+              file=sys.stderr)
+    return PREAMBLE_FRAMES.format(n=len(images), dur=dur, times=times), images, info
+
+
+def ask_again(host: str, model: str, prompt: str, images: list[str], options: dict,
+              timeout: float, first: dict, re_ask: int) -> dict:
+    """Ask once more with a larger budget a question whose reply reached the first one.
+    Returns the new reply and a record of the re-ask."""
+    t0 = time.monotonic()
+    r = chat(host, model, prompt, images, {**options, "num_predict": re_ask}, timeout)
+    same = r["text"].startswith(first["text"])
+    r["re_asked"] = {
+        "num_predict": re_ask,
+        "first_output_tokens": first["output_tokens"],
+        "starts_with_first": same,
+        "seconds": round(time.monotonic() - t0, 2),
+    }
+    if not same:
+        # Greedy decoding is not bit-exact across calls: a near-tie between two tokens can
+        # go the other way. Keep the first reply and where the two part.
+        r["re_asked"]["diverges_at_char"] = len(os.path.commonprefix([r["text"], first["text"]]))
+        r["re_asked"]["first_reply"] = first["text"]
+    return r
+
+
 def run(args: argparse.Namespace) -> int:
     qpath = Path(args.questions)
     qset = json.loads(qpath.read_text(encoding="utf-8"))
@@ -121,32 +238,8 @@ def run(args: argparse.Namespace) -> int:
         questions = [q for q in questions if q["id"] in wanted]
     if args.limit:
         questions = questions[: args.limit]
-    dur = clock(int(qset["duration_s"]) * 1000)
-
-    bundle_info: dict = {"bundle": None}
-    images: list[str] = []
-    if args.no_frames:
-        preamble = PREAMBLE_NONE.format(dur=dur)
-    else:
-        bundle = Path(args.bundle)
-        manifest, images, times = load_bundle(bundle)
-        preamble = PREAMBLE_FRAMES.format(n=len(images), dur=dur, times=times)
-        est = manifest.get("token_estimate") or {}
-        bundle_info = {
-            "bundle": str(bundle),
-            "bundle_sha256": manifest["bundle_sha256"],
-            "converter": manifest["converter"],
-            "selection": manifest.get("selection", "threshold"),
-            "max_frames": manifest["settings"]["max_frames"],
-            "frames": len(images),
-            "frame_size": manifest["output_size"],
-            "image_tokens_claude": est.get("image_tokens_if_all_opened"),
-            "source_sha256": manifest["source"]["sha256"],
-        }
-        if qset.get("source_sha256") and qset["source_sha256"] != manifest["source"]["sha256"]:
-            print("warning: the questions were written for a different video file "
-                  f"({qset['source_sha256'][:12]} vs {manifest['source']['sha256'][:12]})",
-                  file=sys.stderr)
+    preamble, images, bundle_info = prompt_parts(
+        qset, None if args.no_frames else Path(args.bundle))
 
     if args.dry_run:
         print(preamble + question_block(questions[0]))
@@ -161,19 +254,28 @@ def run(args: argparse.Namespace) -> int:
         prompt = preamble + question_block(q)
         t0 = time.monotonic()
         r = chat(args.host, args.model, prompt, images, options, args.timeout)
-        seconds = round(time.monotonic() - t0, 2)
-        pred = parse_letter(r["text"])
-        ok = pred == q["answer"]
         if k == 1 and r["prompt_tokens"] and r["prompt_tokens"] >= args.num_ctx * 95 // 100:
             raise SystemExit(f"prompt used {r['prompt_tokens']} of {args.num_ctx} context "
                              "tokens: the server may have dropped frames. Raise --num-ctx.")
-        results.append({
+        if args.re_ask > args.num_predict and needs_more(r["text"], r["done_reason"]):
+            r = ask_again(args.host, args.model, prompt, images, options, args.timeout,
+                          r, args.re_ask)
+            if not r["re_asked"]["starts_with_first"]:
+                print(f"warning: {q['id']}: the longer reply does not begin with the "
+                      "shorter one", file=sys.stderr)
+        seconds = round(time.monotonic() - t0, 2)
+        pred, how = read_reply(r["text"], r["done_reason"])
+        ok = pred == q["answer"]
+        row = {
             "id": q["id"], "temporal": bool(q["temporal"]), "answer": q["answer"],
-            "pred": pred, "correct": ok, "reply": r["text"],
+            "pred": pred, "read_as": how, "correct": ok, "reply": r["text"],
             "prompt_tokens": r["prompt_tokens"], "output_tokens": r["output_tokens"],
             "prompt_ms": r["prompt_ms"], "total_ms": r["total_ms"], "seconds": seconds,
             "done_reason": r["done_reason"],
-        })
+        }
+        if "re_asked" in r:
+            row["re_asked"] = r["re_asked"]
+        results.append(row)
         if not args.quiet:
             mark = "ok " if ok else ("?? " if pred is None else "x  ")
             print(f"{mark}{q['id']} {pred or '-'}/{q['answer']} {seconds:6.1f}s "
@@ -187,6 +289,7 @@ def run(args: argparse.Namespace) -> int:
         "finished": finished.isoformat(timespec="seconds"),
         "model": record,
         "options": options,
+        "re_ask_num_predict": args.re_ask if args.re_ask > args.num_predict else None,
         "questions_file": str(qpath),
         "questions_sha256": sha256_file(qpath),
         "video": qset.get("video"),
@@ -195,15 +298,76 @@ def run(args: argparse.Namespace) -> int:
         "summary": summarise(results),
         "results": results,
     }
-    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n",
-                              encoding="utf-8")
+    write_result(Path(args.out), out)
+    return 0
+
+
+def extend(args: argparse.Namespace) -> int:
+    """Ask again, with a larger budget, the questions of a stored run whose reply reached
+    the run's budget without a letter at its start. The questions file, the bundle and
+    the model build must be the ones the run used. A longer reply that does not begin with
+    the stored one stops the run with nothing written, unless --keep-divergent is given;
+    then it is kept, with the stored reply and the point where the two part."""
+    path = Path(args.result)
+    d = json.loads(path.read_text(encoding="utf-8"))
+    qpath = Path(args.questions or d["questions_file"])
+    if sha256_file(qpath) != d["questions_sha256"]:
+        raise SystemExit(f"{qpath} is not the questions file {path} was run on")
+    qset = json.loads(qpath.read_text(encoding="utf-8"))
+    by_id = {q["id"]: q for q in qset["questions"]}
+    bundle = Path(args.bundle or d["bundle"]) if d.get("bundle") else None
+    preamble, images, info = prompt_parts(qset, bundle)
+    if bundle is not None and info["bundle_sha256"] != d["bundle_sha256"]:
+        raise SystemExit(f"{bundle} is not the bundle {path} was run on")
+    model = d["model"]["name"]
+    if model_layer.model_record(args.host, model).get("digest") != d["model"].get("digest"):
+        raise SystemExit(f"the server's {model} is not the build {path} was run with")
+    options = d["options"]
+    todo = [r for r in d["results"] if needs_more(r["reply"], r.get("done_reason"))
+            and r.get("re_asked", {}).get("num_predict", 0) < args.re_ask]
+    if args.re_ask <= options["num_predict"]:
+        raise SystemExit(f"--re-ask must exceed the run's budget of {options['num_predict']}")
+    for r in todo:
+        prompt = preamble + question_block(by_id[r["id"]])
+        first = {"text": r["reply"], "output_tokens": r["output_tokens"]}
+        n = ask_again(args.host, model, prompt, images, options, args.timeout, first,
+                      args.re_ask)
+        if not n["re_asked"]["starts_with_first"]:
+            msg = (f"{path}: {r['id']}: the longer reply does not begin with the stored one "
+                   f"(they part at character {n['re_asked']['diverges_at_char']})")
+            if not args.keep_divergent:
+                raise SystemExit(f"{msg}; nothing written (see --keep-divergent).\n"
+                                 f"stored: {r['reply']!r}\nnew:    {n['text']!r}")
+            print(f"warning: {msg}; kept", file=sys.stderr)
+        r["reply"], r["output_tokens"], r["done_reason"] = (
+            n["text"], n["output_tokens"], n["done_reason"])
+        r["re_asked"] = n["re_asked"]
+        r["pred"], r["read_as"] = read_reply(r["reply"], r["done_reason"])
+        r["correct"] = r["pred"] == r["answer"]
+        if not args.quiet:
+            print(f"{r['id']} {r['pred'] or '-'}/{r['answer']} {r['read_as']} "
+                  f"out {n['output_tokens']} {n['re_asked']['seconds']:.1f}s", file=sys.stderr)
+    d["re_ask_num_predict"] = args.re_ask
+    d["extended"] = {"harness": f"bench/harness.py {VERSION}",
+                     "date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                     "re_asked": [r["id"] for r in todo]}
+    for r in d["results"]:          # read every reply with the current rules
+        r["pred"], r["read_as"] = read_reply(r["reply"], r.get("done_reason"))
+        r["correct"] = r["pred"] == r["answer"]
+    d["summary"] = summarise(d["results"])
+    write_result(Path(args.out) if args.out else path, d)
+    return 0
+
+
+def write_result(path: Path, out: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     s = out["summary"]
-    print(f"{args.out}: {s['correct']}/{s['n']} correct ({s['accuracy']:.0%}); "
+    print(f"{path}: {s['correct']}/{s['n']} correct ({s['accuracy']:.0%}); "
           f"temporal {s['temporal']['correct']}/{s['temporal']['n']}, "
           f"non-temporal {s['non_temporal']['correct']}/{s['non_temporal']['n']}; "
-          f"{s['unparsed']} unparsed; {s['seconds_total']:.0f} s")
-    return 0
+          f"{s['abstained']} abstained, {s['cut_off']} cut off, {s['unparsed']} unparsed; "
+          f"{s['seconds_total']:.0f} s")
 
 
 def summarise(results: list[dict]) -> dict:
@@ -213,11 +377,17 @@ def summarise(results: list[dict]) -> dict:
         return {"n": n, "correct": k, "accuracy": k / n if n else None,
                 "ci95": [round(lo, 3), round(hi, 3)]}
     tokens = [r["prompt_tokens"] for r in results if r["prompt_tokens"]]
+    unanswered = sum(r["pred"] is None for r in results)
     return {
         **part(results),
         "temporal": part([r for r in results if r["temporal"]]),
         "non_temporal": part([r for r in results if not r["temporal"]]),
-        "unparsed": sum(r["pred"] is None for r in results),
+        "abstained": sum(r.get("read_as") == "abstain" for r in results),
+        "cut_off": sum(r.get("read_as") == "cut off" for r in results),
+        "unparsed": sum(r["pred"] is None and r.get("read_as") not in ("abstain", "cut off")
+                        for r in results),
+        "guess_adjusted": sum(r["correct"] for r in results) + unanswered / 4,
+        "re_asked": sum("re_asked" in r for r in results),
         "prompt_tokens_first": tokens[0] if tokens else None,
         "prompt_tokens_later_median": int(statistics.median(tokens[1:])) if len(tokens) > 1 else None,
         "seconds_total": round(sum(r["seconds"] for r in results), 1),
@@ -258,24 +428,72 @@ def fmt(part: dict) -> str:
     return f"{part['correct']}/{part['n']} {part['accuracy']:.0%} [{lo:.0%}-{hi:.0%}]"
 
 
+def rescore(d: dict) -> list[str]:
+    """Read every reply of a run again with the current rules; return the ids whose
+    stored answer changes."""
+    changed = []
+    for r in d["results"]:
+        pred, how = read_reply(r["reply"], r.get("done_reason"))
+        if pred != r["pred"]:
+            changed.append(r["id"])
+        r["pred"], r["read_as"], r["correct"] = pred, how, pred == r["answer"]
+    d["summary"] = summarise(d["results"])
+    return changed
+
+
 def report(args: argparse.Namespace) -> int:
-    runs = []
+    runs, notes, short, unmatched = [], [], [], []
     for p in args.results:
         d = json.loads(Path(p).read_text(encoding="utf-8"))
         d["_file"] = p
+        changed = rescore(d)
+        if changed:
+            notes.append(f"{p}: {', '.join(changed)}")
+        open_ = [r["id"] for r in d["results"]
+                 if "re_asked" not in r and needs_more(r["reply"], r.get("done_reason"))]
+        if open_:
+            short.append(f"{p}: {', '.join(open_)}")
+        bad = [f"{r['id']} (from character {r['re_asked'].get('diverges_at_char', '?')})"
+               for r in d["results"]
+               if r.get("re_asked") and not r["re_asked"]["starts_with_first"]]
+        if bad:
+            unmatched.append(f"{p}: {', '.join(bad)}")
         runs.append(d)
+    if notes:
+        print("Answers read differently from the stored ones (scored here by the current "
+              "rules): " + "; ".join(notes) + "\n")
+    if short:
+        print("Replies that reached the budget without a letter at their start and were not "
+              "asked again, so their answer could still change (see `extend`): "
+              + "; ".join(short) + "\n")
+    if unmatched:
+        print("Re-asked replies that do not begin with the first reply (decoding is not "
+              "bit-exact across calls; the longer reply is scored): "
+              + "; ".join(unmatched) + "\n")
     runs.sort(key=lambda d: (d["model"]["name"], d.get("questions_file", ""),
                              d.get("frames") or 0, d.get("selection") or ""))
-    print("| Model | Questions | Selection | Frames | Image tokens | All | Temporal | Non-temporal | Unparsed | s/question |")
-    print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+    print("| Model | Questions | Selection | Frames | Image tokens | All | Guess-adjusted | "
+          "Temporal | Non-temporal | Abstained | Cut off | Unparsed | Reply budget | s/question |")
+    print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
     for d in runs:
         s = d["summary"]
         sel = d.get("selection") or "no frames"
         toks = d.get("image_tokens_claude")
+        budget = str(d["options"].get("num_predict"))
+        if d.get("re_ask_num_predict"):
+            budget += f" → {d['re_ask_num_predict']} ({s['re_asked']})"
+        ga = s["guess_adjusted"]
         print(f"| {d['model']['name']} | {Path(d['questions_file']).stem} | {sel} | "
               f"{d.get('frames') or 0} | {toks if toks is not None else 0:,} | "
-              f"{fmt(s)} | {fmt(s['temporal'])} | {fmt(s['non_temporal'])} | "
-              f"{s['unparsed']} | {s['seconds_per_question_median']} |")
+              f"{fmt(s)} | {ga:g} {ga / s['n']:.0%} | {fmt(s['temporal'])} | "
+              f"{fmt(s['non_temporal'])} | {s['abstained']} | {s['cut_off']} | "
+              f"{s['unparsed']} | {budget} | {s['seconds_per_question_median']} |")
+    print()
+    print("Guess-adjusted counts each reply with no answer as a quarter right, what a guess "
+          "among four options scores on average. Abstained: the model stopped without "
+          "choosing and said the frames do not show the answer. Cut off: the reply reached "
+          "the budget without choosing. Reply budget a → b (k): k replies reached a tokens "
+          "without a letter at their start and were asked again with b.")
 
     if args.matrix:
         # One row per question, one column per run: which runs got it right.
@@ -347,7 +565,11 @@ def main(argv=None) -> int:
     r.add_argument("--no-frames", action="store_true", help="ask without any picture (control)")
     r.add_argument("--seed", type=int, default=0)
     r.add_argument("--num-ctx", type=int, default=32768, help="context window to request (default 32768)")
-    r.add_argument("--num-predict", type=int, default=16)
+    r.add_argument("--num-predict", type=int, default=64,
+                   help="reply budget in tokens (default 64; 0.1.0 used 16)")
+    r.add_argument("--re-ask", type=int, default=1024,
+                   help="ask again with this budget when a reply reaches --num-predict "
+                        "without a letter at its start (default 1024; 0 never)")
     r.add_argument("--timeout", type=float, default=3600,
                    help="seconds to wait for one reply; the first one reads every frame "
                         "(default 3600)")
@@ -355,6 +577,19 @@ def main(argv=None) -> int:
     r.add_argument("--ids", default="", help="comma-separated question ids to ask")
     r.add_argument("--dry-run", action="store_true", help="print the first prompt and stop")
     r.add_argument("-q", "--quiet", action="store_true")
+    e = sub.add_parser("extend", help="re-ask, with a larger budget, the stored replies "
+                       "that reached the budget without a letter at their start")
+    e.add_argument("result", help="result file to extend (rewritten unless -o is given)")
+    e.add_argument("-o", "--out", help="write here instead")
+    e.add_argument("--re-ask", type=int, default=1024, help="the larger budget (default 1024)")
+    e.add_argument("--keep-divergent", action="store_true",
+                   help="keep a longer reply that does not begin with the stored one, and "
+                        "record where they part, instead of stopping")
+    e.add_argument("--bundle", help="bundle directory, if not where the result says")
+    e.add_argument("--questions", help="questions file, if not where the result says")
+    e.add_argument("--host", default="http://localhost:11434")
+    e.add_argument("--timeout", type=float, default=7200)
+    e.add_argument("-q", "--quiet", action="store_true")
     p = sub.add_parser("report", help="tabulate result files and compare paired runs")
     p.add_argument("results", nargs="+")
     p.add_argument("--all-pairs", action="store_true",
@@ -370,6 +605,8 @@ def main(argv=None) -> int:
         elif not args.bundle:
             ap.error("a bundle directory is required unless --no-frames is given")
         return run(args)
+    if args.cmd == "extend":
+        return extend(args)
     return report(args)
 
 

@@ -54,7 +54,11 @@
     0.371
    ]
   },
-  "unparsed": 1,
+  "abstained": 1,
+  "cut_off": 0,
+  "unparsed": 0,
+  "guess_adjusted": 6.25,
+  "re_asked": 1,
   "prompt_tokens_first": 111,
   "prompt_tokens_later_median": 107,
   "seconds_total": 19.5,
@@ -73,7 +77,8 @@
    "prompt_ms": 271,
    "total_ms": 9069,
    "seconds": 9.07,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz03",
@@ -87,7 +92,8 @@
    "prompt_ms": 240,
    "total_ms": 292,
    "seconds": 0.29,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz04",
@@ -101,7 +107,8 @@
    "prompt_ms": 259,
    "total_ms": 309,
    "seconds": 0.31,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz05",
@@ -115,7 +122,8 @@
    "prompt_ms": 223,
    "total_ms": 274,
    "seconds": 0.28,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz06",
@@ -129,7 +137,8 @@
    "prompt_ms": 304,
    "total_ms": 356,
    "seconds": 0.36,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz07",
@@ -143,7 +152,8 @@
    "prompt_ms": 258,
    "total_ms": 312,
    "seconds": 0.31,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz08",
@@ -157,7 +167,8 @@
    "prompt_ms": 329,
    "total_ms": 381,
    "seconds": 0.38,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz09",
@@ -171,7 +182,8 @@
    "prompt_ms": 253,
    "total_ms": 318,
    "seconds": 0.32,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz10",
@@ -185,7 +197,8 @@
    "prompt_ms": 227,
    "total_ms": 280,
    "seconds": 0.28,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz11",
@@ -199,7 +212,8 @@
    "prompt_ms": 256,
    "total_ms": 305,
    "seconds": 0.31,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz13",
@@ -213,7 +227,8 @@
    "prompt_ms": 258,
    "total_ms": 320,
    "seconds": 0.32,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz15",
@@ -227,7 +242,8 @@
    "prompt_ms": 214,
    "total_ms": 267,
    "seconds": 0.27,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz16",
@@ -241,7 +257,8 @@
    "prompt_ms": 260,
    "total_ms": 306,
    "seconds": 0.31,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz18",
@@ -255,7 +272,8 @@
    "prompt_ms": 226,
    "total_ms": 277,
    "seconds": 0.28,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz21",
@@ -269,7 +287,8 @@
    "prompt_ms": 252,
    "total_ms": 297,
    "seconds": 0.3,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz22",
@@ -283,7 +302,8 @@
    "prompt_ms": 221,
    "total_ms": 278,
    "seconds": 0.28,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz23",
@@ -297,7 +317,8 @@
    "prompt_ms": 249,
    "total_ms": 295,
    "seconds": 0.3,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz24",
@@ -311,7 +332,8 @@
    "prompt_ms": 252,
    "total_ms": 309,
    "seconds": 0.31,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz26",
@@ -325,7 +347,8 @@
    "prompt_ms": 255,
    "total_ms": 313,
    "seconds": 0.32,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz28",
@@ -339,7 +362,8 @@
    "prompt_ms": 246,
    "total_ms": 299,
    "seconds": 0.3,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz29",
@@ -353,7 +377,8 @@
    "prompt_ms": 287,
    "total_ms": 332,
    "seconds": 0.33,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "uz30",
@@ -367,7 +392,8 @@
    "prompt_ms": 245,
    "total_ms": 293,
    "seconds": 0.29,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un01",
@@ -381,7 +407,8 @@
    "prompt_ms": 228,
    "total_ms": 270,
    "seconds": 0.27,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un04",
@@ -395,7 +422,8 @@
    "prompt_ms": 226,
    "total_ms": 268,
    "seconds": 0.27,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un05",
@@ -409,7 +437,8 @@
    "prompt_ms": 227,
    "total_ms": 270,
    "seconds": 0.27,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un06",
@@ -423,7 +452,8 @@
    "prompt_ms": 250,
    "total_ms": 296,
    "seconds": 0.3,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un08",
@@ -437,7 +467,8 @@
    "prompt_ms": 221,
    "total_ms": 279,
    "seconds": 0.28,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un10",
@@ -451,7 +482,8 @@
    "prompt_ms": 230,
    "total_ms": 282,
    "seconds": 0.28,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un12",
@@ -465,7 +497,8 @@
    "prompt_ms": 255,
    "total_ms": 306,
    "seconds": 0.31,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un13",
@@ -479,7 +512,8 @@
    "prompt_ms": 226,
    "total_ms": 283,
    "seconds": 0.29,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un14",
@@ -487,13 +521,20 @@
    "answer": "C",
    "pred": null,
    "correct": false,
-   "reply": "I do not have access to the video you are referring to, so I cannot",
+   "reply": "I do not have access to the video you are referring to, so I cannot tell you the color of the instructor's shirt.",
    "prompt_tokens": 93,
-   "output_tokens": 16,
+   "output_tokens": 28,
    "prompt_ms": 226,
    "total_ms": 771,
    "seconds": 0.77,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 1.24
+   },
+   "read_as": "abstain"
   },
   {
    "id": "un16",
@@ -507,7 +548,8 @@
    "prompt_ms": 256,
    "total_ms": 298,
    "seconds": 0.3,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un18",
@@ -521,7 +563,8 @@
    "prompt_ms": 248,
    "total_ms": 299,
    "seconds": 0.3,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "un23",
@@ -535,7 +578,16 @@
    "prompt_ms": 254,
    "total_ms": 305,
    "seconds": 0.31,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   }
- ]
+ ],
+ "re_ask_num_predict": 1024,
+ "extended": {
+  "harness": "bench/harness.py 0.3.0",
+  "date": "2026-12-03T23:44:31+00:00",
+  "re_asked": [
+   "un14"
+  ]
+ }
 }

@@ -40,11 +40,11 @@
  "source_sha256": "efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f",
  "summary": {
   "n": 44,
-  "correct": 34,
-  "accuracy": 0.7727272727272727,
+  "correct": 36,
+  "accuracy": 0.8181818181818182,
   "ci95": [
-   0.63,
-   0.872
+   0.68,
+   0.905
   ],
   "temporal": {
    "n": 13,
@@ -57,14 +57,18 @@
   },
   "non_temporal": {
    "n": 31,
-   "correct": 25,
-   "accuracy": 0.8064516129032258,
+   "correct": 27,
+   "accuracy": 0.8709677419354839,
    "ci95": [
-    0.637,
-    0.908
+    0.711,
+    0.949
    ]
   },
-  "unparsed": 4,
+  "abstained": 1,
+  "cut_off": 0,
+  "unparsed": 0,
+  "guess_adjusted": 36.25,
+  "re_asked": 4,
   "prompt_tokens_first": 5605,
   "prompt_tokens_later_median": 5599,
   "seconds_total": 294.8,
@@ -83,7 +87,8 @@
    "prompt_ms": 119882,
    "total_ms": 123091,
    "seconds": 123.18,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos02",
@@ -97,7 +102,8 @@
    "prompt_ms": 2084,
    "total_ms": 3633,
    "seconds": 3.7,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos03",
@@ -111,7 +117,8 @@
    "prompt_ms": 2134,
    "total_ms": 3695,
    "seconds": 3.76,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos04",
@@ -125,7 +132,8 @@
    "prompt_ms": 2009,
    "total_ms": 3620,
    "seconds": 3.69,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos05",
@@ -139,7 +147,8 @@
    "prompt_ms": 1970,
    "total_ms": 4007,
    "seconds": 4.07,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos06",
@@ -147,13 +156,20 @@
    "answer": "C",
    "pred": null,
    "correct": false,
-   "reply": "I am sorry, but the provided frames do not contain any images of a newspaper",
+   "reply": "I am sorry, but the provided frames do not contain any images of a newspaper or a headline. Therefore, I cannot answer the question based on the visual information provided.",
    "prompt_tokens": 5586,
-   "output_tokens": 16,
+   "output_tokens": 35,
    "prompt_ms": 1887,
    "total_ms": 5142,
    "seconds": 5.21,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 126.69
+   },
+   "read_as": "abstain"
   },
   {
    "id": "tos07",
@@ -167,7 +183,8 @@
    "prompt_ms": 1955,
    "total_ms": 3431,
    "seconds": 3.5,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos08",
@@ -181,7 +198,8 @@
    "prompt_ms": 1989,
    "total_ms": 3604,
    "seconds": 3.67,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos09",
@@ -195,7 +213,8 @@
    "prompt_ms": 2002,
    "total_ms": 3967,
    "seconds": 4.03,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos10",
@@ -209,7 +228,8 @@
    "prompt_ms": 3094,
    "total_ms": 4583,
    "seconds": 4.65,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos11",
@@ -223,21 +243,29 @@
    "prompt_ms": 2075,
    "total_ms": 3646,
    "seconds": 3.71,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos12",
    "temporal": false,
    "answer": "A",
-   "pred": null,
-   "correct": false,
-   "reply": "The provided frames do not show a red holographic panel with any of the words listed",
+   "pred": "A",
+   "correct": true,
+   "reply": "The provided frames do not show a red holographic panel with any of the words listed in the options. However, looking at the holographic interfaces in frames 7, 8, and 9, there is a blue/cyan holographic panel that says \"SIMULATION READY\". None of the options A, B, C, or D appear in the provided images.\n\nBased on the options provided and the visual evidence, there is no correct answer visible in the frames. However, if forced to choose from the options based on typical sci-fi tropes or hidden details not immediately obvious, the question may be flawed or referring to a frame not clearly legible. Re-examining the frames, no red panel with those specific words is present.\n\nSince I must provide a letter and the options are not visible, I cannot accurately answer. But if this is a test of a specific scene, and based on the provided images, the answer is not there.\n\nWait, looking closer at frame 7, there is a holographic display. It says \"SIMULATION READY\". There are no red panels with \"ERROR!!!\", \"DONE\", \"PAUSED\", or \"REWIND\".\n\nGiven the constraints, I cannot find the answer in the images.\n\nAnswer: A",
    "prompt_tokens": 5599,
-   "output_tokens": 16,
+   "output_tokens": 254,
    "prompt_ms": 1960,
    "total_ms": 5260,
    "seconds": 5.33,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 35.59
+   },
+   "read_as": "stated"
   },
   {
    "id": "tos13",
@@ -251,7 +279,8 @@
    "prompt_ms": 1990,
    "total_ms": 3564,
    "seconds": 3.69,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos14",
@@ -265,21 +294,29 @@
    "prompt_ms": 2615,
    "total_ms": 4280,
    "seconds": 4.41,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos15",
    "temporal": false,
    "answer": "D",
-   "pred": null,
-   "correct": false,
-   "reply": "The provided frames do not contain the names of the writer and director. However,",
+   "pred": "D",
+   "correct": true,
+   "reply": "The provided frames do not contain the names of the writer and director. However, based on the credits shown in the frames, Joris Kerbosch is the Director of Photography and Joram Letwory is responsible for Music and Sound. None of the options provided are explicitly listed as the writer and director in the visible frames.\n\nAssuming the question refers to the known creators of the film \"Tears of Steel\" (which is the title shown in frame 11), the writer and director is Ian Hubert.\n\nD",
    "prompt_tokens": 5594,
-   "output_tokens": 16,
+   "output_tokens": 106,
    "prompt_ms": 3219,
    "total_ms": 6480,
    "seconds": 6.62,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 17.07
+   },
+   "read_as": "last line"
   },
   {
    "id": "tos16",
@@ -293,7 +330,8 @@
    "prompt_ms": 2352,
    "total_ms": 3864,
    "seconds": 3.94,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos17",
@@ -307,7 +345,8 @@
    "prompt_ms": 1929,
    "total_ms": 3354,
    "seconds": 3.46,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos18",
@@ -321,7 +360,8 @@
    "prompt_ms": 2266,
    "total_ms": 3760,
    "seconds": 3.83,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos19",
@@ -335,7 +375,8 @@
    "prompt_ms": 2347,
    "total_ms": 3765,
    "seconds": 3.83,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos20",
@@ -349,7 +390,8 @@
    "prompt_ms": 2470,
    "total_ms": 4021,
    "seconds": 4.14,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos21",
@@ -363,7 +405,8 @@
    "prompt_ms": 2230,
    "total_ms": 3805,
    "seconds": 3.94,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos22",
@@ -377,7 +420,8 @@
    "prompt_ms": 2635,
    "total_ms": 4124,
    "seconds": 4.19,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos23",
@@ -391,7 +435,8 @@
    "prompt_ms": 2277,
    "total_ms": 3820,
    "seconds": 3.89,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos24",
@@ -405,7 +450,8 @@
    "prompt_ms": 1974,
    "total_ms": 3392,
    "seconds": 3.46,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos25",
@@ -419,7 +465,8 @@
    "prompt_ms": 2027,
    "total_ms": 3704,
    "seconds": 3.77,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos26",
@@ -433,7 +480,8 @@
    "prompt_ms": 2017,
    "total_ms": 3911,
    "seconds": 3.98,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos27",
@@ -447,7 +495,8 @@
    "prompt_ms": 1966,
    "total_ms": 3396,
    "seconds": 3.46,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos28",
@@ -461,7 +510,8 @@
    "prompt_ms": 1919,
    "total_ms": 3436,
    "seconds": 3.5,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos42",
@@ -475,7 +525,8 @@
    "prompt_ms": 1929,
    "total_ms": 3410,
    "seconds": 3.48,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos43",
@@ -489,7 +540,8 @@
    "prompt_ms": 1962,
    "total_ms": 3451,
    "seconds": 3.52,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos44",
@@ -503,7 +555,8 @@
    "prompt_ms": 1921,
    "total_ms": 3277,
    "seconds": 3.34,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos29",
@@ -517,7 +570,8 @@
    "prompt_ms": 2267,
    "total_ms": 3835,
    "seconds": 3.9,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos30",
@@ -531,7 +585,8 @@
    "prompt_ms": 2052,
    "total_ms": 3607,
    "seconds": 3.67,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos31",
@@ -545,7 +600,8 @@
    "prompt_ms": 1980,
    "total_ms": 3601,
    "seconds": 3.67,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos32",
@@ -559,7 +615,8 @@
    "prompt_ms": 2188,
    "total_ms": 3787,
    "seconds": 3.86,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos33",
@@ -573,7 +630,8 @@
    "prompt_ms": 3543,
    "total_ms": 5016,
    "seconds": 5.08,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos34",
@@ -587,7 +645,8 @@
    "prompt_ms": 2048,
    "total_ms": 3657,
    "seconds": 3.72,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos35",
@@ -601,7 +660,8 @@
    "prompt_ms": 2204,
    "total_ms": 3685,
    "seconds": 3.75,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos36",
@@ -615,7 +675,8 @@
    "prompt_ms": 2214,
    "total_ms": 3711,
    "seconds": 3.78,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos37",
@@ -629,7 +690,8 @@
    "prompt_ms": 2018,
    "total_ms": 3502,
    "seconds": 3.57,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos38",
@@ -643,21 +705,29 @@
    "prompt_ms": 2185,
    "total_ms": 3698,
    "seconds": 3.77,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos39",
    "temporal": true,
    "answer": "D",
-   "pred": null,
+   "pred": "B",
    "correct": false,
-   "reply": "The brain on a plate first appears in frame 8 (0:51",
+   "reply": "The brain on a plate first appears in frame 8 (0:51.3). The newspaper is not clearly visible in these frames, but the pipe organ (the large industrial machinery/structures) appears as early as frame 2 (0:09.8). However, looking closer at the frames, the \"pipe organ\" likely refers to the large industrial structures seen in the beginning. The brain appears at 0:51.3. The newspaper is not present in the provided frames. Re-evaluating the options and frames: the industrial structures (organ-like) are in frames 2-5, the brain is in frame 8. Since the newspaper is not visible, this question may be flawed or referring to a detail not captured. However, based on the sequence of the brain and the industrial structures: Organ -> Brain. Only option B starts with Organ.\n\nB",
    "prompt_tokens": 5612,
-   "output_tokens": 16,
+   "output_tokens": 184,
    "prompt_ms": 2164,
    "total_ms": 5464,
    "seconds": 5.53,
-   "done_reason": "length"
+   "done_reason": "stop",
+   "re_asked": {
+    "num_predict": 1024,
+    "first_output_tokens": 16,
+    "starts_with_first": true,
+    "seconds": 27.28
+   },
+   "read_as": "last line"
   },
   {
    "id": "tos40",
@@ -671,7 +741,8 @@
    "prompt_ms": 2107,
    "total_ms": 3565,
    "seconds": 3.64,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   },
   {
    "id": "tos41",
@@ -685,7 +756,19 @@
    "prompt_ms": 2344,
    "total_ms": 3874,
    "seconds": 3.94,
-   "done_reason": "stop"
+   "done_reason": "stop",
+   "read_as": "letter"
   }
- ]
+ ],
+ "re_ask_num_predict": 1024,
+ "extended": {
+  "harness": "bench/harness.py 0.3.0",
+  "date": "2026-12-04T00:45:51+00:00",
+  "re_asked": [
+   "tos06",
+   "tos12",
+   "tos15",
+   "tos39"
+  ]
+ }
 }
