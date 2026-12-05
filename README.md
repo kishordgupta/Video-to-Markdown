@@ -53,13 +53,15 @@ bench/harness.py run out/ bench/questions/tos.json -o bench/results/my-run.json 
 bench/harness.py run --no-frames bench/questions/tos.json -o bench/results/control.json --model gemma4:e4b
 bench/harness.py extend bench/results/my-run.json --re-ask 1024   # ask cut-off replies of a stored run again
 bench/harness.py report bench/results/*.json        # accuracy table and paired McNemar tests
+bench/harness.py compare my-run.json my-rerun.json  # answers that differ between unchanged reruns
 bench/screen.py run POOL.json -o SCREEN.json --model gemma4:e4b      # blind, four option rotations
 bench/screen.py select POOL.json SCREEN-*.json -o QUESTIONS.json     # drop what models answer blind
 ```
 
 It sends every kept frame with its time, then one question at a time, so a server that
 caches the prompt prefix answers each question after the first in about a second. The
-result file records the model, its digest, every reply, and the bundle's hash.
+result file records the model, its digest, every reply, the bundle's hash, and how much
+of the model the server held in GPU memory while it ran.
 
 A reply gets 64 tokens. One that uses them all without a letter at its start (a model
 that explains before it answers) is asked again with 1024; `extend` does the same for a

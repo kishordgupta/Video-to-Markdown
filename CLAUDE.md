@@ -39,6 +39,7 @@ python3 model_layer.py out/ --model qwen3.5:2b --summary   # optional model laye
 bench/harness.py run out/ bench/questions/tos.json -o bench/results/NAME.json --model gemma4:e4b
 bench/harness.py extend bench/results/NAME.json --re-ask 1024   # re-ask cut-off replies of a stored run
 bench/harness.py report bench/results/*.json               # accuracy table, paired tests
+bench/harness.py compare NAME.json NAME-r1.json            # what differs between unchanged reruns
 bench/screen.py run POOL.json -o SCREEN.json --model gemma4:e4b   # blind screen, 4 rotations
 bench/screen.py select POOL.json SCREEN-*.json -o SET.json         # keep what no model knows blind
 tools/make_synthetic_clip.sh out/synthetic.mp4             # reproducible 43 s test clip
@@ -55,8 +56,8 @@ request over about 170 MB of images (HTTP 413): for hundreds of frames convert w
 for mistral and its 622-frame bundle `--num-ctx 131072` for `gemma4:e4b`. Replies get 64
 tokens and one that uses them without a letter at its start is asked again at 1024;
 result files from harness 0.1.0 and 0.2.0 (16 and 64 tokens) were brought to the same
-footing with `extend`. Greedy decoding is not bit-exact across calls on the GPU server: a long
-re-asked reply can part from the stored one, and `extend` then needs `--keep-divergent`,
-which records where. Model inference and ffmpeg work run on the GPU server (see `docs/handoff.md`, "Machines"), never
+footing with `extend`. On the GPU server an unchanged rerun reproduces every reply (`compare`
+checks this), but a reply asked again in another prompt-cache state can part from the
+stored one; `extend` then needs `--keep-divergent`, which records where. Model inference and ffmpeg work run on the GPU server (see `docs/handoff.md`, "Machines"), never
 on the Mac. On the GPU server ffmpeg is in `~/.local/bin`, which non-interactive SSH commands do
 not have on PATH: prefix them with `export PATH=$HOME/.local/bin:$PATH`.

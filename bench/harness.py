@@ -8,6 +8,7 @@ answer, not by pixels.
     bench/harness.py run --no-frames QUESTIONS.json -o RESULT.json --model qwen3.5:9b
     bench/harness.py extend RESULT.json --re-ask 1024
     bench/harness.py report RESULT.json [RESULT.json ...]
+    bench/harness.py compare RESULT.json RERUN.json [RERUN.json ...]
 
 `run` sends every kept frame of the bundle, in time order, with each frame's time, then
 one question at a time with four lettered options, and keeps the model's reply. The
@@ -32,11 +33,20 @@ letter. A reply that reaches it without a letter at its start is asked again at 
 `--re-ask` tokens (default 1024). Decoding is greedy, so the longer reply nearly always
 begins with the shorter one, and a reply that starts with a letter keeps that letter
 however long it would run: the run reads every reply as a single run with the larger
-budget would. Greedy decoding is not bit-exact across calls, though: a near-tie between
-two tokens can go the other way, and the result then keeps the first reply and where the
-two part. `extend` does the same afterwards for a stored result file.
+budget would. Greedy decoding is not bit-exact across calls that meet the server's
+prompt cache in different states, though: a near-tie between two tokens can go the other
+way, and the result then keeps the first reply and where the two part. (An unchanged
+rerun, which meets the cache in the same states, reproduced every reply on the GPU server.) `extend` does the same afterwards for a stored result file.
 `report` reads every stored reply again with the current rules, so runs made by older
 versions are scored the same way, and says when that changes a stored answer.
+
+`compare` sets side by side runs that should be the same: a run and its unchanged reruns
+(same questions, bundle, model build and options). For every pair it counts the replies
+that are identical, that only run longer in one of them, and that part, and the answers
+that flip. A run records where the server held the model while it ran (`placement`: the
+model's size and how much of it sat in GPU memory, from Ollama's /api/ps, noted at the
+first question and again whenever it changes), and each reply the time the server spent
+loading the model for it (`load_ms`), so a reload in mid-run shows.
 
 Standard library only. Needs an Ollama server with a vision model. Everything a model
 writes stays in the result file, with the model's name and digest; nothing here touches
@@ -47,6 +57,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -60,7 +71,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import model_layer  # noqa: E402
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 LETTERS = "ABCD"
 
 PREAMBLE_FRAMES = (
@@ -168,8 +179,29 @@ def chat(host: str, model: str, prompt: str, images: list[str], options: dict,
         "output_tokens": r.get("eval_count"),
         "prompt_ms": (r.get("prompt_eval_duration") or 0) // 1_000_000,
         "total_ms": (r.get("total_duration") or 0) // 1_000_000,
+        "load_ms": (r.get("load_duration") or 0) // 1_000_000,
         "done_reason": r.get("done_reason"),
     }
+
+
+def placement(host: str, model: str) -> dict:
+    """Where the server holds the model now: its size in memory and how much of that is in
+    GPU memory (Ollama's /api/ps). The sizes are None when the model is not loaded."""
+    try:
+        loaded = model_layer.api(host, "/api/ps").get("models", [])
+    except RuntimeError:
+        loaded = []
+    m = next((m for m in loaded if model in (m.get("name"), m.get("model"))), {})
+    return {"size": m.get("size"), "size_vram": m.get("size_vram"),
+            "context_length": m.get("context_length")}
+
+
+def note_placement(log: list, host: str, model: str, qid: str) -> None:
+    """Add the model's placement to log, from question qid on, if it differs from the last
+    one noted."""
+    now = placement(host, model)
+    if not log or {k: v for k, v in log[-1].items() if k != "from"} != now:
+        log.append({"from": qid, **now})
 
 
 # ---------------------------------------------------------------- run
@@ -249,7 +281,7 @@ def run(args: argparse.Namespace) -> int:
     options = {"temperature": 0, "seed": args.seed, "num_predict": args.num_predict,
                "num_ctx": args.num_ctx}
     started = datetime.now(timezone.utc)
-    results = []
+    results, placements = [], []
     for k, q in enumerate(questions, 1):
         prompt = preamble + question_block(q)
         t0 = time.monotonic()
@@ -264,14 +296,15 @@ def run(args: argparse.Namespace) -> int:
                 print(f"warning: {q['id']}: the longer reply does not begin with the "
                       "shorter one", file=sys.stderr)
         seconds = round(time.monotonic() - t0, 2)
+        note_placement(placements, args.host, args.model, q["id"])
         pred, how = read_reply(r["text"], r["done_reason"])
         ok = pred == q["answer"]
         row = {
             "id": q["id"], "temporal": bool(q["temporal"]), "answer": q["answer"],
             "pred": pred, "read_as": how, "correct": ok, "reply": r["text"],
             "prompt_tokens": r["prompt_tokens"], "output_tokens": r["output_tokens"],
-            "prompt_ms": r["prompt_ms"], "total_ms": r["total_ms"], "seconds": seconds,
-            "done_reason": r["done_reason"],
+            "prompt_ms": r["prompt_ms"], "total_ms": r["total_ms"], "load_ms": r["load_ms"],
+            "seconds": seconds, "done_reason": r["done_reason"],
         }
         if "re_asked" in r:
             row["re_asked"] = r["re_asked"]
@@ -294,6 +327,7 @@ def run(args: argparse.Namespace) -> int:
         "questions_sha256": sha256_file(qpath),
         "video": qset.get("video"),
         "n_questions": len(results),
+        "placement": placements,
         **bundle_info,
         "summary": summarise(results),
         "results": results,
@@ -327,6 +361,7 @@ def extend(args: argparse.Namespace) -> int:
             and r.get("re_asked", {}).get("num_predict", 0) < args.re_ask]
     if args.re_ask <= options["num_predict"]:
         raise SystemExit(f"--re-ask must exceed the run's budget of {options['num_predict']}")
+    placements = []
     for r in todo:
         prompt = preamble + question_block(by_id[r["id"]])
         first = {"text": r["reply"], "output_tokens": r["output_tokens"]}
@@ -342,6 +377,7 @@ def extend(args: argparse.Namespace) -> int:
         r["reply"], r["output_tokens"], r["done_reason"] = (
             n["text"], n["output_tokens"], n["done_reason"])
         r["re_asked"] = n["re_asked"]
+        note_placement(placements, args.host, model, r["id"])
         r["pred"], r["read_as"] = read_reply(r["reply"], r["done_reason"])
         r["correct"] = r["pred"] == r["answer"]
         if not args.quiet:
@@ -350,7 +386,7 @@ def extend(args: argparse.Namespace) -> int:
     d["re_ask_num_predict"] = args.re_ask
     d["extended"] = {"harness": f"bench/harness.py {VERSION}",
                      "date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                     "re_asked": [r["id"] for r in todo]}
+                     "re_asked": [r["id"] for r in todo], "placement": placements}
     for r in d["results"]:          # read every reply with the current rules
         r["pred"], r["read_as"] = read_reply(r["reply"], r.get("done_reason"))
         r["correct"] = r["pred"] == r["answer"]
@@ -553,6 +589,75 @@ def report(args: argparse.Namespace) -> int:
 
 # ---------------------------------------------------------------- CLI
 
+# ---------------------------------------------------------------- compare
+
+def where(placements: list | None) -> str:
+    if placements is None:
+        return "placement not recorded"
+    parts = []
+    for p in placements:
+        if not p.get("size"):
+            parts.append(f"not loaded at {p['from']}")
+        else:
+            parts.append(f"{p['size_vram'] / 1e9:.1f} of {p['size'] / 1e9:.1f} GB on GPU "
+                         f"({100 * p['size_vram'] // p['size']}%) from {p['from']}")
+    return "; ".join(parts) or "placement not recorded"
+
+
+def compare(args: argparse.Namespace) -> int:
+    runs = []
+    for p in args.results:
+        d = json.loads(Path(p).read_text(encoding="utf-8"))
+        rescore(d)
+        runs.append((Path(p).name, d))
+    same_run = lambda d: (d["questions_sha256"], d.get("bundle_sha256"),
+                          d["model"]["name"], d["model"].get("digest"),
+                          json.dumps(d["options"], sort_keys=True))
+    first = same_run(runs[0][1])
+    for name, d in runs[1:]:
+        if same_run(d) != first:
+            raise SystemExit(f"{name} is not a rerun of {runs[0][0]}: the questions, bundle, "
+                             "model build or options differ")
+    for name, d in runs:
+        s = d["summary"]
+        print(f"{name}: {s['correct']}/{s['n']} right, started {d['started']}, "
+              f"{where(d.get('placement'))}")
+    flipped_total = compared_total = 0
+    for (na, a), (nb, b) in itertools.combinations(runs, 2):
+        ra = {r["id"]: r for r in a["results"]}
+        rb = {r["id"]: r for r in b["results"]}
+        ids = [i for i in ra if i in rb]
+        same = longer = 0
+        parted, flips = [], []
+        only_a = only_b = 0
+        for i in ids:
+            x, y = ra[i], rb[i]
+            if x["reply"] == y["reply"]:
+                same += 1
+            elif x["reply"].startswith(y["reply"]) or y["reply"].startswith(x["reply"]):
+                longer += 1
+            else:
+                parted.append((i, len(os.path.commonprefix([x["reply"], y["reply"]]))))
+            if x["pred"] != y["pred"]:
+                flips.append(f"{i} {x['pred'] or '-'}>{y['pred'] or '-'} "
+                             f"(answer {x['answer']}{', temporal' if x['temporal'] else ''})")
+            only_a += x["correct"] and not y["correct"]
+            only_b += y["correct"] and not x["correct"]
+        flipped_total += len(flips)
+        compared_total += len(ids)
+        at = ", ".join(f"{i} at {c}" for i, c in parted)
+        print(f"\n{na} vs {nb}: {len(ids)} questions")
+        print(f"  replies identical {same}, one only longer {longer}, parted {len(parted)}"
+              + (f" ({at})" if parted else ""))
+        print(f"  answers that differ {len(flips)}" + (": " + "; ".join(flips) if flips else ""))
+        print(f"  right only in the first {only_a}, only in the second {only_b} "
+              f"(McNemar p = {mcnemar_exact(only_a, only_b):.2f})")
+    if len(runs) > 2:
+        print(f"\nall pairs: {flipped_total} answers differ in {compared_total} "
+              "question-pairs")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Question harness for v2md bundles (Ollama)")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -596,6 +701,9 @@ def main(argv=None) -> int:
                    help="compare every pair of runs, not only those at the same frame budget")
     p.add_argument("--matrix", action="store_true",
                    help="also print, per question, which runs got it right")
+    c = sub.add_parser("compare", help="count the replies and answers that differ between "
+                       "a run and its unchanged reruns")
+    c.add_argument("results", nargs="+", help="result files: a run and its reruns")
     args = ap.parse_args(argv)
     if args.cmd == "run":
         if args.no_frames:
@@ -607,6 +715,10 @@ def main(argv=None) -> int:
         return run(args)
     if args.cmd == "extend":
         return extend(args)
+    if args.cmd == "compare":
+        if len(args.results) < 2:
+            ap.error("compare needs at least two result files")
+        return compare(args)
     return report(args)
 
 

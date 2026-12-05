@@ -1,7 +1,7 @@
-# Handoff: state of the project on 4 December 2026
+# Handoff: state of the project on 5 December 2026
 
 This file carries the context of the chat where the project started (27-28 November
-2026) and of the first Claude Code session that continued it (28 November to 4
+2026) and of the first Claude Code session that continued it (28 November to 5
 December).
 
 ## What the user asked for, in order
@@ -39,6 +39,8 @@ December).
     unanswered replies, so that gemma4:31b's refusals and mistral's cut-off
     explanations stop counting as plain wrong answers (done 4 December, with
     gemma4:31b's own q2 sweep).
+18. "Do that" (5 December): the next step on run-to-run noise of the model server
+    (done 5 December).
 
 
 ## What exists
@@ -50,11 +52,11 @@ December).
 | `docs/report-summary.md` | Two-page summary (also a Claude doc: https://claude.ai/artifact/RxC8yDpBZK7NMfMk3ktkf4) |
 | `v2md.py` | Deterministic layer, now **0.4.0**: three selection rules (`--rule threshold`, the default; `--rule equal-change`; `--rule uniform`, the clock-based baseline), a time limit on moving stretches, selection reason per frame. Identical output across thread counts on the GPU server, `verify` matches |
 | `tools/coverage.py` | Per-frame representation error of one or more bundles of the same video; a pixel-level proxy for how well the kept frames stand for the rest |
-| `bench/` | Question harness, now **0.3.0** (`harness.py run`, `extend` and `report`; replies that reach the budget without a letter are asked again at 1024 tokens, and the report counts abstained, cut-off and unparsed replies and gives a guess-adjusted score) and blind screen (`screen.py run` and `select`). First question sets for Tears of Steel (44), the synthetic clip (15), the Going Linux screencast (41) and the Unizor lecture (30), with 127 result files in `bench/results/`: four models on the film (gemma4:e4b, gemma3:12b, mistral-small3.2:24b, gemma4:31b) and three on the screencast and lecture, under three rules at 20, 60 and 150 frames, with no-frames controls, the synthetic clip, and 1 fps references (gemma4:e4b on all three videos, gemma4:31b on the film). Leak-screened q2 sets (`tos-q2` 67, `glsc-q2` 50, `unizor-q2` 34) with their pools, 12 screen files in `bench/screens/`, and 131 result files in `bench/results-q2/` (the same sweep on q2 with three models, and gemma4:31b's own sweep), with the 64-token check runs in `bench/results-q2/reply-budget/` |
+| `bench/` | Question harness, now **0.4.0** (`harness.py run`, `extend`, `report` and `compare`; replies that reach the budget without a letter are asked again at 1024 tokens, the report counts abstained, cut-off and unparsed replies and gives a guess-adjusted score, each run records how much of the model the server held in GPU memory, and `compare` counts what differs between a run and its unchanged reruns) and blind screen (`screen.py run` and `select`). First question sets for Tears of Steel (44), the synthetic clip (15), the Going Linux screencast (41) and the Unizor lecture (30), with 127 result files in `bench/results/`: four models on the film (gemma4:e4b, gemma3:12b, mistral-small3.2:24b, gemma4:31b) and three on the screencast and lecture, under three rules at 20, 60 and 150 frames, with no-frames controls, the synthetic clip, and 1 fps references (gemma4:e4b on all three videos, gemma4:31b on the film). Leak-screened q2 sets (`tos-q2` 67, `glsc-q2` 50, `unizor-q2` 34) with their pools, 12 screen files in `bench/screens/`, and 131 result files in `bench/results-q2/` (the same sweep on q2 with three models, and gemma4:31b's own sweep), with the 64-token check runs in `bench/results-q2/reply-budget/` and ten unchanged reruns in `bench/results-q2/rerun/` |
 | `model_layer.py` | Model-written layer over a bundle, through Ollama, now **0.1.1** (prompt no longer leaks the index into descriptions). Run on the synthetic clip and on Tears of Steel with two models |
 | `tools/make_synthetic_clip.sh` | Reproduces the 43-second synthetic test clip (five scenes, embedded subtitles) |
-| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds eighteen commits, the last being the q2 sets and their sweep; pushed 3 December |
-| Uncommitted | When this was written, on branch `feat/abstention`: harness 0.3.0, the gemma4:31b q2 sweep, the 45 result files whose cut-off replies were asked again, `bench/results-q2/reply-budget/`, and the reply-budget section of this file |
+| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds nineteen commits, the last being the reply budget and the refusal counts; pushed 4 December |
+| Uncommitted | When this was written, in the working tree of `main` (to be branched before committing): harness 0.4.0, the ten reruns in `bench/results-q2/rerun/`, the run-to-run noise section of this file, and the `compare` command in README and CLAUDE.md |
 | Copy on the GPU server | `~/agent-video-converter` on the GPU server, mirrored by rsync from the Mac; venv at `.venv`; runs under `~/v2md-runs/` |
 | Test video | Tears of Steel 720p (CC BY 3.0, Blender Foundation) at `~/v2md-runs/samples/tos/tears_of_steel_720p.mov` on the GPU server: 12:14, 1280x534, 24 fps, H.264 + MP3, no subtitle track, 372,178,639 bytes, SHA-256 `efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f` |
 | Test video 2 | Going Linux Screencast #009, "Installing and Using TestDisk" (Larry Bushey, 2015, CC BY 4.0), archive.org item `glsc009`, at `~/v2md-runs/samples/glsc/glsc009.mp4` on the GPU server: 11:59, 1280x720, 25 fps, H.264 + AAC, 111,524,242 bytes, SHA-256 `0861cb03d9aca2e4eb2e4cb1b679219c79685ddce59277c42f65388a0f9e1523` |
@@ -132,8 +134,12 @@ that Ollama splits even the 2B model between CPU and GPU, so answers take 1-3.5 
 - Refusals and cut-off replies are now counted apart from wrong answers (harness
   0.3.0). Asking the 118 replies that had been cut off again with 1024 tokens gained 52
   answers, most of them gemma4:31b's at 20 frames, and changed no verdict on the
-  rules. The model server does not reproduce greedy decoding exactly: 13 of the 118
-  longer replies part from the stored ones, 3 of them at the first token.
+  rules. 13 of the 118 longer replies part from the stored ones, 3 of them at the
+  first token.
+- The gaps are not server noise: ten unchanged reruns of five runs (three models)
+  reproduce every first reply and every answer, 1,005 paired answers with none
+  different. What the server does not reproduce is a reply asked again in another
+  cache state, which can turn a near-tie; how many answers sit on one is not measured.
 
 ## Design position (proposed, not all confirmed by the user)
 
@@ -925,9 +931,10 @@ should only lengthen a reply. Checked in two ways:
   a differently worded refusal (tos03). The Ollama build (0.40.14, binary dated 3
   November), the service (up since 23 November) and the model digest did not change
   between the runs, so the server does not reproduce greedy decoding exactly from call
-  to call. A likely cause, not checked, is that on the shared GPUs the part of the
-  model Ollama places on the CPU varies from load to load, which changes the arithmetic
-  enough to flip a near-tie. `extend` refuses such a file unless `--keep-divergent` is
+  to call. The first guess was that on the shared GPUs the part of the model Ollama
+  places on the CPU varies from load to load; the reruns of 5 December (see "Run-to-run
+  noise of the model server") point instead to the state of the prompt cache when the
+  question is asked again. `extend` refuses such a file unless `--keep-divergent` is
   given; then it keeps the longer reply, stores the first one and the character where
   they part, and the report lists them. The 11 files were extended that way
 (`~/v2md-runs/extend-all.sh` and `extend-retry.sh`, logs of the same names, markers
@@ -996,27 +1003,99 @@ What it shows:
   to 32 of 34): the questions left are temporal.
 - No 1 fps reference was run with this model on q2, so H2 is not measured here.
 
+## Run-to-run noise of the model server (5 December)
+
+The user chose the next step on run-to-run noise. The question was whether a gap of a
+question or two between two runs, such as uniform 150 against the 1 fps reference with
+gemma4:31b, could be the server answering differently from one run to the next, since
+`extend` had found 13 of 118 re-asked replies parting from the stored ones.
+
+**Harness 0.4.0.** Each run now records `placement`: the model's size in memory and how
+much of it sits in GPU memory (`size` and `size_vram` from Ollama's `/api/ps`), noted
+at the first question and again whenever it changes; `extend` records the same for its
+re-asks. Each reply records `load_ms`, the time the server spent loading the model for
+it, so a mid-run reload shows. `harness.py compare RUN.json RERUN.json ...` refuses
+files that differ in questions, bundle, model build or options. For every pair of files
+it counts the replies that are identical, that only run longer in one of the two, and
+that part (and where), and it lists the answers that differ.
+
+**What was rerun.** Five stored q2 film runs at 60 frames: gemma4:31b threshold and
+uniform (44 and 52, the closest pair of rules for that model, p = 0.08), gemma4:e4b
+threshold and uniform, and mistral uniform. Each was rerun twice with its stored
+settings (bundle, questions, seed 0, `num_ctx` 65536, its own reply budget of 64 or 16
+tokens, re-ask at 1024). Before every rerun our models were unloaded, so each started
+from a fresh load. Script `~/v2md-runs/noise.sh`, log `noise.log`, marker `NOISE DONE`;
+the runs took 09:20 to 10:29 UTC on 5 December. The results are in
+`bench/results-q2/rerun/` as `NAME-r1.json` and `NAME-r2.json`.
+
+| Run (q2 film, 60 frames) | Stored | r1 | r2 | Model in GPU memory, both loads | Replies parted from stored | Answers that differ |
+| --- | --- | --- | --- | --- | --- | --- |
+| gemma4:31b threshold | 44 | 44 | 44 | 19.0 of 23.9 GB (79%) | 2 (tn38, tn39) | 0 |
+| gemma4:31b uniform | 52 | 52 | 52 | 19.0 of 23.9 GB (79%) | 4 (tn04, tn31, tn32, tn35) | 0 |
+| gemma4:e4b threshold | 37 | 37 | 37 | 3.0 of 10.1 GB (29%) | 0 | 0 |
+| gemma4:e4b uniform | 43 | 43 | 43 | 3.0 of 10.1 GB (29%) | 0 | 0 |
+| mistral uniform | 44 | 44 | 44 | 14.2 of 26.7 GB (53%) | 0 | 0 |
+
+What it shows:
+
+- **No answer differs.** Across the 15 pairs (stored against r1, stored against r2,
+  r1 against r2 for each run), none of the 1,005 paired answers differs. Each r1 and
+  r2 are byte-identical in every reply, re-asks included.
+- **Every first-pass reply reproduces the original run.** All 670 first replies (16 or
+  64 tokens) of the ten reruns equal those of the runs made on 2 and 3 December with
+  harness 0.1.0 and 0.2.0. For gemma4:31b this was checked against the files as they
+  were before `extend`.
+- **What parts is the re-asks, and it depends on when the question is asked again.**
+  The six replies that part from the stored files are all ones the stored file got
+  from `extend` on 3 and 4 December, days after the run. The reruns ask them again
+  inside the run, straight after the first ask, when the server has the whole prompt
+  cached. Inside the reruns, 4 of the 7 re-asks part from their own first reply,
+  identically in r1 and r2: tn04 at the first token (a bare "B" where the first reply
+  had begun "The provided frames do not show..."), tn32, tn35 and tn39 after 125 to 222
+  characters. All six read as the same answer as the stored ones.
+- **The split between GPU and CPU did not vary**: each model sat at the same share in
+  both its loads. The gemma4:e4b and mistral reruns took 8 to 24% longer than the
+  stored runs, so the shared GPUs were busier, but the stored runs did not record their
+  split. Whether a different split changes answers is therefore still untested.
+
+What it means:
+
+- On this server an unchanged rerun reproduces a run exactly: the same requests in the
+  same order give the same replies. A gap between two rules or budgets is not
+  run-to-run noise; a rerun repeats it. The uncertainty in these comparisons is the
+  sampling of questions, which the intervals and McNemar's test already cover.
+- Greedy decoding is still not invariant to how a request is computed. Within a run the
+  frames are cached from the previous question and only the new question is evaluated.
+  A re-ask straight after the first ask finds the whole prompt cached. `extend`'s first
+  re-ask after a load evaluates everything. Different batch shapes give slightly
+  different arithmetic, which can turn a near-tie. This points to the cache state, not
+  the split between GPU and CPU (the guess in the reply-budget section above), as the
+  cause of the 13 divergent `extend` re-asks; neither cause has been tested on its own.
+- So a rerun is no measure of how many answers sit on a near-tie, where an incidental
+  change (another preceding question, a cold cache, another split) would turn them.
+  That has not been measured. Re-asked answers are the exposed ones: 4 of 7 parted here,
+  though none changed letter.
+
 ## Next steps
 
-1. **Run-to-run noise of the model server.** Greedy decoding on the GPU server's Ollama is not
-   exactly reproducible (13 of 118 re-asked replies parted from the stored ones, 3 at
-   the first token), so a gap of a question or two, such as uniform 150 against the 1
-   fps reference with gemma4:31b, may be server noise. Record Ollama's GPU/CPU split
-   (`size_vram` from `/api/ps`) in each result file, rerun two or three existing runs
-   unchanged, and count how many answers flip. About an hour on the GPU server.
-2. **An API model with real token counts** (Phase 1 of the research plan), on the q2
+1. **An API model with real token counts** (Phase 1 of the research plan), on the q2
    sets. The held-out check shows the screen is model-relative, so the API model needs
    its own blind screen of the q2 pools (`bench/screen.py run`), or at least its own
    control, before its framed scores mean anything. The harness now counts refusals
    apart, should that model decline as gemma4:31b does.
-3. **Size, if rule differences still matter.** With 34 to 67 questions the 95%
+2. **Size, if rule differences still matter.** With 34 to 67 questions the 95%
    intervals reach 11 to 14 points either side, and two rules at the same budget
    disagree on a median 9% (lecture), 16% (screencast) and 25% (film) of questions;
    showing a 5-point difference with a paired test at 80% power would take roughly 300,
    500 and 800 questions per video. The question that matters more for the converter is H2, the
    token-accuracy curve against a dense reference, which these sets already measure.
-4. **Baselines beyond uniform**: slidegeist, vidwise and claude-real-video on the same
+3. **Baselines beyond uniform**: slidegeist, vidwise and claude-real-video on the same
    three videos at equal tokens.
+4. **Near-tie sensitivity**, only if a gap of a question or two must be read. Unchanged
+   reruns reproduce exactly (5 December), so they cannot show how many answers sit on a
+   near-tie. Asking the same questions in another cache state (each from a cold cache,
+   or in another order) or with a forced GPU split (Ollama's `num_gpu`), then counting
+   the answers that flip, would. It needs a harness option for the order or the cache.
 5. Determinism across two machines (the Mac is arm64 and needs ffmpeg first).
 6. Optional speech-to-text in the model layer only.
 
@@ -1075,10 +1154,11 @@ What it shows:
   times per 20-frame run) and one that always guesses (the three smaller ones). Replies
   get 64 tokens and are asked again with 1024 when cut off; result files from harness
   0.1.0 and 0.2.0 were brought to that footing with `extend`.
-- Greedy decoding is not exactly reproducible on the GPU server's Ollama: 13 of the 118 replies
-  asked again parted from the stored ones, 3 at the first token, with the same Ollama
-  build and model digest. A rerun of a run can differ by a question or so; how often
-  has not been measured.
+- Greedy decoding on the GPU server's Ollama reproduces an unchanged rerun exactly (ten reruns
+  of five runs, 1,005 paired answers, none different), but not a reply asked again in
+  another cache state: 13 of the 118 replies `extend` asked again parted from the
+  stored ones, 3 at the first token, and 4 of 7 re-asks inside a run part from their
+  own first reply. How many answers sit on such a near-tie has not been measured.
 - A frame budget is not a token budget across videos: frames are sized to a 644-pixel
   width, so a 4:3 lecture frame costs 414 Claude-profile tokens and a 2.4:1 film frame
   230, and each model's own cost per frame differs again (94 to 445).
