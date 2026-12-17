@@ -51,8 +51,8 @@ of the video is deleted when a job ends.
   marked as not deterministic. A file without subtitles gets none: there is no
   speech-to-text.
 - **Frame descriptions** (on by default, can be switched off or skipped part-way) are the
-  model layer below, written by `mistral-small3.2:24b`. They take about 4 seconds a frame
-  on the GPU server and can be wrong.
+  model layer below, written by `mistral-small3.2:24b`. On the GPU server they take about 6 seconds
+  a frame plus a minute to start, so about 7 minutes for 60 frames, and they can be wrong.
 - **YouTube** needs [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) with a JavaScript
   runtime: `uv tool install --python 3.12 "yt-dlp[default]" --with deno`. YouTube changes
   often; if links stop working, run `uv tool upgrade yt-dlp`. Only use videos you own or

@@ -201,8 +201,11 @@ def pick_captions(meta: dict) -> tuple[str, str] | None:
     lang = find(own, spoken) or find(own, "en") or (own[0] if own else None)
     if lang:
         return "provided", lang
-    # "xx-orig" is the recognised speech; the other entries are machine translations of it
-    lang = next((k for k in auto if k.endswith("-orig")), None) or find(auto, spoken) or find(auto, "en")
+    # "xx-orig" is recognised speech; the other entries are machine translations of it. A
+    # dubbed video has one "-orig" for each dub, in no useful order.
+    heard = [k for k in auto if k.endswith("-orig")]
+    lang = (find(heard, spoken) or (heard[0] if len(heard) == 1 else None) or find(auto, spoken)
+            or find(heard, "en") or (heard[0] if heard else None) or find(auto, "en"))
     return ("automatic", lang) if lang else None
 
 
@@ -371,7 +374,8 @@ class App:
             if subs:
                 shutil.copy(subs, out / subs.name)
             if auto:
-                section = caption_section(auto, manifest["frames"], source["captions_language"],
+                section = caption_section(auto, manifest["frames"],
+                                          source["captions_language"].removesuffix("-orig"),
                                           source["fetched"])
                 md = md.replace("\n## Frames\n", "\n" + section + "\n\n## Frames\n", 1)
             md_path.write_text(md, encoding="utf-8")
@@ -460,7 +464,7 @@ class App:
                 "YouTube's speech recognition, in a section of their own"}
         line = (f"- Source: [{label}]({job.url}) by {by}{uploaded}; fetched {fetched} with "
                 f"yt-dlp {version}; captions: "
-                + (f"{said[choice[0]]} (`{choice[1]}`)" if choice else "none"))
+                + (f"{said[choice[0]]} (`{choice[1].removesuffix('-orig')}`)" if choice else "none"))
         return {"line": line, "url": job.url, "title": title, "channel": channel,
                 "upload_date": day or None, "license": meta.get("license"),
                 "duration_s": seconds, "format_id": fmt, "fetched": fetched,

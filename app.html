@@ -318,7 +318,7 @@ $("copy").onclick = async () => {
   try { config = await call("/api/config"); } catch (err) { return show($("form-error"), err.message); }
   $("file").accept = config.extensions.join(",");
   $("describe").checked = config.describe;
-  if (config.describe) $("describe-note").textContent = `Written by ${config.describe_model} on this server, in a section marked as model-written. Adds a few minutes, and can be wrong.`;
+  if (config.describe) $("describe-note").textContent = `Written by ${config.describe_model} on this server, in a section marked as model-written. Adds about 6 seconds a frame and a minute to start, and can be wrong.`;
   else { $("describe").disabled = true; $("describe-note").textContent = `Not available: ${config.describe_model} is not on this server.`; }
   if (!config.convert) { $("pick").disabled = $("go").disabled = true; show($("form-error"), "ffmpeg is missing on this machine, so nothing can be converted yet."); }
   else if (!config.links) { $("go").disabled = $("link").disabled = true; $("link").placeholder = "yt-dlp is missing on this machine, so links do not work yet"; }

@@ -44,6 +44,7 @@ December).
 19. "I need to create an app which will take a video or YouTube link as input and provide
     the .md file" (17 December): the web app below. The user approved installing yt-dlp
     on the GPU server and fetching one 19-second test video.
+20. "Test a video with only automatic captions" (17 December, done).
 
 
 ## What exists
@@ -59,8 +60,8 @@ December).
 | `model_layer.py` | Model-written layer over a bundle, through Ollama, now **0.1.1** (prompt no longer leaks the index into descriptions). Run on the synthetic clip and on Tears of Steel with two models |
 | `app.py`, `app.html` | Web app **0.1.0**: video file or YouTube link in, `video.md` and a ZIP out (see "The app") |
 | `tools/make_synthetic_clip.sh` | Reproduces the 43-second synthetic test clip (five scenes, embedded subtitles) |
-| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds twenty commits, the last being the unchanged reruns; pushed 5 December |
-| Uncommitted | When this was written, in the working tree of `main` (to be branched before committing): the app (`app.py`, `app.html`, `tools/open_app.sh`, `.claude/launch.json`) and its sections in README, CLAUDE.md and this file |
+| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds twenty-one commits, the last being the web app; pushed 17 December |
+| Uncommitted | When this was written, in the working tree of `main` (to be branched before committing): the caption-language fix in `app.py` and the automatic-captions test in this file |
 | Copy on the GPU server | `~/agent-video-converter` on the GPU server, mirrored by rsync from the Mac; venv at `.venv`; runs under `~/v2md-runs/` |
 | Test video | Tears of Steel 720p (CC BY 3.0, Blender Foundation) at `~/v2md-runs/samples/tos/tears_of_steel_720p.mov` on the GPU server: 12:14, 1280x534, 24 fps, H.264 + MP3, no subtitle track, 372,178,639 bytes, SHA-256 `efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f` |
 | Test video 2 | Going Linux Screencast #009, "Installing and Using TestDisk" (Larry Bushey, 2015, CC BY 4.0), archive.org item `glsc009`, at `~/v2md-runs/samples/glsc/glsc009.mp4` on the GPU server: 11:59, 1280x720, 25 fps, H.264 + AAC, 111,524,242 bytes, SHA-256 `0861cb03d9aca2e4eb2e4cb1b679219c79685ddce59277c42f65388a0f9e1523` |
@@ -1102,11 +1103,19 @@ Ctrl-C. One job runs at a time: fetch (yt-dlp, picture only, up to 720p, plus ca
   of elephants), `gemma4:e4b` named a rhinoceros in 5 or 6 frames and in its summary;
   `gemma4:31b` and `mistral-small3.2:24b` in none. mistral mentioned elephants in all 19
   (gemma4:31b in 18, with a "dinosaur statue" in its summary) at 3.9 s a frame against
-  4.9 and 1.4, so it is the app's default. One clip, so a choice, not a finding.
-- **Not tested:** a video that has only speech-recognition captions (the path was run by
-  ignoring the test video's own captions, and the scrolling format on a made-up sample),
-  videos over 12 minutes, and uploads through the tunnel
-  larger than the 4 MB synthetic clip (the 372 MB film was uploaded on the GPU server itself).
+  4.9 and 1.4, so it is the app's default. One clip, so a choice, not a finding. Those
+  frames are small (336x252); at 644x364 mistral took 5.9 s a frame, plus about 55 s to
+  load and to write the summary: 191 s in all for a 20-frame job.
+- **Speech-recognition captions only**, tested on FuseSchool's "Pressure in liquids"
+  (`TpHv-sGE_Dk`, 205 s, CC BY), which has no uploader captions. All 563 recognised words
+  reach the section unchanged and in order, and YouTube's scrolling WebVTT gives the same
+  563 words and times as its JSON once repeats are dropped (1,669 with them). How well
+  YouTube heard the speech was not checked.
+- **Dubbed videos** list one recognised track per dub: one English video had 21, Arabic
+  first, and the first version of the app would have taken that one. It now takes the
+  track in the video's own language (checked on two dubbed videos' track lists).
+- **Not tested:** videos over 12 minutes, and uploads through the tunnel larger than the
+  4 MB synthetic clip (the 372 MB film was uploaded on the GPU server itself).
 - YouTube changes often, so yt-dlp will need `uv tool upgrade yt-dlp` from time to time.
   If YouTube asks for a sign-in or a bot check, the app says so and suggests a file.
 
