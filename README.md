@@ -20,6 +20,8 @@ speech-to-text yet. `docs/handoff.md` has the numbers.
 | File | What it is |
 | --- | --- |
 | [`v2md.py`](v2md.py) | Prototype converter: video in, `video.md` + `frames/` + `manifest.json` out |
+| [`app.py`](app.py), [`app.html`](app.html) | Local web page: give it a video file or a YouTube link, get the `.md` file (and a ZIP with the frames) |
+| [`tools/open_app.sh`](tools/open_app.sh) | Runs the app on the GPU server and opens a tunnel to it, for use from the Mac |
 | [`model_layer.py`](model_layer.py) | Adds a labelled, model-written section to `video.md` and writes `model.json`, using an Ollama vision model |
 | [`tools/make_synthetic_clip.sh`](tools/make_synthetic_clip.sh) | Builds the 43-second synthetic test clip (five scenes, embedded subtitles) with ffmpeg |
 | [`tools/coverage.py`](tools/coverage.py) | Pixel-level representation error of one or more bundles of the same video, for comparing selection rules |
@@ -31,6 +33,31 @@ speech-to-text yet. `docs/handoff.md` has the numbers.
 | [`docs/report-summary.md`](docs/report-summary.md) | Two-page summary: findings, gap, design, plan, risks |
 | [`docs/prior-work.md`](docs/prior-work.md) | Survey of prior studies and tools, with links and a gap analysis |
 | [`docs/research-plan.md`](docs/research-plan.md) | Hypotheses, converter design, bundle format, evaluation, phases, risks |
+
+## The app
+
+```
+tools/open_app.sh                    # from the Mac: runs the app on the GPU server, then open http://localhost:8765
+python3 app.py                       # on a machine that has ffmpeg itself
+```
+
+Paste a YouTube link or choose a video file. The page gives back `video.md`, named after
+the video, and a ZIP that also holds the frames it links to. Ctrl-C stops the app;
+finished conversions stay in `~/v2md-app/jobs/` on the machine that ran it, and the copy
+of the video is deleted when a job ends.
+
+- **Captions.** Captions the uploader provided go through the converter like any
+  subtitles. Captions from YouTube's speech recognition go in a section of their own,
+  marked as not deterministic. A file without subtitles gets none: there is no
+  speech-to-text.
+- **Frame descriptions** (on by default, can be switched off or skipped part-way) are the
+  model layer below, written by `mistral-small3.2:24b`. They take about 4 seconds a frame
+  on the GPU server and can be wrong.
+- **YouTube** needs [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) with a JavaScript
+  runtime: `uv tool install --python 3.12 "yt-dlp[default]" --with deno`. YouTube changes
+  often; if links stop working, run `uv tool upgrade yt-dlp`. Only use videos you own or
+  have permission to download.
+- **Access.** The app listens on 127.0.0.1 and has no login. Do not put it on a network.
 
 ## Using the prototype
 

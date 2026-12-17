@@ -1,7 +1,7 @@
-# Handoff: state of the project on 5 December 2026
+# Handoff: state of the project on 17 December 2026
 
 This file carries the context of the chat where the project started (27-28 November
-2026) and of the first Claude Code session that continued it (28 November to 5
+2026) and of the first Claude Code session that continued it (28 November to 17
 December).
 
 ## What the user asked for, in order
@@ -41,6 +41,9 @@ December).
     gemma4:31b's own q2 sweep).
 18. "Do that" (5 December): the next step on run-to-run noise of the model server
     (done 5 December).
+19. "I need to create an app which will take a video or YouTube link as input and provide
+    the .md file" (17 December): the web app below. The user approved installing yt-dlp
+    on the GPU server and fetching one 19-second test video.
 
 
 ## What exists
@@ -54,9 +57,10 @@ December).
 | `tools/coverage.py` | Per-frame representation error of one or more bundles of the same video; a pixel-level proxy for how well the kept frames stand for the rest |
 | `bench/` | Question harness, now **0.4.0** (`harness.py run`, `extend`, `report` and `compare`; replies that reach the budget without a letter are asked again at 1024 tokens, the report counts abstained, cut-off and unparsed replies and gives a guess-adjusted score, each run records how much of the model the server held in GPU memory, and `compare` counts what differs between a run and its unchanged reruns) and blind screen (`screen.py run` and `select`). First question sets for Tears of Steel (44), the synthetic clip (15), the Going Linux screencast (41) and the Unizor lecture (30), with 127 result files in `bench/results/`: four models on the film (gemma4:e4b, gemma3:12b, mistral-small3.2:24b, gemma4:31b) and three on the screencast and lecture, under three rules at 20, 60 and 150 frames, with no-frames controls, the synthetic clip, and 1 fps references (gemma4:e4b on all three videos, gemma4:31b on the film). Leak-screened q2 sets (`tos-q2` 67, `glsc-q2` 50, `unizor-q2` 34) with their pools, 12 screen files in `bench/screens/`, and 131 result files in `bench/results-q2/` (the same sweep on q2 with three models, and gemma4:31b's own sweep), with the 64-token check runs in `bench/results-q2/reply-budget/` and ten unchanged reruns in `bench/results-q2/rerun/` |
 | `model_layer.py` | Model-written layer over a bundle, through Ollama, now **0.1.1** (prompt no longer leaks the index into descriptions). Run on the synthetic clip and on Tears of Steel with two models |
+| `app.py`, `app.html` | Web app **0.1.0**: video file or YouTube link in, `video.md` and a ZIP out (see "The app") |
 | `tools/make_synthetic_clip.sh` | Reproduces the 43-second synthetic test clip (five scenes, embedded subtitles) |
-| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds nineteen commits, the last being the reply budget and the refusal counts; pushed 4 December |
-| Uncommitted | When this was written, in the working tree of `main` (to be branched before committing): harness 0.4.0, the ten reruns in `bench/results-q2/rerun/`, the run-to-run noise section of this file, and the `compare` command in README and CLAUDE.md |
+| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds twenty commits, the last being the unchanged reruns; pushed 5 December |
+| Uncommitted | When this was written, in the working tree of `main` (to be branched before committing): the app (`app.py`, `app.html`, `tools/open_app.sh`, `.claude/launch.json`) and its sections in README, CLAUDE.md and this file |
 | Copy on the GPU server | `~/agent-video-converter` on the GPU server, mirrored by rsync from the Mac; venv at `.venv`; runs under `~/v2md-runs/` |
 | Test video | Tears of Steel 720p (CC BY 3.0, Blender Foundation) at `~/v2md-runs/samples/tos/tears_of_steel_720p.mov` on the GPU server: 12:14, 1280x534, 24 fps, H.264 + MP3, no subtitle track, 372,178,639 bytes, SHA-256 `efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f` |
 | Test video 2 | Going Linux Screencast #009, "Installing and Using TestDisk" (Larry Bushey, 2015, CC BY 4.0), archive.org item `glsc009`, at `~/v2md-runs/samples/glsc/glsc009.mp4` on the GPU server: 11:59, 1280x720, 25 fps, H.264 + AAC, 111,524,242 bytes, SHA-256 `0861cb03d9aca2e4eb2e4cb1b679219c79685ddce59277c42f65388a0f9e1523` |
@@ -86,6 +90,10 @@ pinned to the dated release rather than the rolling "latest":
   `export PATH=$HOME/.local/bin:$PATH`
 - Has `drawtext`, `concat`, `subtitles`, `libx264`, `mov_text`; DejaVu fonts are at
   `/usr/share/fonts/truetype/dejavu/`
+
+**yt-dlp on the GPU server** (installed 17 December, user-approved): version 2026.12.12 from PyPI,
+with yt-dlp-ejs 0.9.0 and deno 2.9.9 (the JavaScript runtime it needs for YouTube), as a
+`uv tool` on Python 3.12 in its own environment; linked from `~/.local/bin/yt-dlp`.
 
 Vision-capable Ollama models present: `qwen3.5:2b` (Q8_0, 3.1 GB loaded), `qwen3.5:4b`,
 `qwen3.5:9b`, `qwen3.5:27b`, `gemma4:e4b` (8B, Q4_K_M, 9.5 GB loaded; also accepts
@@ -1075,6 +1083,32 @@ What it means:
   change (another preceding question, a cold cache, another split) would turn them.
   That has not been measured. Re-asked answers are the exposed ones: 4 of 7 parted here,
   though none changed letter.
+
+## The app (17 December)
+
+`app.py` is a standard-library web server with one page (`app.html`), listening on
+127.0.0.1. `tools/open_app.sh` runs it on the GPU server and tunnels it to the Mac; both stop with
+Ctrl-C. One job runs at a time: fetch (yt-dlp, picture only, up to 720p, plus captions),
+`v2md.py convert` (threshold rule, 20, 60 or 150 frames, JPEG), captions, descriptions
+(`model_layer.py`). Jobs live in `~/v2md-app/jobs/`; the video copy is deleted at the end.
+
+- **The layers stay apart.** Captions from the uploader go through `--subs`. Captions from
+  YouTube's speech recognition are model output, so `app.py` adds them in a labelled
+  section, like the model layer. The bundle hash is the converter's own: `v2md.py verify`
+  matches on a bundle the app made from the lecture.
+- **Times on the GPU server**, without descriptions: the 10-minute lecture 18 s, the 12-minute film
+  62 s, both at 60 frames.
+- **Describing model.** On the 19 frames of the test video ("Me at the zoo": a man in front
+  of elephants), `gemma4:e4b` named a rhinoceros in 5 or 6 frames and in its summary;
+  `gemma4:31b` and `mistral-small3.2:24b` in none. mistral mentioned elephants in all 19
+  (gemma4:31b in 18, with a "dinosaur statue" in its summary) at 3.9 s a frame against
+  4.9 and 1.4, so it is the app's default. One clip, so a choice, not a finding.
+- **Not tested:** a video that has only speech-recognition captions (the path was run by
+  ignoring the test video's own captions, and the scrolling format on a made-up sample),
+  videos over 12 minutes, and uploads through the tunnel
+  larger than the 4 MB synthetic clip (the 372 MB film was uploaded on the GPU server itself).
+- YouTube changes often, so yt-dlp will need `uv tool upgrade yt-dlp` from time to time.
+  If YouTube asks for a sign-in or a bot check, the app says so and suggests a file.
 
 ## Next steps
 

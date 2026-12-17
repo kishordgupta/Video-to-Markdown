@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video to Markdown</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #f3f5f6; --panel: #ffffff; --ink: #14191d; --soft: #56626b; --line: #d5dbdf;
+  --accent: #0a6a55; --on-accent: #ffffff; --wash: #e3efeb; --bad: #a3271c; --bad-wash: #f9e9e7;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101416; --panel: #191f22; --ink: #e8edef; --soft: #9aa7ae; --line: #303a3f;
+    --accent: #63c9ab; --on-accent: #08201a; --wash: #1d302b; --bad: #f0958b; --bad-wash: #38201e;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; display: grid; gap: 28px; }
+main > * { min-width: 0; }
+h1 { font-size: 30px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-size: 20px; line-height: 1.3; letter-spacing: -.01em; margin: 0; overflow-wrap: anywhere; }
+h3 { font-size: 15px; margin: 0; }
+p { margin: 0; }
+.soft { color: var(--soft); }
+.small { font-size: 14px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+form { display: grid; gap: 20px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.field { display: block; font-weight: 600; margin-bottom: 6px; }
+input[type=text] { flex: 1 1 280px; min-width: 0; height: 44px; padding: 0 12px; font: inherit;
+  color: inherit; background: var(--page); border: 1px solid var(--line); border-radius: 7px; }
+button, .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 0 18px; font: inherit; font-weight: 600; white-space: nowrap; color: var(--ink);
+  background: transparent; border: 1px solid var(--line); border-radius: 7px; cursor: pointer;
+  text-decoration: none; }
+button:hover, .button:hover { border-color: var(--soft); }
+.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.main:hover { border-color: var(--accent); filter: brightness(1.08); }
+button:disabled { opacity: .5; cursor: default; filter: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+.choices { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.choices label { position: relative; min-width: 60px; min-height: 40px; display: grid; place-items: center;
+  cursor: pointer; font-variant-numeric: tabular-nums; }
+.choices label + label { border-left: 1px solid var(--line); }
+.choices input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.choices label:has(:checked) { background: var(--wash); color: var(--accent); font-weight: 600; }
+.choices label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+.settings { display: flex; flex-wrap: wrap; gap: 18px 36px; border-top: 1px solid var(--line); padding-top: 18px; }
+.check { display: flex; gap: 10px; align-items: flex-start; max-width: 400px; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent); flex: none; }
+.note { background: var(--wash); border-radius: 7px; padding: 10px 14px; }
+.error { background: var(--bad-wash); color: var(--bad); border-radius: 7px; padding: 10px 14px; overflow-wrap: anywhere; }
+.bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width .4s; }
+.bar.unknown i { width: 30%; animation: slide 1.6s ease-in-out infinite; }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+@media (prefers-reduced-motion: reduce) { .bar.unknown i { animation: none; width: 100%; opacity: .4; } .bar i { transition: none; } }
+.stack { display: grid; gap: 16px; }
+.stack > * { min-width: 0; }
+.between { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.between > :first-child { min-width: 0; }
+.sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px 8px; margin: 0;
+  padding: 0; list-style: none; }
+.sheet a { display: block; color: inherit; text-decoration: none; }
+.sheet img { display: block; width: 100%; height: auto; background: var(--line); border-radius: 3px; }
+.sheet span { display: block; margin-top: 3px; font: 12px/1.4 var(--mono); color: var(--soft); }
+pre { margin: 0; max-height: 440px; overflow: auto; padding: 14px; font: 13px/1.55 var(--mono);
+  background: var(--page); border: 1px solid var(--line); border-radius: 7px; white-space: pre-wrap;
+  overflow-wrap: anywhere; }
+#recent ul { margin: 8px 0 0; padding: 0; list-style: none; }
+#recent li { border-top: 1px solid var(--line); }
+#recent a { display: block; padding: 9px 0; color: inherit; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; text-decoration: none; }
+#recent a:hover { color: var(--accent); }
+body.drag::after { content: "Drop the video to convert it"; position: fixed; inset: 12px; display: grid;
+  place-items: center; font-size: 22px; font-weight: 600; color: var(--accent); background: var(--wash);
+  border: 2px dashed var(--accent); border-radius: 12px; opacity: .96; }
+@media (max-width: 520px) { main { padding-top: 28px; } .panel { padding: 16px; } .wide { flex: 1 1 100%; min-width: 0; padding: 8px 12px; white-space: normal; text-align: center; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Video to Markdown</h1>
+    <p class="soft">Give it a YouTube link or a video file. You get a Markdown file with a timeline,
+      the captions if there are any, and the still frames it refers to.</p>
+  </header>
+
+  <form class="panel" id="form">
+    <div>
+      <label class="field" for="link">YouTube link</label>
+      <div class="row">
+        <input type="text" id="link" inputmode="url" autocomplete="off" spellcheck="false"
+          placeholder="https://www.youtube.com/watch?v=…">
+        <button class="main wide" id="go">Convert link</button>
+      </div>
+      <p class="soft small" style="margin-top:6px">Only use videos you own or have permission to download.</p>
+    </div>
+    <div class="row">
+      <button type="button" class="wide" id="pick">Choose a video file</button>
+      <span class="soft small">or drop one anywhere on this page</span>
+      <input type="file" id="file" hidden>
+    </div>
+    <div class="settings">
+      <fieldset>
+        <legend>Keep at most</legend>
+        <div class="choices" id="limits"></div>
+        <span class="soft small">&nbsp;frames</span>
+      </fieldset>
+      <label class="check" id="describe-row">
+        <input type="checkbox" id="describe">
+        <span><strong>Describe each frame in words</strong><br>
+          <span class="soft small" id="describe-note"></span></span>
+      </label>
+    </div>
+    <p class="error" id="form-error" role="alert" hidden></p>
+  </form>
+
+  <section class="panel stack" id="job" hidden aria-labelledby="job-title">
+    <div class="between">
+      <h2 id="job-title"></h2>
+      <button type="button" id="cancel">Cancel</button>
+    </div>
+    <div class="stack" id="running" style="gap:8px">
+      <div class="bar" id="bar"><i></i></div>
+      <p class="soft small" id="state" role="status"></p>
+    </div>
+    <p class="error" id="job-error" role="alert" hidden></p>
+    <div class="stack" id="result" hidden>
+      <p class="soft" id="facts"></p>
+      <div class="row">
+        <a class="button main wide" id="get-md">Download .md</a>
+        <a class="button wide" id="get-zip">Download ZIP with frames</a>
+      </div>
+      <p class="soft small">The .md on its own has all the text. Its picture links work when the
+        frames folder from the ZIP sits next to it.</p>
+      <div class="stack" id="warnings" style="gap:8px"></div>
+      <h3 id="sheet-title"></h3>
+      <ul class="sheet" id="sheet"></ul>
+      <div class="between" style="align-items:center">
+        <h3>The Markdown file</h3>
+        <button type="button" id="copy">Copy text</button>
+      </div>
+      <pre id="md" tabindex="0" aria-label="Markdown file"></pre>
+    </div>
+  </section>
+
+  <section id="recent" hidden>
+    <h3>Earlier conversions in this browser</h3>
+    <ul></ul>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+let config = null, shown = null, timer = null, upload = null;
+
+const clock = ms => { const s = Math.floor(ms / 1000), p = n => String(n).padStart(2, "0");
+  return (s >= 3600 ? Math.floor(s / 3600) + ":" : "") + p(Math.floor(s / 60) % 60) + ":" + p(s % 60); };
+const size = b => b >= 1e9 ? (b / 1e9).toFixed(1) + " GB" : b >= 1e6 ? (b / 1e6).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1e3)) + " KB";
+const about = n => n >= 1000 ? (Math.round(n / 100) * 100).toLocaleString("en") : String(n);
+const show = (node, text) => { node.textContent = text || ""; node.hidden = !text; };
+
+function recents() { try { return JSON.parse(localStorage.getItem("v2md-recent")) || []; } catch { return []; } }
+function remember(id, title) {
+  const list = [{ id, title }, ...recents().filter(r => r.id !== id)].slice(0, 12);
+  try { localStorage.setItem("v2md-recent", JSON.stringify(list)); } catch {}
+  drawRecents();
+}
+function forget(id) {
+  try { localStorage.setItem("v2md-recent", JSON.stringify(recents().filter(r => r.id !== id))); } catch {}
+  drawRecents();
+}
+function drawRecents() {
+  const list = recents().filter(r => r.id !== shown);
+  $("recent").hidden = !list.length;
+  $("recent").querySelector("ul").replaceChildren(...list.map(r => el("li", {}, el("a", { href: "#" + r.id, textContent: r.title }))));
+}
+
+async function call(path, options) {
+  let r;
+  try { r = await fetch(path, options); } catch { throw new Error("The app is not answering. Check that it is still running."); }
+  const body = await r.json();
+  if (!r.ok) throw Object.assign(new Error(body.error), { code: r.status });
+  return body;
+}
+const chosen = () => ({ max_frames: document.querySelector("#limits input:checked").value, describe: $("describe").checked ? "1" : "" });
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  show($("form-error"));
+  const url = $("link").value.trim();
+  if (!url) { show($("form-error"), "Paste a YouTube link first, or choose a video file."); $("link").focus(); return; }
+  $("go").disabled = true;
+  try {
+    const { id } = await call("/api/link", { method: "POST", headers: { "X-V2MD": "1", "Content-Type": "application/json" }, body: JSON.stringify({ url, ...chosen() }) });
+    $("link").value = "";
+    open(id);
+  } catch (err) { show($("form-error"), err.message); }
+  $("go").disabled = !config?.links;
+});
+
+function send(file) {
+  show($("form-error"));
+  if (upload) return show($("form-error"), "A file is still uploading. Wait for it, or cancel it.");
+  const ext = (file.name.match(/\.[^.]+$/) || [""])[0].toLowerCase();
+  if (config && !config.extensions.includes(ext)) return show($("form-error"), `“${file.name}” is not a video file the app takes. It takes ${config.extensions.map(x => x.slice(1)).join(", ")}.`);
+  if (config && file.size > config.max_upload_bytes) return show($("form-error"), `That file is ${size(file.size)}; the app takes up to ${size(config.max_upload_bytes)}.`);
+  clearTimeout(timer); shown = null;
+  history.replaceState(null, "", location.pathname);
+  blank(file.name);
+  const x = upload = new XMLHttpRequest();
+  x.open("POST", "/api/upload?" + new URLSearchParams({ name: file.name, ...chosen() }));
+  x.setRequestHeader("X-V2MD", "1");
+  x.upload.onprogress = e => progress(e.loaded / e.total, `Uploading: ${size(e.loaded)} of ${size(e.total)}`);
+  x.onload = () => {
+    upload = null;
+    let body = {};
+    try { body = JSON.parse(x.responseText); } catch {}
+    if (x.status === 201) open(body.id); else stopped(body.error || "The upload was refused.");
+  };
+  x.onerror = () => { upload = null; stopped("The upload stopped. Check that the app is still running, then try again."); };
+  x.send(file);
+}
+$("pick").onclick = () => $("file").click();
+$("file").onchange = () => { const f = $("file").files[0]; $("file").value = ""; if (f) send(f); };
+let depth = 0;
+const files = e => [...(e.dataTransfer?.types || [])].includes("Files");
+addEventListener("dragenter", e => { if (files(e)) { depth++; document.body.classList.add("drag"); } });
+addEventListener("dragleave", e => { if (files(e) && --depth <= 0) { depth = 0; document.body.classList.remove("drag"); } });
+addEventListener("dragover", e => { if (files(e)) e.preventDefault(); });
+addEventListener("drop", e => { if (!files(e)) return; e.preventDefault(); depth = 0; document.body.classList.remove("drag"); if (e.dataTransfer.files[0]) send(e.dataTransfer.files[0]); });
+
+function blank(title) {
+  $("job").hidden = false; $("running").hidden = false; $("cancel").hidden = false; $("cancel").disabled = false; $("cancel").textContent = "Cancel";
+  $("result").hidden = true; show($("job-error")); $("job-title").textContent = title; progress(null, "Starting");
+}
+function progress(part, text) {
+  $("bar").classList.toggle("unknown", part == null);
+  $("bar").firstElementChild.style.width = part == null ? "" : (100 * part).toFixed(1) + "%";
+  if ($("state").textContent !== text) $("state").textContent = text;
+}
+function stopped(message) { $("running").hidden = true; $("cancel").hidden = true; show($("job-error"), message); }
+
+function open(id) { if (location.hash.slice(1) === id) follow(id); else location.hash = id; }
+addEventListener("hashchange", () => follow(location.hash.slice(1)));
+
+async function follow(id) {
+  clearTimeout(timer);
+  if (!/^[\w-]{16}$/.test(id)) { if (!upload) $("job").hidden = true; shown = null; return drawRecents(); }
+  if (shown !== id) blank("");
+  shown = id;
+  let s;
+  try { s = await call("/api/jobs/" + id); }
+  catch (err) {
+    if (shown !== id) return;
+    if (err.code === 404) { forget(id); $("job-title").textContent = "Not found"; return stopped(err.message); }
+    progress(null, err.message); timer = setTimeout(follow, 3000, id); return;
+  }
+  if (shown !== id) return;
+  $("job-title").textContent = s.title;
+  remember(id, s.title);
+  if (s.state === "done") return finished(id, s);
+  if (s.state === "failed") return stopped(s.error);
+  if (s.state === "cancelled") return stopped("This conversion was cancelled.");
+  $("cancel").textContent = s.state === "describing" ? "Skip descriptions" : "Cancel";
+  const ran = s.started ? Math.round(s.now - s.started) : 0;
+  const text = s.state === "queued" ? (s.ahead ? `Waiting for ${s.ahead} other conversion${s.ahead > 1 ? "s" : ""}` : "Starting")
+    : s.detail + (s.progress != null && s.state === "fetching" ? ` (${Math.round(100 * s.progress)}%)` : "");
+  progress(s.progress, text + (ran >= 5 ? ` · ${clock(1000 * ran)} so far` : ""));
+  timer = setTimeout(follow, 1000, id);
+}
+
+async function finished(id, s) {
+  const r = s.result, base = `/api/jobs/${id}/`;
+  $("running").hidden = true; $("cancel").hidden = true; show($("job-error"));
+  const captions = { provided: "captions from the uploader", automatic: "automatic captions", "in the file": "subtitles from the file" }[r.subtitles] || "no captions";
+  $("facts").textContent = [clock(r.duration_ms) + " long", `${r.frames.length} frame${r.frames.length === 1 ? "" : "s"}`, captions,
+    ...(r.described ? ["frame descriptions"] : []),
+    `about ${about(r.md_tokens_rough)} tokens of text` + (r.frame_tokens ? `, ${about(r.frame_tokens)} more if every frame is opened` : "")].join(" · ");
+  $("get-md").href = base + "video.md";
+  $("get-zip").href = base + "bundle.zip";
+  $("get-zip").textContent = `Download ZIP with frames (${size(r.zip_bytes)})`;
+  $("warnings").replaceChildren(...s.warnings.map(w => el("p", { className: "note small", textContent: w })));
+  $("sheet-title").textContent = "The frames it kept";
+  $("sheet").replaceChildren(...r.frames.map(f => el("li", {}, el("a", { href: base + f.file, target: "_blank", rel: "noopener" },
+    el("img", { src: base + f.file, loading: "lazy", width: r.size[0], height: r.size[1], alt: `Frame ${f.label} at ${clock(f.ms)}` }),
+    el("span", { textContent: clock(f.ms) })))));
+  $("result").hidden = false;
+  $("md").textContent = "Loading";
+  try { const t = await (await fetch(base + "video.md")).text(); if (shown === id) $("md").textContent = t; }
+  catch { $("md").textContent = "The text could not be loaded."; }
+}
+$("cancel").onclick = () => {
+  $("cancel").disabled = true;
+  if (upload) { upload.abort(); upload = null; return stopped("The upload was cancelled."); }
+  if (shown) call(`/api/jobs/${shown}/cancel`, { method: "POST", headers: { "X-V2MD": "1" }, body: "{}" }).catch(() => { $("cancel").disabled = false; });
+};
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText($("md").textContent); $("copy").textContent = "Copied"; }
+  catch { getSelection().selectAllChildren($("md")); $("copy").textContent = "Selected: press ⌘C"; }
+  setTimeout(() => $("copy").textContent = "Copy text", 2000);
+};
+
+(async () => {
+  const limits = [20, 60, 150];
+  $("limits").append(...limits.map(n => el("label", {}, el("input", { type: "radio", name: "limit", value: n, checked: n === 60 }), String(n))));
+  drawRecents();
+  follow(location.hash.slice(1));
+  try { config = await call("/api/config"); } catch (err) { return show($("form-error"), err.message); }
+  $("file").accept = config.extensions.join(",");
+  $("describe").checked = config.describe;
+  if (config.describe) $("describe-note").textContent = `Written by ${config.describe_model} on this server, in a section marked as model-written. Adds a few minutes, and can be wrong.`;
+  else { $("describe").disabled = true; $("describe-note").textContent = `Not available: ${config.describe_model} is not on this server.`; }
+  if (!config.convert) { $("pick").disabled = $("go").disabled = true; show($("form-error"), "ffmpeg is missing on this machine, so nothing can be converted yet."); }
+  else if (!config.links) { $("go").disabled = $("link").disabled = true; $("link").placeholder = "yt-dlp is missing on this machine, so links do not work yet"; }
+})();
+</script>
+</body>
+</html>

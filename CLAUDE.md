@@ -36,6 +36,7 @@ python3 v2md.py convert input.mp4 -o out/ --rule uniform    # clock-based baseli
 python3 v2md.py verify input.mp4 out/
 tools/coverage.py input.mp4 out-a/ out-b/                   # compare bundles of one video
 python3 model_layer.py out/ --model qwen3.5:2b --summary   # optional model layer
+tools/open_app.sh                                          # web app (app.py) on the GPU server, at localhost:8765
 bench/harness.py run out/ bench/questions/tos.json -o bench/results/NAME.json --model gemma4:e4b
 bench/harness.py extend bench/results/NAME.json --re-ask 1024   # re-ask cut-off replies of a stored run
 bench/harness.py report bench/results/*.json               # accuracy table, paired tests
@@ -46,6 +47,9 @@ tools/make_synthetic_clip.sh out/synthetic.mp4             # reproducible 43 s t
 ```
 
 `v2md.py` needs Python 3.10+, `numpy`, `Pillow`, and the `ffmpeg` and `ffprobe` programs.
+`app.py` (video file or YouTube link in, `.md` out) calls `v2md.py` and `model_layer.py`,
+and `yt-dlp` for links; captions from YouTube's speech recognition are model-written, so
+they go in their own labelled section, never through `--subs`.
 `model_layer.py` and `bench/harness.py` need only the standard library and a running
 Ollama server with a vision model. Of the models on the GPU server, `gemma4:e4b`, `gemma3:12b` and
 `mistral-small3.2:24b` reuse the prompt cache across questions and the `qwen3.5` models
