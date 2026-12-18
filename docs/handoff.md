@@ -48,6 +48,10 @@ December).
 21. "Make it an Electron.js app" (18 December): the desktop window below. The user chose
     to keep the conversion on the GPU server, and approved installing Node.js on the Mac with
     Homebrew and fetching Electron and its packager with npm.
+22. "Make a YouTube video about how to use it, and how it saves tokens while processing
+    videos" (18 December): the explainer below. The user chose text on screen without a
+    voice, and approved fetching FuseSchool's "Pressure in liquids" (CC BY) again on
+    the GPU server for the demo.
 
 
 ## What exists
@@ -62,10 +66,11 @@ December).
 | `bench/` | Question harness, now **0.4.0** (`harness.py run`, `extend`, `report` and `compare`; replies that reach the budget without a letter are asked again at 1024 tokens, the report counts abstained, cut-off and unparsed replies and gives a guess-adjusted score, each run records how much of the model the server held in GPU memory, and `compare` counts what differs between a run and its unchanged reruns) and blind screen (`screen.py run` and `select`). First question sets for Tears of Steel (44), the synthetic clip (15), the Going Linux screencast (41) and the Unizor lecture (30), with 127 result files in `bench/results/`: four models on the film (gemma4:e4b, gemma3:12b, mistral-small3.2:24b, gemma4:31b) and three on the screencast and lecture, under three rules at 20, 60 and 150 frames, with no-frames controls, the synthetic clip, and 1 fps references (gemma4:e4b on all three videos, gemma4:31b on the film). Leak-screened q2 sets (`tos-q2` 67, `glsc-q2` 50, `unizor-q2` 34) with their pools, 12 screen files in `bench/screens/`, and 131 result files in `bench/results-q2/` (the same sweep on q2 with three models, and gemma4:31b's own sweep), with the 64-token check runs in `bench/results-q2/reply-budget/` and ten unchanged reruns in `bench/results-q2/rerun/` |
 | `model_layer.py` | Model-written layer over a bundle, through Ollama, now **0.1.1** (prompt no longer leaks the index into descriptions). Run on the synthetic clip and on Tears of Steel with two models |
 | `app.py`, `app.html` | Web app **0.2.0**: video file or YouTube link in, `video.md` and a ZIP out (see "The app"). 0.2.0 adds `/api/busy` and a shutdown that clears up after itself |
+| `docs/video/` | Explainer video for YouTube (see "The explainer video"): `grid.py`, `capture.mjs`, `slides.html`, `render.js`, `assemble.py`, and the upload text in `youtube.md`; the video is generated under the git-ignored `docs/video/build/` |
 | `desktop/` | Electron window **0.1.0** for the web app (`main.js`, `status.html`): starts `app.py` on the GPU server over SSH and shows its page; `npm run package` builds the macOS app (see "The desktop app") |
 | `tools/make_synthetic_clip.sh` | Reproduces the 43-second synthetic test clip (five scenes, embedded subtitles) |
 | GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds twenty-three commits, the last being a correction of this table; pushed 17 December |
-| Uncommitted | When this was written, on branch `feat/electron`: the desktop app (`desktop/`), `app.py` 0.2.0, one heading in `app.html`, and their sections in README, CLAUDE.md and this file |
+| Uncommitted | When this was written, on branch `docs/explainer-video`: `docs/video/`, its row in README and its sections in this file; `main` also holds the desktop app, merged on 18 December and not yet pushed |
 | Copy on the GPU server | `~/agent-video-converter` on the GPU server, mirrored by rsync from the Mac; venv at `.venv`; runs under `~/v2md-runs/` |
 | Test video | Tears of Steel 720p (CC BY 3.0, Blender Foundation) at `~/v2md-runs/samples/tos/tears_of_steel_720p.mov` on the GPU server: 12:14, 1280x534, 24 fps, H.264 + MP3, no subtitle track, 372,178,639 bytes, SHA-256 `efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f` |
 | Test video 2 | Going Linux Screencast #009, "Installing and Using TestDisk" (Larry Bushey, 2015, CC BY 4.0), archive.org item `glsc009`, at `~/v2md-runs/samples/glsc/glsc009.mp4` on the GPU server: 11:59, 1280x720, 25 fps, H.264 + AAC, 111,524,242 bytes, SHA-256 `0861cb03d9aca2e4eb2e4cb1b679219c79685ddce59277c42f65388a0f9e1523` |
@@ -1176,6 +1181,34 @@ port taken on either machine moves it up by one, at most ten times.
 - **The packaged app** is `desktop/dist/Video to Markdown-darwin-arm64/Video to
   Markdown.app`: 252 MB, arm64, ad-hoc signed, with Electron's default icon. It is not
   notarised, so it is for this Mac, and it is useless without SSH key access to the GPU server.
+
+## The explainer video (18 December)
+
+A 5:42 video, text on screen without narration, at `docs/video/build/video-to-markdown.mp4`
+(1920x1080, 30 fps, H.264 with a silent audio track, 32 MB, SHA-256 `9b199186…0943`), with
+`thumbnail.png` and the upload text in `docs/video/youtube.md`. Not uploaded.
+
+- **Content.** What the converter does (the lecture's 622 frames at 1 fps, then the 59 it
+  keeps), the demo's `video.md`, the desktop app converting a YouTube link and a file, the
+  two settings, then one slide per test video with tokens and right answers for 1 fps,
+  the app's 60 frames, 60 evenly spaced and no frames (gemma4:e4b, q2 sets), where it
+  falls short, and credits.
+- **What it claims**, all from `bench/results-q2/` and checked by `render.js`: the app's
+  60 frames used 8% of the 1 fps tokens on the screencast (35 and 32 of 50 right), 10%
+  on the lecture (24 and 22 of 34, with the note that this model did worse with 622
+  frames than with 20) and 8% on the film, which lost answers (37 against 54 of 67).
+  Picking frames by change did no better than spacing them evenly; on the screencast the
+  threshold rule stopped at 107 of 150 frames with uniform 150's score at 29% fewer
+  tokens; temporal questions stay hard; one model, a pilot, not a benchmark.
+- **The demo** was recorded from the desktop app's page only (no window frame, desktop or
+  server address) at 1024x576 CSS pixels scaled to 1080p, with a drawn cursor and
+  captions. The wait in the link take (14 s) plays in 5 s, marked "SPED UP" on screen.
+  FuseSchool's video was fetched four times on the GPU server while the take was redone; the demo
+  jobs were removed afterwards.
+- **The agent slide** uses the app's own estimates for the demo video: about 3,600 tokens
+  of text, 17,900 for all 60 frames by Claude's published image formula, and 61,300 at
+  1 fps, so a busy animation saves less than the three test videos.
+- The repository is private, so the description links to no code.
 
 ## Next steps
 

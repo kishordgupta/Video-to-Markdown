@@ -30,6 +30,7 @@ speech-to-text yet. `docs/handoff.md` has the numbers.
 | [`bench/screen.py`](bench/screen.py) | Finds questions a model can answer without the video: asks each blind under four option rotations, then keeps only the questions no screening model answers |
 | [`bench/questions/`](bench/questions/) | The question sets: 44 for Tears of Steel, 41 for a Linux screencast, 30 for a whiteboard lecture, 15 for the synthetic clip, each marked temporal or not; and the leak-screened `*-q2` sets (67, 50, 34) with the pools they were selected from |
 | [`bench/results/`](bench/results/), [`bench/results-q2/`](bench/results-q2/) | Result files from the runs reported in `docs/handoff.md`, with every model reply, on the first and the leak-screened question sets |
+| [`docs/video/`](docs/video/) | A 5:42 explainer for YouTube (how to use the app, what it saves): the scripts that make it and its upload text; the video itself is generated, not committed |
 | [`docs/handoff.md`](docs/handoff.md) | Current state, machines, results so far and next steps |
 | [`docs/report-summary.md`](docs/report-summary.md) | Two-page summary: findings, gap, design, plan, risks |
 | [`docs/prior-work.md`](docs/prior-work.md) | Survey of prior studies and tools, with links and a gap analysis |

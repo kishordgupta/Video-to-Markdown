@@ -8,3 +8,4 @@ bundle/
 *.mov
 node_modules/
 desktop/dist/
+docs/video/build/

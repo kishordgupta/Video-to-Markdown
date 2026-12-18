@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Video to Markdown: explainer slides</title>
+<!--
+  The slides of the explainer video, 1920x1080. render.js opens this file as
+  slides.html?slide=ID&build=N and captures it. An element with data-b="2" appears from
+  build 2 on; data-b="1-2" shows it in builds 1 and 2 only. data-hold on an element adds
+  seconds to the build it appears in. Numbers marked data-num and the charts are filled in
+  by render.js from the stored result files (bench/results-q2).
+-->
+<style>
+:root {
+  --page: #f3f5f6; --panel: #ffffff; --ink: #14191d; --soft: #56626b; --line: #d5dbdf;
+  --accent: #0a6a55; --wash: #e3efeb; --gray: #7d8990; --ref: #56626b;
+  --mono: "SF Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--page);
+  color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+section { display: none; position: absolute; inset: 0; padding: 92px 128px 80px; }
+section.on { display: block; }
+.later { visibility: hidden; }
+h1 { font-size: 72px; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 30px; font-weight: 700; text-wrap: balance; }
+p { margin: 0; }
+.lead { font-size: 40px; line-height: 1.4; color: var(--soft); max-width: 1500px; text-wrap: pretty; }
+.small { font-size: 27px; line-height: 1.4; color: var(--soft); }
+.stack { display: grid; gap: 34px; }
+.accent { color: var(--accent); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* title */
+#title { display: none; padding-top: 250px; }
+#title.on { display: block; }
+.kicker { font: 600 30px/1 var(--mono); color: var(--accent); letter-spacing: .02em; margin-bottom: 34px; }
+.big { font-size: 132px; line-height: 1; letter-spacing: -.035em; margin: 0 0 40px; }
+.pills { display: flex; gap: 18px; margin-top: 70px; }
+.pills span { font-size: 32px; font-weight: 600; padding: 14px 28px; border-radius: 40px; background: var(--wash); color: var(--accent); }
+
+/* frame grid */
+.grid img { display: block; width: 1664px; height: auto; margin-top: 6px; }
+.grid .caps { position: relative; height: 150px; margin-top: 26px; }
+.grid .caps p { position: absolute; left: 0; top: 0; font-size: 36px; line-height: 1.38; max-width: 1664px; text-wrap: pretty; }
+.grid .caps p + p { top: 54px; color: var(--soft); font-size: 31px; }
+.layer { position: absolute; left: 128px; right: 128px; }
+
+/* the Markdown file */
+.code { position: absolute; left: 128px; top: 214px; width: 1080px; height: 732px; padding: 28px 34px; background: var(--panel);
+  border: 1.5px solid var(--line); border-radius: 14px; font: 21px/1.45 var(--mono); white-space: pre; overflow: hidden; color: #26323a; }
+.code .h { color: var(--accent); font-weight: 700; }
+.code .dim { color: #8b979e; }
+.notes { position: absolute; left: 1260px; top: 214px; width: 540px; }
+.note { position: absolute; left: 0; width: 540px; font-size: 31px; line-height: 1.32; padding-left: 62px; }
+.note b { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff;
+  font-size: 26px; display: grid; place-items: center; }
+.foot { position: absolute; left: 128px; right: 128px; bottom: 70px; font-size: 32px; line-height: 1.38; color: var(--soft); }
+
+/* section cards */
+.card { padding-top: 380px; }
+.card h1 { font-size: 110px; letter-spacing: -.03em; }
+
+/* lists */
+ul.points { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 36px; max-width: 1560px; }
+ul.points li { position: relative; padding-left: 56px; font-size: 46px; line-height: 1.34; text-wrap: pretty; }
+ul.points li::before { content: ""; position: absolute; left: 4px; top: 24px; width: 17px; height: 17px; border-radius: 50%; background: var(--accent); }
+ul.points li .small { display: block; margin-top: 10px; font-size: 34px; }
+
+/* stat tiles */
+.tiles { display: flex; gap: 28px; margin-top: 60px; }
+.tile { flex: 1; background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px; padding: 30px 34px; }
+.tile .label { font-size: 28px; color: var(--soft); }
+.tile .value { font-size: 72px; font-weight: 700; letter-spacing: -.02em; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.tile.hi { border-color: var(--accent); background: var(--wash); }
+.quote { font: 500 44px/1.4 system-ui, sans-serif; border-left: 8px solid var(--accent); padding: 6px 0 6px 40px; max-width: 1500px; }
+.quote span { display: block; font-size: 28px; color: var(--soft); margin-top: 16px; }
+
+/* result slides */
+.rhead { display: flex; gap: 40px; align-items: center; margin-bottom: 44px; }
+.rhead img { width: 250px; height: 142px; object-fit: cover; border-radius: 10px; flex: none; }
+.rhead h1 { margin: 0 0 14px; font-size: 62px; }
+.rhead .small { font-size: 29px; }
+svg text { font-family: system-ui, -apple-system, sans-serif; }
+
+/* credits */
+.credits li { font-size: 34px; }
+.credits li::before { top: 18px !important; }
+</style>
+</head>
+<body>
+
+<section id="title">
+  <div class="kicker">agent-video-converter</div>
+  <h1 class="big">Video to Markdown</h1>
+  <p class="lead">Turn a video into a text timeline and a few still frames, so an AI agent can read it for fewer tokens.</p>
+  <div class="pills" data-b="2"><span>How to use it</span><span>What it saves</span><span>Where it falls short</span></div>
+</section>
+
+<section id="frames" class="grid">
+  <div class="layer" style="top:92px" data-b="1-2"><h1>AI models don't watch video. They read still frames.</h1></div>
+  <div class="layer" style="top:92px" data-b="3-"><h1>Most of those frames repeat the one before.</h1></div>
+  <div class="layer" style="top:214px" data-b="1-2"><img src="build/grid-all.png" alt=""></div>
+  <div class="layer" style="top:214px" data-b="3-"><img src="build/grid-kept.png" alt=""></div>
+  <div class="layer" style="top:900px">
+    <p data-b="1-2" style="font-size:36px;line-height:1.38">A 10-minute lecture at one frame a second: <b>622 frames</b>.</p>
+    <p data-b="2-2" style="font-size:36px;line-height:1.38;margin-top:8px">That is <b class="num" data-num="unizor.ref.tokens"></b> tokens, as one small local model (gemma4:e4b) counts them.</p>
+    <p data-b="3-" style="font-size:36px;line-height:1.38;position:absolute;top:0">The converter kept <b>59</b> of them: one for each stretch where the picture stays about the same.</p>
+    <p data-b="4" data-hold="1" style="font-size:31px;line-height:1.38;color:var(--soft);position:absolute;top:58px">No AI model here: plain arithmetic on a 64 × 36 grid of brightness values, so the same video always gives the same frames.</p>
+  </div>
+</section>
+
+<section id="file">
+  <h1>…and writes the rest down as text.</h1>
+  <div class="code" id="md"></div>
+  <div class="notes" data-b="2" data-hold="1">
+    <p class="note" style="top:20px"><b>1</b>What the video is, and the settings used</p>
+    <p class="note" style="top:203px"><b>2</b>A timeline: one row for each stretch, with the frame that stands for it</p>
+    <p class="note" style="top:416px"><b>3</b>Captions, sorted by stretch, in a section of their own</p>
+    <p class="note" style="top:568px"><b>4</b>Links to the frames it kept</p>
+    <p class="note" data-b="3" style="top:690px;padding-left:0;color:var(--soft);font-size:29px">Timeline and frames: no AI, same video in, same file out, checked by a hash. Model-written parts sit in labelled sections outside that check.</p>
+  </div>
+</section>
+
+<section id="how" class="card">
+  <h1>How to use it</h1>
+  <p class="lead">The demo converts “Pressure in liquids” by FuseSchool (CC BY), then a short test clip.</p>
+</section>
+
+<section id="settings">
+  <h1>Two settings</h1>
+  <ul class="points">
+    <li><b>Keep at most 20, 60 or 150 frames.</b> More frames show more detail and cost more tokens. The default is 60.</li>
+    <li data-b="2" data-hold="1"><b>Describe each frame in words</b> (optional). A local model, mistral-small3.2:24b, writes a sentence for each frame in a section marked model-written.
+      <span class="small">About 6 seconds a frame. It can be wrong, so it stays outside the file's checksum.</span></li>
+  </ul>
+</section>
+
+<section id="agent">
+  <h1>Then give the Markdown file to your agent.</h1>
+  <p class="quote">“Read the timeline first; open a frame only when you need to see the picture.”<span>The first lines of every file the converter writes</span></p>
+  <div data-b="2" data-hold="1">
+    <div class="tiles">
+      <div class="tile"><div class="label">Text of this 3:25 video</div><div class="value">≈ 3,600</div></div>
+      <div class="tile"><div class="label">If all 60 frames are opened</div><div class="value">+ 17,900</div></div>
+      <div class="tile"><div class="label">One frame a second instead</div><div class="value">≈ 61,300</div></div>
+    </div>
+    <p class="small" style="margin-top:26px">The app's estimates: text at 4 characters a token, images by Claude's published formula. A busy animation fills the 60-frame limit, so it saves less.</p>
+  </div>
+</section>
+
+<section id="saves" class="card">
+  <h1>What it saves</h1>
+  <p class="lead">Measured on three longer videos, with questions about what is on screen.</p>
+</section>
+
+<section id="method">
+  <h1>How it was measured</h1>
+  <ul class="points">
+    <li>Three Creative Commons videos of 10 to 12 minutes: a screen recording, a whiteboard lecture, a short film.</li>
+    <li data-b="2">151 multiple-choice questions about what is on screen, kept only if models could not answer them without the video.</li>
+    <li data-b="3">A small local model, gemma4:e4b, answered from the frames. Tokens are counted as that model counts them.</li>
+    <li data-b="4">Compared: one frame a second, the app's default of 60, 60 frames evenly spaced, and no frames at all.</li>
+  </ul>
+</section>
+
+<section id="r-glsc" class="result" data-video="glsc">
+  <div class="rhead"><img src="build/still-glsc.jpg" alt=""><div>
+    <h1>Screen recording: as many right answers, for <span class="accent" data-num="glsc.share"></span> of the tokens</h1>
+    <p class="small">Going Linux Screencast #009 · 11:59 · 50 questions</p></div></div>
+  <div class="chart"></div>
+  <p class="foot" data-b="3" data-hold="1">35 against 32 is within noise: call it the same score.</p>
+</section>
+
+<section id="r-unizor" class="result" data-video="unizor">
+  <div class="rhead"><img src="build/still-unizor.jpg" alt=""><div>
+    <h1>Whiteboard lecture: as many right answers, for <span class="accent" data-num="unizor.share"></span> of the tokens</h1>
+    <p class="small">Math 4 Teens, Induction, Problem 1 · 10:22 · 34 questions</p></div></div>
+  <div class="chart"></div>
+  <p class="foot" data-b="3" data-hold="2">This small model did worse with all 622 frames than with 20, so one frame a second set a low bar here.</p>
+</section>
+
+<section id="r-tos" class="result" data-video="tos">
+  <div class="rhead"><img src="build/still-tos.jpg" alt=""><div>
+    <h1>Short film: fewer frames, fewer right answers</h1>
+    <p class="small">Tears of Steel · 12:14 · 67 questions</p></div></div>
+  <div class="chart"></div>
+  <p class="foot" data-b="3" data-hold="2">On moving video the detail is between the frames. Even 150 frames, at <span data-num="tos.f150.tokens"></span> tokens, got <span data-num="tos.f150.range"></span> of 67.</p>
+</section>
+
+<section id="limits">
+  <h1>Where it falls short</h1>
+  <ul class="points">
+    <li>Picking frames by change did no better than spacing them evenly, at the same number of frames. The saving comes from sending fewer frames.</li>
+    <li data-b="2" data-hold="1">Where the picture stays still, it stops early: on the screen recording, <span data-num="glsc.early.frames"></span> frames of a 150 limit scored as well as 150 evenly spaced ones, with <span data-num="glsc.early.saved"></span> fewer tokens.</li>
+    <li data-b="3">Questions about order and timing stayed hard on every video.</li>
+    <li data-b="4">One small model, three videos, 151 questions: a pilot, not a benchmark.</li>
+  </ul>
+</section>
+
+<section id="short">
+  <h1>In short</h1>
+  <ul class="points">
+    <li>A text timeline and about 60 frames: <b>about a tenth of the tokens</b> of one frame a second.</li>
+    <li data-b="2">It held up on a screen recording and a lecture. It lost answers on a film.</li>
+    <li data-b="3">The timeline and frames are deterministic: the same video gives the same file.</li>
+  </ul>
+</section>
+
+<section id="credits" data-hold-cap="11">
+  <h1 style="font-size:60px">Credits</h1>
+  <ul class="points credits" style="gap:22px">
+    <li>“Pressure in liquids”, FuseSchool – Global Education, CC BY</li>
+    <li>“Going Linux Screencast #009: Installing and Using TestDisk”, Larry Bushey, 2015, CC BY 4.0</li>
+    <li>“Math 4 Teens – Induction – Problem 01”, Zor Shekhtman, Unizor, 2010, CC BY 3.0</li>
+    <li>“Tears of Steel”, Blender Foundation, mango.blender.org, CC BY 3.0</li>
+    <li>The 43-second test clip was made for this project.</li>
+  </ul>
+  <p class="small" style="margin-top:48px;max-width:1560px">Models, run locally with Ollama: gemma4:e4b answered the questions; mistral-small3.2:24b writes the optional frame descriptions. Converter v2md 0.4.0, app 0.2.0.</p>
+</section>
+
+<section id="thumb" style="padding-top:70px">
+  <h1 class="big" style="font-size:150px;margin-bottom:24px">Video → Markdown</h1>
+  <p class="lead" style="font-size:58px;line-height:1.25;color:var(--ink);max-width:1600px">About <span class="accent"><b>a tenth of the tokens</b></span> of one frame a second, on screens and whiteboards</p>
+  <img src="build/grid-kept.png" alt="" style="position:absolute;left:128px;bottom:0;width:1664px;height:470px;object-fit:cover;object-position:top">
+</section>
+
+<script>
+const q = new URLSearchParams(location.search);
+const id = q.get('slide') || 'title', build = Number(q.get('build') || 1);
+const section = document.getElementById(id);
+section.classList.add('on');
+const range = (el) => { const [a, b] = el.dataset.b.split('-'); return [Number(a), b === undefined || b === '' ? 99 : Number(b)]; };
+const fmt = (n) => n.toLocaleString('en-US');
+
+// What render.js reads back: how many words appear in this build, and extra hold time.
+function shown() {
+  let words = 0, hold = 0;
+  for (const el of section.querySelectorAll('[data-b]')) {
+    const [a, b] = range(el);
+    const on = build >= a && build <= b;
+    el.classList.toggle('later', !on);
+    if (on && a === build) {
+      const own = el.cloneNode(true);             // its own words, not those of builds nested in it
+      own.querySelectorAll('[data-b]').forEach((e) => e.remove());
+      words += own.textContent.split(/\s+/).filter(Boolean).length; hold += Number(el.dataset.hold || 0);
+    }
+  }
+  if (build === 1) {
+    const clone = section.cloneNode(true);
+    clone.querySelectorAll('[data-b], .code, svg').forEach((e) => e.remove());
+    words += clone.textContent.split(/\s+/).filter(Boolean).length;
+  }
+  return { words, hold, cap: Number(section.dataset.holdCap || 0), builds: Math.max(1, ...[...section.querySelectorAll('[data-b]')].map((e) => range(e)[0])) };
+}
+
+// A horizontal bar chart for one measure; rows share the label column drawn by results().
+function bars(svg, x0, width, rows, key, max, opts) {
+  const ns = 'http://www.w3.org/2000/svg', add = (tag, attrs, text) => {
+    const n = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text !== undefined) n.textContent = text;
+    svg.append(n); return n;
+  };
+  add('text', { x: x0, y: 30, 'font-size': 29, 'font-weight': 600, fill: '#14191d' }, opts.title);
+  const top = 70, rowH = 128, barH = 24;
+  add('line', { x1: x0, x2: x0, y1: top - 6, y2: top + rows.length * rowH - 30, stroke: '#c7cfd4', 'stroke-width': 1.5 });
+  rows.forEach((r, i) => {
+    const y = top + i * rowH + 22, w = Math.max(2, (r[key] / max) * width);
+    // square at the baseline, 4px round at the data end
+    add('path', { d: `M${x0},${y} h${w - 4} a4,4 0 0 1 4,4 v${barH - 8} a4,4 0 0 1 -4,4 h${-(w - 4)} z`,
+      fill: r.app ? '#0a6a55' : '#7d8990' });
+    add('text', { x: x0 + w + 14, y: y + barH - 2, 'font-size': 31, 'font-weight': r.app ? 700 : 500, fill: '#14191d',
+      'font-variant-numeric': 'tabular-nums' }, fmt(r[key]));
+  });
+  if (opts.ref !== undefined) {
+    const x = x0 + (opts.ref / max) * width;
+    add('line', { x1: x, x2: x, y1: top - 16, y2: top + rows.length * rowH - 30, stroke: '#56626b', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' });
+    add('text', { x: x + 8, y: top + rows.length * rowH - 6, 'font-size': 24, fill: '#56626b' }, opts.refLabel);
+  }
+}
+
+function results(N) {
+  const v = N.videos[section.dataset.video];
+  const box = section.querySelector('.chart');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', 1664); svg.setAttribute('height', 600);
+  box.append(svg);
+  const rows = v.rows;
+  const ns = 'http://www.w3.org/2000/svg';
+  rows.forEach((r, i) => {
+    const y = 70 + i * 128 + 22;
+    for (const [t, size, weight, fill, dy] of [[r.label, 33, r.app ? 700 : 600, '#14191d', 0], [r.sub, 25, 400, '#56626b', 34]]) {
+      const n = document.createElementNS(ns, 'text');
+      Object.entries({ x: 0, y: y + 18 + dy, 'font-size': size, 'font-weight': weight, fill }).forEach(([k, val]) => n.setAttribute(k, val));
+      n.textContent = t; svg.append(n);
+    }
+  });
+  const g1 = document.createElementNS(ns, 'g'), g2 = document.createElementNS(ns, 'g');
+  g1.dataset.b = '1'; g2.dataset.b = '2'; g2.dataset.hold = '4'; g1.dataset.hold = '3';
+  svg.append(g1, g2);
+  bars(g1, 450, 470, rows, 'tokens', Math.max(...rows.map((r) => r.tokens)), { title: 'Tokens sent with each question' });
+  bars(g2, 1150, 360, rows, 'right', v.n, { title: `Questions answered right, of ${v.n}`, ref: v.n / 4, refLabel: 'guessing' });
+}
+
+window.fill = (N) => {
+  for (const el of section.querySelectorAll('[data-num]')) {
+    el.textContent = el.dataset.num.split('.').reduce((o, k) => o[k], N.text);
+  }
+  if (section.classList.contains('result')) results(N);
+  if (id === 'file') document.getElementById('md').innerHTML = N.md;
+  return shown();
+};
+</script>
+</body>
+</html>
