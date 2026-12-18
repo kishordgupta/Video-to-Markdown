@@ -60,8 +60,8 @@ December).
 | `model_layer.py` | Model-written layer over a bundle, through Ollama, now **0.1.1** (prompt no longer leaks the index into descriptions). Run on the synthetic clip and on Tears of Steel with two models |
 | `app.py`, `app.html` | Web app **0.1.0**: video file or YouTube link in, `video.md` and a ZIP out (see "The app") |
 | `tools/make_synthetic_clip.sh` | Reproduces the 43-second synthetic test clip (five scenes, embedded subtitles) |
-| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds twenty-one commits, the last being the web app; pushed 17 December |
-| Uncommitted | When this was written, in the working tree of `main` (to be branched before committing): the caption-language fix in `app.py` and the automatic-captions test in this file |
+| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds twenty-two commits, the last being the caption-language fix in the app; pushed 17 December |
+| Uncommitted | When this was written, in the working tree of `main` (to be branched before committing): only the correction of this row and the one above |
 | Copy on the GPU server | `~/agent-video-converter` on the GPU server, mirrored by rsync from the Mac; venv at `.venv`; runs under `~/v2md-runs/` |
 | Test video | Tears of Steel 720p (CC BY 3.0, Blender Foundation) at `~/v2md-runs/samples/tos/tears_of_steel_720p.mov` on the GPU server: 12:14, 1280x534, 24 fps, H.264 + MP3, no subtitle track, 372,178,639 bytes, SHA-256 `efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f` |
 | Test video 2 | Going Linux Screencast #009, "Installing and Using TestDisk" (Larry Bushey, 2015, CC BY 4.0), archive.org item `glsc009`, at `~/v2md-runs/samples/glsc/glsc009.mp4` on the GPU server: 11:59, 1280x720, 25 fps, H.264 + AAC, 111,524,242 bytes, SHA-256 `0861cb03d9aca2e4eb2e4cb1b679219c79685ddce59277c42f65388a0f9e1523` |
