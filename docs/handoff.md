@@ -69,8 +69,8 @@ December).
 | `docs/video/` | Explainer video for YouTube (see "The explainer video"): `grid.py`, `capture.mjs`, `slides.html`, `render.js`, `assemble.py`, and the upload text in `youtube.md`; the video is generated under the git-ignored `docs/video/build/` |
 | `desktop/` | Electron window **0.1.0** for the web app (`main.js`, `status.html`): starts `app.py` on the GPU server over SSH and shows its page; `npm run package` builds the macOS app (see "The desktop app") |
 | `tools/make_synthetic_clip.sh` | Reproduces the 43-second synthetic test clip (five scenes, embedded subtitles) |
-| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds twenty-five commits, the last two being the desktop app and the explainer video's scripts; pushed 18 December |
-| Uncommitted | When this was written, in the working tree of `main` (to be branched before committing): only the correction of this row and the one above |
+| GitHub repository | **Created**: https://github.com/kishordgupta/agent-video-converter, Apache-2.0. History rewritten on 18 December to drop the GPU server's name, address and login, then force-pushed; `main` holds twenty-eight commits, the last adding the licence |
+| Uncommitted | When this was written, in the working tree of `main`: the YouTube upload notes (item 23, the upload copy in `docs/video/README.md`, and the description with the GitHub link and install steps in `docs/video/youtube.md`) |
 | Copy on the GPU server | `~/agent-video-converter` on the GPU server, mirrored by rsync from the Mac; venv at `.venv`; runs under `~/v2md-runs/` |
 | Test video | Tears of Steel 720p (CC BY 3.0, Blender Foundation) at `~/v2md-runs/samples/tos/tears_of_steel_720p.mov` on the GPU server: 12:14, 1280x534, 24 fps, H.264 + MP3, no subtitle track, 372,178,639 bytes, SHA-256 `efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f` |
 | Test video 2 | Going Linux Screencast #009, "Installing and Using TestDisk" (Larry Bushey, 2015, CC BY 4.0), archive.org item `glsc009`, at `~/v2md-runs/samples/glsc/glsc009.mp4` on the GPU server: 11:59, 1280x720, 25 fps, H.264 + AAC, 111,524,242 bytes, SHA-256 `0861cb03d9aca2e4eb2e4cb1b679219c79685ddce59277c42f65388a0f9e1523` |
@@ -1180,10 +1180,11 @@ for one. Nothing is converted on the Mac.
 - **The server's address is kept out of the repository** (18 December, at the user's
   request): `tools/open_app.sh` and the desktop app read it from `V2MD_HOST` or the
   git-ignored `.v2md-host`, and `.claude/launch.json` (the preview launcher, which names
-  it) is no longer tracked. The 25 commits already on GitHub still contain the address and
-  login (in four files); removing them from there would mean
-  rewriting the history. 245 result files in `bench/` hold `/home/...` paths with the
-  login name; they are recorded data and were left as they are.
+  it) is no longer tracked. Before the repository was made public the whole history was
+  rewritten (git filter-branch, every commit and message): no version of any file names
+  the GPU server, its address or login or its hardware, and the bundle paths in `bench/`
+  result files read `~/v2md-runs/...` (scores and replies unchanged). Commit hashes
+  changed with it.
 - **The GPU server is shared.** `app.py` has no login and listens on the GPU server's loopback address, which
   every user of that machine can reach while the app runs. They cannot read a conversion
   without its 16-character address, but they could start one. This holds for

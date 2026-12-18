@@ -183,6 +183,11 @@ same output, which makes results cacheable, auditable and reproducible.
   front of a closed API model keeps accuracy at a small token budget. That is the
   claim this project tests.
 
+## Licence
+
+Apache License 2.0: see [`LICENSE`](LICENSE). The test videos and their frames are not part of
+the repository; each keeps its own Creative Commons licence, listed in `docs/handoff.md`.
+
 ## Working name
 
 `agent-video-converter` is a placeholder. Rename freely.
