@@ -86,8 +86,8 @@ with it on 18 December, user-approved, for the desktop app. `desktop/node_module
 (git-ignored) holds Electron 45.8.2 and `@electron/packager` 20.3.1; Electron's own
 installer fetched its 121 MB binary and checked it against the checksums in the package.
 
-**GPU server** (over the VPN, by SSH key; never type a
-password). Ubuntu 22.04, with NVIDIA GPUs, shared with other users. No sudo, no Docker socket, no conda. System Python 3.10.12;
+**GPU server** (over the VPN, by SSH key; never type a password; its address and login are
+kept out of the repository, in the git-ignored `.v2md-host` at the top of the checkout). Ubuntu 22.04, with NVIDIA GPUs, shared with other users. No sudo, no Docker socket, no conda. System Python 3.10.12;
 `~/.local/bin/uv` with Python 3.11 and 3.12 available. Ollama 0.40.14 runs as a system service at localhost:11434.
 
 **ffmpeg on the GPU server** (installed 28 November, user-approved): BtbN static build, GPL,
@@ -1139,7 +1139,10 @@ runs `ssh -tt` with key login only (`BatchMode`, so it never asks for a password
 `app.py` prints that it is listening and `/api/busy` answers, and loads
 `http://127.0.0.1:8775/`. Port 8765 is left to `tools/open_app.sh`, so both can run; a
 port taken on either machine moves it up by one, at most ten times.
-`V2MD_HOST=user@host` names another machine. Nothing is converted on the Mac.
+The server is `V2MD_HOST=user@host`, else the first line of `host` in the app's settings
+folder (`~/Library/Application Support/Video to Markdown/`, for the packaged app), else
+of `.v2md-host` at the top of the repository (git-ignored); with none, the window asks
+for one. Nothing is converted on the Mac.
 
 - **What the window allows.** The page runs sandboxed without Node. It cannot leave the
   app's address, a frame opens in a window of its own, any other new window is refused,
@@ -1174,6 +1177,13 @@ port taken on either machine moves it up by one, at most ten times.
   dialog, and the Copy text button (the permission it needs reads as granted). If the
   app is force-quit, its `ssh` process and the server program stay until that `ssh` is
   stopped.
+- **The server's address is kept out of the repository** (18 December, at the user's
+  request): `tools/open_app.sh` and the desktop app read it from `V2MD_HOST` or the
+  git-ignored `.v2md-host`, and `.claude/launch.json` (the preview launcher, which names
+  it) is no longer tracked. The 25 commits already on GitHub still contain the address and
+  login (in four files); removing them from there would mean
+  rewriting the history. 245 result files in `bench/` hold `/home/...` paths with the
+  login name; they are recorded data and were left as they are.
 - **The GPU server is shared.** `app.py` has no login and listens on the GPU server's loopback address, which
   every user of that machine can reach while the app runs. They cannot read a conversion
   without its 16-character address, but they could start one. This holds for

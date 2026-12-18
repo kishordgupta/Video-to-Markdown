@@ -9,3 +9,5 @@ bundle/
 node_modules/
 desktop/dist/
 docs/video/build/
+.v2md-host
+.claude/launch.json

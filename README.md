@@ -54,8 +54,13 @@ of the video is deleted when a job ends or the app stops.
   forwards local port 8775 to it and shows the page. Nothing is converted on the Mac.
   Quitting the window stops `app.py` on the server, so it asks first when a conversion is
   running. `npm run package` builds `desktop/dist/Video to Markdown-darwin-arm64/Video to
-  Markdown.app` (about 250 MB, ad-hoc signed, for this Mac only); `V2MD_HOST=user@host`
-  points it at another machine. It needs Node.js 22.12 or later.
+  Markdown.app` (about 250 MB, ad-hoc signed, for this Mac only). It needs Node.js 22.12
+  or later.
+- **Which server.** `tools/open_app.sh` and the desktop window run the app on the machine
+  named by `V2MD_HOST=user@host`, or on the first line of `.v2md-host` at the top of the
+  repository (git-ignored, so the address stays out of it); the packaged app reads a
+  `host` file in its settings folder. That machine needs this repository in
+  `~/agent-video-converter`, with its `.venv`, and SSH key login.
 
 - **Captions.** Captions the uploader provided go through the converter like any
   subtitles. Captions from YouTube's speech recognition go in a section of their own,

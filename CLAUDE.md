@@ -54,6 +54,8 @@ they go in their own labelled section, never through `--subs`.
 `desktop/` is an Electron window for that app and converts nothing itself: it starts
 `app.py` on the GPU server over SSH and shows its page (`npm run package` builds the macOS app).
 After changing `app.py` or `app.html`, copy them to the GPU server, where the app runs.
+Keep the GPU server's address and login out of tracked files: they live in the git-ignored
+`.v2md-host`, which `tools/open_app.sh` and the desktop app read.
 `model_layer.py` and `bench/harness.py` need only the standard library and a running
 Ollama server with a vision model. Of the models on the GPU server, `gemma4:e4b`, `gemma3:12b` and
 `mistral-small3.2:24b` reuse the prompt cache across questions and the `qwen3.5` models

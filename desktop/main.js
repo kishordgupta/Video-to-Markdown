@@ -4,17 +4,20 @@
 // page that app.py serves. Nothing is converted on this computer. The server program and
 // the tunnel live as long as this app: quitting stops both.
 //
-//     npm start                      V2MD_HOST=user@host to use another machine
+//     npm start
 //
-// Login is by SSH key only (BatchMode): the app never asks for or stores a password.
+// The server is V2MD_HOST=user@host, else the first line of a file named "host" in the
+// app's settings folder, else of .v2md-host at the top of the repository (git-ignored):
+// the address is kept out of the repository. Login is by SSH key only (BatchMode): the
+// app never asks for or stores a password.
 'use strict';
 
 const { app, BrowserWindow, Menu, dialog, nativeTheme, session } = require('electron');
 const { spawn } = require('node:child_process');
+const fs = require('node:fs');
 const net = require('node:net');
 const path = require('node:path');
 
-const HOST = process.env.V2MD_HOST || 'user@gpu-server';
 const REMOTE_DIR = '~/agent-video-converter';
 const FIRST_PORT = 8775;            // 8765 is left to tools/open_app.sh, so both can run
 const PORT_TRIES = 10;
@@ -27,8 +30,33 @@ let origin = null;                  // http://127.0.0.1:PORT while the server is
 let starting = false;
 let asking = false;
 let quitting = false;
+let HOST = null;                    // user@host, or an alias from ~/.ssh/config
+let server = '';
 
-const server = HOST.split('@').pop();
+function findHost() {
+  const valid = (s) => /^[A-Za-z0-9._-]+(@[A-Za-z0-9._-]+)?$/.test(s);
+  if (process.env.V2MD_HOST) return valid(process.env.V2MD_HOST.trim()) ? process.env.V2MD_HOST.trim() : null;
+  for (const file of [path.join(app.getPath('userData'), 'host'), path.join(__dirname, '..', '.v2md-host')]) {
+    try {
+      const line = fs.readFileSync(file, 'utf8').split('\n')[0].trim();
+      if (valid(line)) return line;
+    } catch { /* no such file */ }
+  }
+  return null;
+}
+
+async function noHost() {
+  const file = path.join(app.getPath('userData'), 'host');
+  await status('No server is set for the converter.', false);
+  const { response } = await dialog.showMessageBox(win, {
+    type: 'info', message: 'Which server should run the converter?',
+    detail: `Write user@host on the first line of\n${file}\nor start the app with V2MD_HOST=user@host. `
+      + `The server needs the repository in ${REMOTE_DIR}, with its .venv, and SSH key login.`,
+    buttons: ['Try Again', 'Quit'], defaultId: 0, cancelId: 1,
+  });
+  if (response === 0) start();
+  else leave();
+}
 const ours = (url) => { try { return origin !== null && new URL(url).origin === origin; } catch { return false; } };
 
 function status(text, busy) {
@@ -105,6 +133,9 @@ function explain(output) {
 
 async function start(hash = '') {
   if (starting || quitting) return;
+  HOST = findHost();
+  if (!HOST) return noHost();
+  server = HOST.split('@').pop();
   starting = true;
   await status(`Starting the converter on ${server}`, true);
   let output = `No free port from ${FIRST_PORT} to ${FIRST_PORT + PORT_TRIES - 1}.`;
