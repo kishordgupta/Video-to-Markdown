@@ -1,4 +1,4 @@
-# agent-video-converter
+# Video to Markdown (repository `Video-to-Markdown`)
 
 Research project and prototype: a deterministic converter that turns a video into a
 Markdown file plus a small set of frames, so an AI agent can "watch" it for far fewer

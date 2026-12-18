@@ -1,4 +1,4 @@
-# agent-video-converter
+# Video to Markdown
 
 Research project: a **deterministic** converter that turns a video into a compact,
 agent-readable bundle (labelled images plus a text manifest), so an AI model spends
@@ -188,6 +188,8 @@ same output, which makes results cacheable, auditable and reproducible.
 Apache License 2.0: see [`LICENSE`](LICENSE). The test videos and their frames are not part of
 the repository; each keeps its own Creative Commons licence, listed in `docs/handoff.md`.
 
-## Working name
+## Name
 
-`agent-video-converter` is a placeholder. Rename freely.
+The project is Video to Markdown, in the repository `Video-to-Markdown`. Its working name,
+`agent-video-converter`, survives in older notes and as the folder the desktop app expects on
+the GPU server (`~/agent-video-converter`).

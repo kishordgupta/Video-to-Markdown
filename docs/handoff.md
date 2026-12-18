@@ -69,7 +69,7 @@ December).
 | `docs/video/` | Explainer video for YouTube (see "The explainer video"): `grid.py`, `capture.mjs`, `slides.html`, `render.js`, `assemble.py`, and the upload text in `youtube.md`; the video is generated under the git-ignored `docs/video/build/` |
 | `desktop/` | Electron window **0.1.0** for the web app (`main.js`, `status.html`): starts `app.py` on the GPU server over SSH and shows its page; `npm run package` builds the macOS app (see "The desktop app") |
 | `tools/make_synthetic_clip.sh` | Reproduces the 43-second synthetic test clip (five scenes, embedded subtitles) |
-| GitHub repository | **Created**: https://github.com/kishordgupta/agent-video-converter, Apache-2.0. History rewritten on 18 December to drop the GPU server's name, address and login, then force-pushed; `main` holds twenty-eight commits, the last adding the licence |
+| GitHub repository | **Public** since 18 December: https://github.com/kishordgupta/Video-to-Markdown, Apache-2.0. The history was rewritten so that nothing names the GPU server, its address or login; GitHub kept serving the old commits by hash, so the old private repository (agent-video-converter) was deleted and the clean history pushed to a new one, named at the user's request. `main` holds twenty-eight commits, the last adding the licence |
 | Uncommitted | When this was written, in the working tree of `main`: the YouTube upload notes (item 23, the upload copy in `docs/video/README.md`, and the description with the GitHub link and install steps in `docs/video/youtube.md`) |
 | Copy on the GPU server | `~/agent-video-converter` on the GPU server, mirrored by rsync from the Mac; venv at `.venv`; runs under `~/v2md-runs/` |
 | Test video | Tears of Steel 720p (CC BY 3.0, Blender Foundation) at `~/v2md-runs/samples/tos/tears_of_steel_720p.mov` on the GPU server: 12:14, 1280x534, 24 fps, H.264 + MP3, no subtitle track, 372,178,639 bytes, SHA-256 `efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f` |
@@ -1219,7 +1219,8 @@ A 5:42 video, text on screen without narration, at `docs/video/build/video-to-ma
 - **The agent slide** uses the app's own estimates for the demo video: about 3,600 tokens
   of text, 17,900 for all 60 frames by Claude's published image formula, and 61,300 at
   1 fps, so a busy animation saves less than the three test videos.
-- The repository is private, so the description links to no code.
+- The description links to the public repository and gives install steps for macOS and
+  Linux. The title slide still shows the working name, agent-video-converter.
 
 ## Next steps
 
