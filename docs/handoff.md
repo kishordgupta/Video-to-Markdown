@@ -45,6 +45,9 @@ December).
     the .md file" (17 December): the web app below. The user approved installing yt-dlp
     on the GPU server and fetching one 19-second test video.
 20. "Test a video with only automatic captions" (17 December, done).
+21. "Make it an Electron.js app" (18 December): the desktop window below. The user chose
+    to keep the conversion on the GPU server, and approved installing Node.js on the Mac with
+    Homebrew and fetching Electron and its packager with npm.
 
 
 ## What exists
@@ -58,10 +61,11 @@ December).
 | `tools/coverage.py` | Per-frame representation error of one or more bundles of the same video; a pixel-level proxy for how well the kept frames stand for the rest |
 | `bench/` | Question harness, now **0.4.0** (`harness.py run`, `extend`, `report` and `compare`; replies that reach the budget without a letter are asked again at 1024 tokens, the report counts abstained, cut-off and unparsed replies and gives a guess-adjusted score, each run records how much of the model the server held in GPU memory, and `compare` counts what differs between a run and its unchanged reruns) and blind screen (`screen.py run` and `select`). First question sets for Tears of Steel (44), the synthetic clip (15), the Going Linux screencast (41) and the Unizor lecture (30), with 127 result files in `bench/results/`: four models on the film (gemma4:e4b, gemma3:12b, mistral-small3.2:24b, gemma4:31b) and three on the screencast and lecture, under three rules at 20, 60 and 150 frames, with no-frames controls, the synthetic clip, and 1 fps references (gemma4:e4b on all three videos, gemma4:31b on the film). Leak-screened q2 sets (`tos-q2` 67, `glsc-q2` 50, `unizor-q2` 34) with their pools, 12 screen files in `bench/screens/`, and 131 result files in `bench/results-q2/` (the same sweep on q2 with three models, and gemma4:31b's own sweep), with the 64-token check runs in `bench/results-q2/reply-budget/` and ten unchanged reruns in `bench/results-q2/rerun/` |
 | `model_layer.py` | Model-written layer over a bundle, through Ollama, now **0.1.1** (prompt no longer leaks the index into descriptions). Run on the synthetic clip and on Tears of Steel with two models |
-| `app.py`, `app.html` | Web app **0.1.0**: video file or YouTube link in, `video.md` and a ZIP out (see "The app") |
+| `app.py`, `app.html` | Web app **0.2.0**: video file or YouTube link in, `video.md` and a ZIP out (see "The app"). 0.2.0 adds `/api/busy` and a shutdown that clears up after itself |
+| `desktop/` | Electron window **0.1.0** for the web app (`main.js`, `status.html`): starts `app.py` on the GPU server over SSH and shows its page; `npm run package` builds the macOS app (see "The desktop app") |
 | `tools/make_synthetic_clip.sh` | Reproduces the 43-second synthetic test clip (five scenes, embedded subtitles) |
-| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds twenty-two commits, the last being the caption-language fix in the app; pushed 17 December |
-| Uncommitted | When this was written, in the working tree of `main` (to be branched before committing): only the correction of this row and the one above |
+| GitHub repository | **Created**, private: https://github.com/kishordgupta/agent-video-converter. `main` holds twenty-three commits, the last being a correction of this table; pushed 17 December |
+| Uncommitted | When this was written, on branch `feat/electron`: the desktop app (`desktop/`), `app.py` 0.2.0, one heading in `app.html`, and their sections in README, CLAUDE.md and this file |
 | Copy on the GPU server | `~/agent-video-converter` on the GPU server, mirrored by rsync from the Mac; venv at `.venv`; runs under `~/v2md-runs/` |
 | Test video | Tears of Steel 720p (CC BY 3.0, Blender Foundation) at `~/v2md-runs/samples/tos/tears_of_steel_720p.mov` on the GPU server: 12:14, 1280x534, 24 fps, H.264 + MP3, no subtitle track, 372,178,639 bytes, SHA-256 `efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f` |
 | Test video 2 | Going Linux Screencast #009, "Installing and Using TestDisk" (Larry Bushey, 2015, CC BY 4.0), archive.org item `glsc009`, at `~/v2md-runs/samples/glsc/glsc009.mp4` on the GPU server: 11:59, 1280x720, 25 fps, H.264 + AAC, 111,524,242 bytes, SHA-256 `0861cb03d9aca2e4eb2e4cb1b679219c79685ddce59277c42f65388a0f9e1523` |
@@ -72,7 +76,10 @@ December).
 ## Machines
 
 **Mac (local).** Python 3.9 system, Python 3.12 through `uv`. numpy and Pillow present.
-No ffmpeg, no Homebrew.
+No ffmpeg. Homebrew is at `/opt/homebrew`; Node.js 26.15.1 (npm 11.21.3) was installed
+with it on 18 December, user-approved, for the desktop app. `desktop/node_modules`
+(git-ignored) holds Electron 45.8.2 and `@electron/packager` 20.3.1; Electron's own
+installer fetched its 121 MB binary and checked it against the checksums in the package.
 
 **GPU server** (over the VPN, by SSH key; never type a
 password). Ubuntu 22.04, with NVIDIA GPUs, shared with other users. No sudo, no Docker socket, no conda. System Python 3.10.12;
@@ -1118,6 +1125,57 @@ Ctrl-C. One job runs at a time: fetch (yt-dlp, picture only, up to 720p, plus ca
   4 MB synthetic clip (the 372 MB film was uploaded on the GPU server itself).
 - YouTube changes often, so yt-dlp will need `uv tool upgrade yt-dlp` from time to time.
   If YouTube asks for a sign-in or a bot check, the app says so and suggests a file.
+
+## The desktop app (18 December)
+
+`desktop/` is an Electron window for the app above, not a second converter. `main.js`
+runs `ssh -tt` with key login only (`BatchMode`, so it never asks for a password), starts
+`app.py` on the GPU server with local port 8775 forwarded to the same port there, waits until that
+`app.py` prints that it is listening and `/api/busy` answers, and loads
+`http://127.0.0.1:8775/`. Port 8765 is left to `tools/open_app.sh`, so both can run; a
+port taken on either machine moves it up by one, at most ten times.
+`V2MD_HOST=user@host` names another machine. Nothing is converted on the Mac.
+
+- **What the window allows.** The page runs sandboxed without Node. It cannot leave the
+  app's address, a frame opens in a window of its own, any other new window is refused,
+  and the only permission granted is copying text. Downloads open the system's save
+  dialog, in Downloads.
+- **Quitting stops the server program**, because the tunnel and `app.py` live as long as
+  the window. So closing asks first when `/api/busy` reports unfinished jobs.
+- **`app.py` 0.2.0.** `/api/busy` counts unfinished jobs. On a stop signal the app now
+  frees its port, stops every unfinished job and gives the worker up to five seconds to
+  clear up, so no copy of a video is left; a job stopped while its frames were being
+  described is kept as finished without descriptions, with a note. `job.json` is written
+  whole (to a `.part` file, then renamed), and an unreadable record counts as no record.
+  The first version of that shutdown deleted the files while the worker was still
+  writing: cutting the tunnel mid-job left an empty `job.json` and a truncated ZIP, and
+  the page then waited for ever on a reply that never came.
+- **Tested on the Mac against the GPU server** with the 4.4 MB synthetic clip: upload and
+  conversion through the window (15 frames, 3.6 s without descriptions); the saved `.md`
+  has the same SHA-256 as the server's; a frame opens in its own window; a link to
+  another site and a new window for one are both refused; camera, location and
+  notifications read as denied; the earlier-conversions list survives a restart. With a
+  job running: Keep Running keeps it, Quit ends the app, the tunnel and `app.py`. With
+  the tunnel cut mid-job: the server stopped within a second, the job was kept without
+  descriptions with a complete ZIP, and Try Again came back on port 8775 at the same job.
+  A host with no known key gives a plain message and no password prompt. With port 8775
+  held by another program, on the Mac or on the GPU server, the window came up on 8776 with its own
+  `app.py` and did not attach to the other program. The packaged app, opened as Finder
+  would open it, reached the server in 2.4 to 3.7 s. On the GPU server alone, a stop signal with
+  the film converting and a second upload waiting ended the app in 0.06 s, with both
+  jobs recorded as cancelled and no video or frames left.
+- **Not tested:** a YouTube link from the window (that path is on the server and did not
+  change), dropping a file onto the window, uploads larger than 4.4 MB, the ZIP's save
+  dialog, and the Copy text button (the permission it needs reads as granted). If the
+  app is force-quit, its `ssh` process and the server program stay until that `ssh` is
+  stopped.
+- **The GPU server is shared.** `app.py` has no login and listens on the GPU server's loopback address, which
+  every user of that machine can reach while the app runs. They cannot read a conversion
+  without its 16-character address, but they could start one. This holds for
+  `tools/open_app.sh` as well.
+- **The packaged app** is `desktop/dist/Video to Markdown-darwin-arm64/Video to
+  Markdown.app`: 252 MB, arm64, ad-hoc signed, with Electron's default icon. It is not
+  notarised, so it is for this Mac, and it is useless without SSH key access to the GPU server.
 
 ## Next steps
 

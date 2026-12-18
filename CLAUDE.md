@@ -37,6 +37,7 @@ python3 v2md.py verify input.mp4 out/
 tools/coverage.py input.mp4 out-a/ out-b/                   # compare bundles of one video
 python3 model_layer.py out/ --model qwen3.5:2b --summary   # optional model layer
 tools/open_app.sh                                          # web app (app.py) on the GPU server, at localhost:8765
+cd desktop && npm start                                    # the same app in an Electron window (port 8775)
 bench/harness.py run out/ bench/questions/tos.json -o bench/results/NAME.json --model gemma4:e4b
 bench/harness.py extend bench/results/NAME.json --re-ask 1024   # re-ask cut-off replies of a stored run
 bench/harness.py report bench/results/*.json               # accuracy table, paired tests
@@ -50,6 +51,9 @@ tools/make_synthetic_clip.sh out/synthetic.mp4             # reproducible 43 s t
 `app.py` (video file or YouTube link in, `.md` out) calls `v2md.py` and `model_layer.py`,
 and `yt-dlp` for links; captions from YouTube's speech recognition are model-written, so
 they go in their own labelled section, never through `--subs`.
+`desktop/` is an Electron window for that app and converts nothing itself: it starts
+`app.py` on the GPU server over SSH and shows its page (`npm run package` builds the macOS app).
+After changing `app.py` or `app.html`, copy them to the GPU server, where the app runs.
 `model_layer.py` and `bench/harness.py` need only the standard library and a running
 Ollama server with a vision model. Of the models on the GPU server, `gemma4:e4b`, `gemma3:12b` and
 `mistral-small3.2:24b` reuse the prompt cache across questions and the `qwen3.5` models

@@ -47,7 +47,7 @@ from urllib.parse import parse_qs, quote, urlsplit
 
 import model_layer
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 ROOT = Path(__file__).resolve().parent
 VIDEO_EXT = {".mp4", ".m4v", ".mov", ".mkv", ".webm", ".avi", ".mpg", ".mpeg", ".ts", ".mts",
              ".m2ts", ".wmv", ".flv", ".ogv", ".3gp"}
@@ -228,8 +228,9 @@ class Job:
         self.status.update(kw)
 
     def save(self) -> None:
-        (self.folder / "job.json").write_text(json.dumps(self.status, indent=1) + "\n",
-                                              encoding="utf-8")
+        part = self.folder / "job.json.part"    # swapped in whole: a stop mid-write leaves the old one
+        part.write_text(json.dumps(self.status, indent=1) + "\n", encoding="utf-8")
+        os.replace(part, self.folder / "job.json")
 
     def stop(self) -> None:
         self.cancelled = True
@@ -283,6 +284,7 @@ class App:
         self.jobs: dict[str, Job] = {}
         self.waiting: queue.Queue[Job] = queue.Queue()
         self.current: Job | None = None
+        self.leaving = False            # set when the app is told to stop
         threading.Thread(target=self.work, daemon=True).start()
 
     # ---- what this machine can do
@@ -324,10 +326,12 @@ class App:
             s["now"] = time.time()
             return s
         path = self.jobs_dir / job_id / "job.json"
-        if not path.is_file():
+        try:
+            s = json.loads(path.read_text(encoding="utf-8"))
+            ended = s["state"] in ENDED
+        except (OSError, ValueError, KeyError, TypeError):      # no record, or not a readable one
             return None
-        s = json.loads(path.read_text(encoding="utf-8"))
-        if s["state"] not in ENDED:
+        if not ended:
             s.update(state="failed", error="The app was restarted before this finished. "
                      "Start the conversion again.")
         return s
@@ -509,8 +513,10 @@ class App:
                                    model, "--host", self.args.ollama, "--summary"], on_line=progress)
         except Cancelled:               # at this step the file is complete without them
             job.cancelled = False
-            job.status["warnings"].append("You skipped the frame descriptions, so the file does "
-                                          "not have them.")
+            job.status["warnings"].append(
+                "The app was closed while it was describing the frames, so the file does not "
+                "have the descriptions." if self.leaving else
+                "You skipped the frame descriptions, so the file does not have them.")
             return False
         if code:
             print(f"job {job.id}: descriptions failed: {tail[-1:]}", file=sys.stderr)
@@ -606,6 +612,9 @@ class Handler(BaseHTTPRequestHandler):
                 "form-action 'none'; frame-ancestors 'none'"})
         if path == "/api/config":
             return self.reply(self.app.config())
+        if path == "/api/busy":         # the desktop window asks this before it closes
+            return self.reply({"active": sum(1 for j in list(self.app.jobs.values())
+                                             if j.status["state"] not in ENDED)})
         m = JOB_PATH.fullmatch(path)
         status = self.app.status(m.group(1)) if m else None
         if not status:
@@ -724,8 +733,22 @@ def main(argv=None) -> int:
     server.daemon_threads = True
 
     def leave(*_sig) -> None:
-        if app.current:
-            app.current.stop()
+        """Stop every unfinished job and give the worker up to five seconds to clear up
+        after them, so that no copy of a video outlives the app."""
+        def unfinished() -> list[Job]:
+            return [j for j in list(app.jobs.values()) if j.status["state"] not in ENDED]
+        app.leaving = True
+        try:
+            server.socket.close()               # the port is free for the next start at once
+        except OSError:
+            pass
+        for job in unfinished():
+            job.stop()
+        limit = time.monotonic() + 5
+        while (unfinished() or app.current) and time.monotonic() < limit:
+            time.sleep(0.05)
+        for job in unfinished():                # one that would not stop in time
+            shutil.rmtree(job.folder / "source", ignore_errors=True)
         os._exit(0)
     for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
         signal.signal(sig, leave)

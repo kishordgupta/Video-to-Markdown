@@ -22,6 +22,7 @@ speech-to-text yet. `docs/handoff.md` has the numbers.
 | [`v2md.py`](v2md.py) | Prototype converter: video in, `video.md` + `frames/` + `manifest.json` out |
 | [`app.py`](app.py), [`app.html`](app.html) | Local web page: give it a video file or a YouTube link, get the `.md` file (and a ZIP with the frames) |
 | [`tools/open_app.sh`](tools/open_app.sh) | Runs the app on the GPU server and opens a tunnel to it, for use from the Mac |
+| [`desktop/`](desktop/) | The same app as a desktop window (Electron): starts it on the GPU server over SSH and shows its page; `npm run package` builds a double-click macOS app |
 | [`model_layer.py`](model_layer.py) | Adds a labelled, model-written section to `video.md` and writes `model.json`, using an Ollama vision model |
 | [`tools/make_synthetic_clip.sh`](tools/make_synthetic_clip.sh) | Builds the 43-second synthetic test clip (five scenes, embedded subtitles) with ffmpeg |
 | [`tools/coverage.py`](tools/coverage.py) | Pixel-level representation error of one or more bundles of the same video, for comparing selection rules |
@@ -39,12 +40,21 @@ speech-to-text yet. `docs/handoff.md` has the numbers.
 ```
 tools/open_app.sh                    # from the Mac: runs the app on the GPU server, then open http://localhost:8765
 python3 app.py                       # on a machine that has ffmpeg itself
+cd desktop && npm install && npm start    # the same page in a desktop window (first start fetches Electron, 121 MB)
 ```
 
 Paste a YouTube link or choose a video file. The page gives back `video.md`, named after
 the video, and a ZIP that also holds the frames it links to. Ctrl-C stops the app;
 finished conversions stay in `~/v2md-app/jobs/` on the machine that ran it, and the copy
-of the video is deleted when a job ends.
+of the video is deleted when a job ends or the app stops.
+
+- **Desktop window.** [`desktop/`](desktop/) is an Electron shell, not a second converter:
+  it starts `app.py` on the GPU server over SSH (key login only, it never asks for a password),
+  forwards local port 8775 to it and shows the page. Nothing is converted on the Mac.
+  Quitting the window stops `app.py` on the server, so it asks first when a conversion is
+  running. `npm run package` builds `desktop/dist/Video to Markdown-darwin-arm64/Video to
+  Markdown.app` (about 250 MB, ad-hoc signed, for this Mac only); `V2MD_HOST=user@host`
+  points it at another machine. It needs Node.js 22.12 or later.
 
 - **Captions.** Captions the uploader provided go through the converter like any
   subtitles. Captions from YouTube's speech recognition go in a section of their own,

@@ -6,3 +6,5 @@ bundle/
 *.mp4
 *.mkv
 *.mov
+node_modules/
+desktop/dist/
