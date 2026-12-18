@@ -52,6 +52,12 @@ December).
     videos" (18 December): the explainer below. The user chose text on screen without a
     voice, and approved fetching FuseSchool's "Pressure in liquids" (CC BY) again on
     the GPU server for the demo.
+23. "Upload the video in YouTube" (18 December): uploaded as private to the user's own
+    channel through Chrome (the built-in browser was signed in to another channel).
+24. Then, on 18 December: the GitHub link and install steps in the video's description; a
+    check of the repository for exposed keys (none); the GPU server's address and login,
+    then every mention of it, removed from all files and the whole history; the repository
+    made public under Apache-2.0 and renamed Video-to-Markdown.
 
 
 ## What exists
@@ -69,8 +75,8 @@ December).
 | `docs/video/` | Explainer video for YouTube (see "The explainer video"): `grid.py`, `capture.mjs`, `slides.html`, `render.js`, `assemble.py`, and the upload text in `youtube.md`; the video is generated under the git-ignored `docs/video/build/` |
 | `desktop/` | Electron window **0.1.0** for the web app (`main.js`, `status.html`): starts `app.py` on the GPU server over SSH and shows its page; `npm run package` builds the macOS app (see "The desktop app") |
 | `tools/make_synthetic_clip.sh` | Reproduces the 43-second synthetic test clip (five scenes, embedded subtitles) |
-| GitHub repository | **Public** since 18 December: https://github.com/kishordgupta/Video-to-Markdown, Apache-2.0. The history was rewritten so that nothing names the GPU server, its address or login; GitHub kept serving the old commits by hash, so the old private repository (agent-video-converter) was deleted and the clean history pushed to a new one, named at the user's request. `main` holds twenty-eight commits, the last adding the licence |
-| Uncommitted | When this was written, in the working tree of `main`: the YouTube upload notes (item 23, the upload copy in `docs/video/README.md`, and the description with the GitHub link and install steps in `docs/video/youtube.md`) |
+| GitHub repository | **Public** since 18 December: https://github.com/kishordgupta/Video-to-Markdown, Apache-2.0. The history was rewritten so that nothing names the GPU server, its address or login; GitHub kept serving the old commits by hash, so the old private repository (agent-video-converter) was deleted and the clean history pushed to a new one, named at the user's request. `main` holds thirty commits, the last being the YouTube upload notes |
+| Uncommitted | When this was written: nothing; the YouTube upload notes were the last uncommitted work |
 | Copy on the GPU server | `~/agent-video-converter` on the GPU server, mirrored by rsync from the Mac; venv at `.venv`; runs under `~/v2md-runs/` |
 | Test video | Tears of Steel 720p (CC BY 3.0, Blender Foundation) at `~/v2md-runs/samples/tos/tears_of_steel_720p.mov` on the GPU server: 12:14, 1280x534, 24 fps, H.264 + MP3, no subtitle track, 372,178,639 bytes, SHA-256 `efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f` |
 | Test video 2 | Going Linux Screencast #009, "Installing and Using TestDisk" (Larry Bushey, 2015, CC BY 4.0), archive.org item `glsc009`, at `~/v2md-runs/samples/glsc/glsc009.mp4` on the GPU server: 11:59, 1280x720, 25 fps, H.264 + AAC, 111,524,242 bytes, SHA-256 `0861cb03d9aca2e4eb2e4cb1b679219c79685ddce59277c42f65388a0f9e1523` |
@@ -1197,7 +1203,13 @@ for one. Nothing is converted on the Mac.
 
 A 5:42 video, text on screen without narration, at `docs/video/build/video-to-markdown.mp4`
 (1920x1080, 30 fps, H.264 with a silent audio track, 32 MB, SHA-256 `9b199186…0943`), with
-`thumbnail.png` and the upload text in `docs/video/youtube.md`. Not uploaded.
+`thumbnail.png` and the upload text in `docs/video/youtube.md`. **Uploaded as private** on
+18 December to the user's channel through Claude in Chrome (user-approved: private, not
+made for kids, AI-use question answered No, text and thumbnail as in `youtube.md`):
+https://youtu.be/iasZofdZq_U. Chrome's upload limit is 10 MB, so the file uploaded is a
+two-pass 1080p encode of 9.8 MB (`video-to-markdown-1080p-small.mp4`, SSIM 0.993 against
+the 32 MB master; fade prediction off, since a first try darkened whole frames for up
+to 2 s after each fade). The user made it public the same day, as a Premiere.
 
 - **Content.** What the converter does (the lecture's 622 frames at 1 fps, then the 59 it
   keeps), the demo's `video.md`, the desktop app converting a YouTube link and a file, the

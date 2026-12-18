@@ -45,3 +45,14 @@ generated and git-ignored.
    ```
    python3 assemble.py ~/v2md-video/build
    ```
+
+5. **Upload copy** (the GPU server): Claude in Chrome uploads at most 10 MB, so the uploaded file is
+   a two-pass 1080p encode of the master. Keep `weightp=0`: with fade prediction on, whole
+   frames came out darker for up to 2 s after each fade at this bitrate.
+
+   ```
+   V="-c:v libx264 -preset slow -tune stillimage -b:v 220k -maxrate 2M -bufsize 4M -pix_fmt yuv420p -g 300 -x264-params weightp=0 -passlogfile x264"
+   ffmpeg -i video-to-markdown.mp4 -map 0:v $V -pass 1 -an -f mp4 /dev/null
+   ffmpeg -i video-to-markdown.mp4 -f lavfi -i anullsrc=r=48000:cl=mono -map 0:v -map 1:a $V -pass 2 \
+     -c:a aac -b:a 32k -shortest -movflags +faststart video-to-markdown-1080p-small.mp4
+   ```
